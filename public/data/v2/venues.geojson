@@ -66,6 +66,105 @@
     },
     {
       "type": "Feature",
+      "id": "venue-d96fded6daf0bc6b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.1143171151774,
+          -27.544515343748888
+        ]
+      },
+      "properties": {
+        "venueId": "venue-d96fded6daf0bc6b",
+        "name": "Eagles Sports Complex",
+        "address": "109 Weedon Street West, Mansfield QLD 4122",
+        "clubIds": [
+          "club-1558b9149e28871f"
+        ],
+        "coordinateSource": "Queensland PLS",
+        "precision": "property",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/property-location-service",
+        "sourceType": "queensland_pls",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T12:29:55+00:00",
+        "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "matchedAddress": "109 Weedon Street West, Mansfield QLD 4122",
+        "coordinateMethod": "qscf_wgs84_point_after_pls_property_verification",
+        "lotPlan": "70SP250398",
+        "geocodeType": "PC",
+        "matchConfidence": 100,
+        "crsProvenance": {
+          "plsDeclaredCrs": null,
+          "verifiedRawCrs": "EPSG:7844",
+          "outputCrs": "EPSG:4326",
+          "method": "Per-record PLS raw coordinates agree with QSCF EPSG:7844 within 1.1e-8 degrees; use same address_pid QSCF geometry requested in EPSG:4326. No global PLS datum assumption.",
+          "originalCoordinates": [
+            153.11431712,
+            -27.54451534
+          ],
+          "qscfAddressId": 3080005,
+          "verificationSources": [
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=7844&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=4326&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/120/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=7844&returnZ=false&f=json"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "venue-fd51c00fd22806a2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.06178650909837,
+          -27.558203278570577
+        ]
+      },
+      "properties": {
+        "venueId": "venue-fd51c00fd22806a2",
+        "name": "Nissan Arena",
+        "address": "590 Mains Road, Nathan QLD 4111",
+        "clubIds": [
+          "club-1558b9149e28871f",
+          "club-735a3cf4a1a90684"
+        ],
+        "coordinateSource": "Queensland PLS",
+        "precision": "property",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/property-location-service",
+        "sourceType": "queensland_pls",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T12:29:59+00:00",
+        "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "matchedAddress": "590 Mains Road, Nathan QLD 4111",
+        "coordinateMethod": "qscf_wgs84_point_after_pls_property_verification",
+        "lotPlan": "4SP272422",
+        "geocodeType": "PC",
+        "matchConfidence": 100,
+        "crsProvenance": {
+          "plsDeclaredCrs": null,
+          "verifiedRawCrs": "EPSG:7844",
+          "outputCrs": "EPSG:4326",
+          "method": "Per-record PLS raw coordinates agree with QSCF EPSG:7844 within 1.1e-8 degrees; use same address_pid QSCF geometry requested in EPSG:4326. No global PLS datum assumption.",
+          "originalCoordinates": [
+            153.06178651,
+            -27.55820328
+          ],
+          "qscfAddressId": 2632034,
+          "verificationSources": [
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=7844&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=4326&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/120/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=7844&returnZ=false&f=json"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Feature",
       "id": "venue-4d10b61f5f39f829",
       "geometry": {
         "type": "Point",

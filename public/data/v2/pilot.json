@@ -267,9 +267,42 @@
       "name": "Eagles Sports Complex",
       "address": "109 Weedon Street West, Mansfield QLD 4122",
       "suburb": "Mansfield",
-      "coordinates": null,
+      "coordinates": {
+        "longitude": 153.1143171151774,
+        "latitude": -27.544515343748888,
+        "source": "Queensland PLS",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/property-location-service",
+        "sourceType": "queensland_pls",
+        "precision": "property",
+        "matchedAddress": "109 Weedon Street West, Mansfield QLD 4122",
+        "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T12:29:55+00:00",
+        "coordinateMethod": "qscf_wgs84_point_after_pls_property_verification",
+        "lotPlan": "70SP250398",
+        "geocodeType": "PC",
+        "matchConfidence": 100,
+        "crsProvenance": {
+          "plsDeclaredCrs": null,
+          "verifiedRawCrs": "EPSG:7844",
+          "outputCrs": "EPSG:4326",
+          "method": "Per-record PLS raw coordinates agree with QSCF EPSG:7844 within 1.1e-8 degrees; use same address_pid QSCF geometry requested in EPSG:4326. No global PLS datum assumption.",
+          "originalCoordinates": [
+            153.11431712,
+            -27.54451534
+          ],
+          "qscfAddressId": 3080005,
+          "verificationSources": [
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=7844&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=4326&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/120/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=7844&returnZ=false&f=json"
+          ]
+        }
+      },
       "addressSourceUrl": "https://www.eaglessportcomplex.com.au/contact",
-      "geocodingStatus": "coordinate_unresolved",
+      "geocodingStatus": "matched_queensland_pls",
       "gnafStatus": "unmatched"
     },
     {
@@ -334,9 +367,42 @@
       "name": "Nissan Arena",
       "address": "590 Mains Road, Nathan QLD 4111",
       "suburb": "Nathan",
-      "coordinates": null,
+      "coordinates": {
+        "longitude": 153.06178650909837,
+        "latitude": -27.558203278570577,
+        "source": "Queensland PLS",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/property-location-service",
+        "sourceType": "queensland_pls",
+        "precision": "property",
+        "matchedAddress": "590 Mains Road, Nathan QLD 4111",
+        "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T12:29:59+00:00",
+        "coordinateMethod": "qscf_wgs84_point_after_pls_property_verification",
+        "lotPlan": "4SP272422",
+        "geocodeType": "PC",
+        "matchConfidence": 100,
+        "crsProvenance": {
+          "plsDeclaredCrs": null,
+          "verifiedRawCrs": "EPSG:7844",
+          "outputCrs": "EPSG:4326",
+          "method": "Per-record PLS raw coordinates agree with QSCF EPSG:7844 within 1.1e-8 degrees; use same address_pid QSCF geometry requested in EPSG:4326. No global PLS datum assumption.",
+          "originalCoordinates": [
+            153.06178651,
+            -27.55820328
+          ],
+          "qscfAddressId": 2632034,
+          "verificationSources": [
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=7844&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=4326&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/120/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=7844&returnZ=false&f=json"
+          ]
+        }
+      },
       "addressSourceUrl": "https://qld.netball.com.au/contact-us",
-      "geocodingStatus": "coordinate_unresolved",
+      "geocodingStatus": "matched_queensland_pls",
       "gnafStatus": "unmatched"
     }
   ],
@@ -1350,15 +1416,6 @@
       "reason": "Historical training information"
     },
     {
-      "id": "review-59a6455bfaf813e1",
-      "clubId": "club-1558b9149e28871f",
-      "venueId": "venue-fd51c00fd22806a2",
-      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-5c3d2ce2be5af28d",
       "clubId": "club-735a3cf4a1a90684",
       "venueId": null,
@@ -1494,15 +1551,6 @@
       "reason": "Current regular training requires verification"
     },
     {
-      "id": "review-9c8cc231f05fc2a4",
-      "clubId": "club-1558b9149e28871f",
-      "venueId": "venue-d96fded6daf0bc6b",
-      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-9da81230f621a44d",
       "clubId": "club-af34fe7e39854aaf",
       "venueId": null,
@@ -1629,15 +1677,6 @@
       "reason": "Current regular training requires verification"
     },
     {
-      "id": "review-e6960895d79dadde",
-      "clubId": "club-735a3cf4a1a90684",
-      "venueId": "venue-fd51c00fd22806a2",
-      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-e7aa20d705aedc67",
       "clubId": "club-738946751486ae10",
       "venueId": "venue-62406adbf51afb65",
@@ -1720,10 +1759,10 @@
     }
   ],
   "summary": {
-    "checkedAt": "2026-11-15T10:26:23+00:00",
-    "runAt": "2026-11-15T10:33:19+00:00",
-    "pipelineVersion": "swm-v2-geocoding-3",
-    "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+    "checkedAt": "2026-11-15T12:30:02+00:00",
+    "runAt": "2026-11-15T12:33:46+00:00",
+    "pipelineVersion": "swm-v2-pls-1",
+    "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
     "sourceCoverage": {
       "club-a905c6238fa75c01": {
         "html": 7,
@@ -1792,17 +1831,18 @@
     "clubsWithConfirmedTraining": 4,
     "uniqueTrainingVenues": 10,
     "gnafMatchedVenues": 0,
-    "verifiedFallbackCoordinates": 8,
+    "verifiedFallbackCoordinates": 10,
     "officialCampusCoordinates": 7,
+    "plsCoordinates": 2,
     "officialSportsCoordinates": 0,
     "openGeospatialCoordinates": 1,
     "confirmedRelationships": 12,
-    "mappedVenues": 8,
-    "reviewQueueItems": 62,
+    "mappedVenues": 10,
+    "reviewQueueItems": 59,
     "gnafStatus": "Not Verified — no usable real G-NAF match",
     "baselineMissing": [],
     "baselineAdditional": [],
-    "offline": false,
+    "offline": true,
     "limitations": [
       "Only confirmed current regular team training is mapped.",
       "Campus/property coordinates do not identify a basketball hall entrance.",

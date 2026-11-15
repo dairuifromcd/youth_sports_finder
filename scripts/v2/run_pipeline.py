@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from discovery import Collector, SourceError, crawl, association_links, period_status, activity_type, venue_candidates
 from geocoding import resolve as resolve_geocoding
+from pls import PLS
 
 ROOT = Path(__file__).resolve().parents[2]
 DIRECTORY = 'https://www.piratesbasketball.net.au/juniorclub'
@@ -299,6 +300,7 @@ def run(args):
     directory = fetch.get(DIRECTORY)  # systemic failure must not touch good output
     clubs = extract_clubs(directory['html'], directory['checkedAt'])
     geocoder = Geocoder(args.gnaf_csv, args.gnaf_index)
+    pls = PLS(args.cache, args.offline, args.refresh)
     venues, relations, evidence, review = {}, {}, {}, {}
     baseline_file = ROOT/'public/data/v2/pilot.json'
     prior_venues = json.loads(baseline_file.read_text()).get('venues', []) if baseline_file.exists() else []
@@ -470,7 +472,7 @@ def run(args):
         state = 'unmatched'
         try:
             addresses = [r['trainingAddress'] for r in relations.values() if r['venueId'] == venue['id'] and r['evidenceStatus'] == 'confirmed_regular']
-            resolution = resolve_geocoding(venue, addresses, fetch, geocoder, geocoding_records)
+            resolution = resolve_geocoding(venue, addresses, fetch, geocoder, geocoding_records, pls)
             state = venue['geocodingStatus']
             eid = stable('evidence', venue['id'] + 'address-resolution')
             evidence[eid] = {'id': eid, 'kind': 'address_resolution', 'venueId': venue['id'], **resolution}
@@ -483,6 +485,7 @@ def run(args):
                 if r['venueId'] == venue['id'] and r['evidenceStatus'] == 'confirmed_regular':
                     club = next(c for c in clubs if c['id'] == r['clubId'])
                     item(club, 'Coordinates unresolved: ' + state + '; ' + venue.get('geocodingNote', 'No verified G-NAF or campus point'), r['sourceUrl'], venue['id'])
+    fetch.manifest.extend(pls.manifest)
     features = []
     for venue in venues.values():
         confirmed = [r for r in relations.values() if r['venueId'] == venue['id'] and r['evidenceStatus'] == 'confirmed_regular']
@@ -491,10 +494,10 @@ def run(args):
             features.append({'type': 'Feature', 'id': venue['id'], 'geometry': {'type': 'Point', 'coordinates': [p['longitude'], p['latitude']]},
                              'properties': {'venueId': venue['id'], 'name': venue['name'], 'address': venue['address'], 'clubIds': sorted({r['clubId'] for r in confirmed}),
                                             'coordinateSource': p['source'], 'precision': p['precision'], 'sourceUrl': p['sourceUrl'],
-                                            **{k:p[k] for k in ('sourceType','verificationStatus','checkedAt','attribution','licence','licenceUrl','matchedAddress','dataCurrency','featureId','coordinateMethod') if k in p}}})
+                                            **{k:p[k] for k in ('sourceType','verificationStatus','checkedAt','attribution','licence','licenceUrl','matchedAddress','dataCurrency','featureId','coordinateMethod','lotPlan','geocodeType','matchConfidence','crsProvenance') if k in p}}})
     discovered = [re.sub(r'\s*\([^)]*\)', '', c['name']) for c in clubs]
     summary = {'checkedAt': max([directory['checkedAt']] + [m['checkedAt'] for m in fetch.manifest]), 'runAt': now(),
-               'pipelineVersion': 'swm-v2-geocoding-3', 'pipelineSha256': hashlib.sha256(Path(__file__).read_bytes() + Path(__file__).with_name('geocoding.py').read_bytes() + verification_file.read_bytes()).hexdigest(),
+               'pipelineVersion': 'swm-v2-pls-1', 'pipelineSha256': hashlib.sha256(Path(__file__).read_bytes() + Path(__file__).with_name('geocoding.py').read_bytes() + Path(__file__).with_name('pls.py').read_bytes() + verification_file.read_bytes()).hexdigest(),
                'coordinateAttribution': ' | '.join(sorted({v['coordinates']['attribution'] for v in venues.values() if v['coordinates']})),
                'sourceCoverage': {c['id']: {kind: sum(r['clubId']==c['id'] and r['type']==kind for r in source_registry) for kind in ('html','facebook','pdf','image')} for c in clubs},
                'visualReviewedSources': {kind: sum(r['type']==kind and r.get('visualReviewApplied',False) for r in source_registry) for kind in ('html','facebook','pdf','image')},
@@ -505,6 +508,7 @@ def run(args):
                'gnafMatchedVenues': sum(v['coordinates'] is not None and v['coordinates']['source'] == 'G-NAF' for v in venues.values()),
                'verifiedFallbackCoordinates': sum(v['coordinates'] is not None and v['coordinates']['source'] != 'G-NAF' for v in venues.values()),
                'officialCampusCoordinates': sum(bool(v['coordinates'] and v['coordinates'].get('sourceType') == 'official_school_campus') for v in venues.values()),
+               'plsCoordinates': sum(bool(v['coordinates'] and v['coordinates'].get('sourceType') == 'queensland_pls') for v in venues.values()),
                'officialSportsCoordinates': sum(bool(v['coordinates'] and v['coordinates'].get('sourceType') == 'official_sports_venue') for v in venues.values()),
                'openGeospatialCoordinates': sum(bool(v['coordinates'] and v['coordinates'].get('sourceType') == 'verified_open_geospatial_fallback') for v in venues.values()),
                'confirmedRelationships': sum(r['evidenceStatus'] == 'confirmed_regular' for r in relations.values()),
@@ -547,7 +551,7 @@ def public_projection(pilot):
     }
     for venue in result['venues']:
         if venue.get('coordinates'):
-            venue['coordinates'] = fields(venue['coordinates'], 'longitude latitude source sourceUrl sourceType precision matchedAddress centreCode campus dataCurrency attribution licence licenceUrl verificationStatus checkedAt gnafPid release featureId coordinateMethod')
+            venue['coordinates'] = fields(venue['coordinates'], 'longitude latitude source sourceUrl sourceType precision matchedAddress centreCode campus dataCurrency attribution licence licenceUrl verificationStatus checkedAt gnafPid release featureId coordinateMethod lotPlan geocodeType matchConfidence crsProvenance')
     for item in pilot['reviewItems']:
         public = fields(item, 'id clubId venueId sourceUrl checkedAt status')
         reason = item['reason']

@@ -380,7 +380,12 @@
       "sourceType": "official_sports_venue",
       "precision": "sports_venue",
       "resolutionReason": "Current venue official Contact page confirms 109 Weedon St W, Mansfield QLD 4122; the older 3 Weedon lead is not adopted. Street West is an expansion of St W. Training source names the same complex; unresolved raw address does not imply a different property.",
-      "coordinateUnavailableReason": "Official address verified. No independently obtained, licensed venue point; venue Google embed not used. Named government recreation/sports query did not identify this venue; OSM API robots disallowed and Overpass robots unavailable."
+      "coordinateUnavailableReason": "Official address verified. No independently obtained, licensed venue point; venue Google embed not used. Named government recreation/sports query did not identify this venue; OSM API robots disallowed and Overpass robots unavailable.",
+      "plsVerification": {
+        "lot": "70",
+        "plan": "SP250398",
+        "basis": "Owner-approved PLS feasibility baseline; exact official venue address associated with this lot/plan. Revalidate PLS + QSCF address, parcel containment and CRS on every source refresh."
+      }
     },
     {
       "version": 1,
@@ -409,7 +414,12 @@
       "sourceType": "official_sports_venue",
       "precision": "sports_venue",
       "resolutionReason": "Venue operator Netball Queensland Contact Us explicitly gives Physical Address Nissan Arena, 590 Mains Road, Nathan QLD 4111. Door A Level 0 is an office/access detail; coordinate would represent venue property only.",
-      "coordinateUnavailableReason": "Official address verified. Nissan website robots disallows collection. Operator address is corroborated but is not a coordinate; named government query did not identify venue. OSM API robots disallowed and Overpass robots unavailable."
+      "coordinateUnavailableReason": "Official address verified. Nissan website robots disallows collection. Operator address is corroborated but is not a coordinate; named government query did not identify venue. OSM API robots disallowed and Overpass robots unavailable.",
+      "plsVerification": {
+        "lot": "4",
+        "plan": "SP272422",
+        "basis": "Owner-approved PLS feasibility baseline; exact official venue address associated with this lot/plan. Revalidate PLS + QSCF address, parcel containment and CRS on every source refresh."
+      }
     }
   ]
 }

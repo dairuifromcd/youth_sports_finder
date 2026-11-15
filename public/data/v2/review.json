@@ -189,15 +189,6 @@
     "reason": "Historical training information"
   },
   {
-    "id": "review-59a6455bfaf813e1",
-    "clubId": "club-1558b9149e28871f",
-    "venueId": "venue-fd51c00fd22806a2",
-    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
-    "checkedAt": "2026-11-14T09:22:13+00:00",
-    "status": "unresolved",
-    "reason": "Location awaiting verification"
-  },
-  {
     "id": "review-5c3d2ce2be5af28d",
     "clubId": "club-735a3cf4a1a90684",
     "venueId": null,
@@ -333,15 +324,6 @@
     "reason": "Current regular training requires verification"
   },
   {
-    "id": "review-9c8cc231f05fc2a4",
-    "clubId": "club-1558b9149e28871f",
-    "venueId": "venue-d96fded6daf0bc6b",
-    "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
-    "checkedAt": "2026-11-14T09:22:13+00:00",
-    "status": "unresolved",
-    "reason": "Location awaiting verification"
-  },
-  {
     "id": "review-9da81230f621a44d",
     "clubId": "club-af34fe7e39854aaf",
     "venueId": null,
@@ -466,15 +448,6 @@
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "status": "candidate",
     "reason": "Current regular training requires verification"
-  },
-  {
-    "id": "review-e6960895d79dadde",
-    "clubId": "club-735a3cf4a1a90684",
-    "venueId": "venue-fd51c00fd22806a2",
-    "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
-    "checkedAt": "2026-11-14T09:22:13+00:00",
-    "status": "unresolved",
-    "reason": "Location awaiting verification"
   },
   {
     "id": "review-e7aa20d705aedc67",

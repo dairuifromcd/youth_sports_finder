@@ -198,7 +198,7 @@ def official_polygon(source, record):
     return lon, lat, {**attrs, 'featureId': str(attrs['pfi']), 'coordinateMethod': 'verified_polygon_centroid'}
 
 
-def resolve(venue, raw_addresses, fetch, geocoder, records):
+def resolve(venue, raw_addresses, fetch, geocoder, records, pls=None):
     """Resolve a confirmed venue in-place; failures never retain an old point.
 
     The caller controls training eligibility, catches errors into its review
@@ -270,6 +270,9 @@ def resolve(venue, raw_addresses, fetch, geocoder, records):
                      attribution=point.get('attribution', 'Geoscape Australia G-NAF; see source for release and licence'),
                      licence=point.get('licence', 'G-NAF licence; see source URL'))
         venue.update(coordinates=point, geocodingStatus='matched_gnaf')
+        return resolution
+    if not record.get('coordinateUrl') and record.get('plsVerification') and pls is not None:
+        venue.update(coordinates=pls.match(record), geocodingStatus='matched_queensland_pls')
         return resolution
     if not record.get('coordinateUrl') and record.get('coordinateUnavailableReason'):
         venue['geocodingNote'] = record['coordinateUnavailableReason']

@@ -69,6 +69,33 @@ class VerifiedGeocodingTests(unittest.TestCase):
     def update_point(self):
         self.sources[self.record['coordinateUrl']]['html'] = json.dumps(self.point)
 
+    def test_existing_reliable_coordinate_sources_never_call_pls(self):
+        class RejectPLS:
+            def match(self, record):
+                raise AssertionError('Existing reliable coordinates must not call PLS')
+        self.run_resolve()
+        expected = copy.deepcopy(self.venue['coordinates'])
+        self.record['plsVerification'] = {'lot': '1', 'plan': 'SP123'}
+        g.resolve(self.venue, [self.address], self.fetch, self.geocoder, [self.record], RejectPLS())
+        self.assertEqual(self.venue['coordinates'], expected)
+        self.polygon_fixture()
+        self.run_resolve()
+        expected = copy.deepcopy(self.venue['coordinates'])
+        g.resolve(self.venue, [self.address], self.fetch, self.geocoder, [self.record], RejectPLS())
+        self.assertEqual(self.venue['coordinates'], expected)
+
+    def test_pls_failure_keeps_verified_address_without_marker(self):
+        class FailPLS:
+            def match(self, record):
+                raise ValueError('PLS API access failure: synthetic network failure')
+        del self.record['coordinateUrl']
+        self.record['plsVerification'] = {'lot': '1', 'plan': 'SP123'}
+        with self.assertRaisesRegex(ValueError, 'access failure'):
+            g.resolve(self.venue, [self.address], self.fetch, self.geocoder, [self.record], FailPLS())
+        self.assertIsNone(self.venue['coordinates'])
+        self.assertEqual(self.venue['address'], self.address)
+        self.assertEqual(self.venue['geocodingStatus'], 'coordinate_unresolved')
+
     def test_school_identity_address_and_provenance(self):
         resolution = self.run_resolve()
         point = self.venue['coordinates']
