@@ -106,46 +106,122 @@
         "latitude": -27.592679444474147,
         "source": "Queensland Department of Education school location (campus fallback)",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272167%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
         "precision": "school_campus",
         "matchedAddress": "132 Hill Road, Runcorn QLD 4113",
         "centreCode": "2167",
         "dataCurrency": "22/07/2026",
-        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance."
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-14T09:28:21+00:00"
       },
       "addressSourceUrl": "https://runcornshs.eq.edu.au/our-school/contact-us",
-      "geocodingStatus": "unmatched"
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
     },
     {
       "id": "venue-4d5f0f1001e063fd",
       "name": "Rochedale State High School",
       "address": "249 Priestdale Road, Rochedale QLD 4123",
       "suburb": "Rochedale",
-      "coordinates": null,
-      "geocodingStatus": "unmatched"
+      "coordinates": {
+        "longitude": 153.11149801226853,
+        "latitude": -27.585613447788706,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272158%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "249 Priestdale Road, Rochedale QLD 4123",
+        "centreCode": "2158",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:12+00:00"
+      },
+      "addressSourceUrl": "https://rochedaleshs.eq.edu.au/our-school/contact-us",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
     },
     {
       "id": "venue-62406adbf51afb65",
       "name": "Calamvale Community College",
-      "address": "School Access Rd, off Hamish St, Calamvale QLD 4116",
+      "address": "11 Hamish Street, Calamvale QLD 4116",
       "suburb": "Calamvale",
-      "coordinates": null,
-      "geocodingStatus": "address_unresolved"
+      "coordinates": {
+        "longitude": 153.04290501659273,
+        "latitude": -27.625683446204448,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271699%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "11 Hamish Street, Calamvale QLD 4116",
+        "centreCode": "1699",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:08+00:00"
+      },
+      "addressSourceUrl": "https://calamvalecc.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/Whole%20College%20Information/College%20Map%202025.pdf",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
     },
     {
       "id": "venue-668a6062295571cb",
       "name": "Hibiscus Stadium",
-      "address": "90 Klumpp Rd, Upper Mt Gravatt",
-      "suburb": "Upper Mt Gravatt",
-      "coordinates": null,
-      "geocodingStatus": "unmatched"
+      "address": "90 Klumpp Road, Upper Mount Gravatt QLD 4122",
+      "suburb": "Upper Mount Gravatt",
+      "coordinates": {
+        "longitude": 153.0726697522462,
+        "latitude": -27.552877065672945,
+        "source": "Queensland Recreation areas — verified sports complex polygon (derived property point)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/MapServer/260/query?where=pfi%3D%27111008000014840%27&outFields=%2A&outSR=4326&f=pjson",
+        "sourceType": "verified_open_geospatial_fallback",
+        "precision": "property",
+        "matchedAddress": "90 Klumpp Road, Upper Mount Gravatt QLD 4122",
+        "dataCurrency": "Recreation areas revision 2026-09-23; geometry 2023-05-21; attributes 2022-09-26",
+        "attribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Location/Places/FeatureServer/16/metadata?f=html&format=default",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:23:30+00:00",
+        "featureId": "111008000014840",
+        "coordinateMethod": "verified_polygon_centroid"
+      },
+      "addressSourceUrl": "https://www.hibiscusstadium.com.au/copy-2-of-venue-hire",
+      "geocodingStatus": "matched_verified_open_geospatial_fallback",
+      "gnafStatus": "unmatched"
     },
     {
       "id": "venue-6eddd3cb5691096f",
       "name": "Stretton State College Junior Campus",
-      "address": "Stretton State College Primary (full address unresolved)",
+      "address": "990 Gowan Road, Stretton QLD 4116",
       "suburb": "Stretton",
-      "coordinates": null,
-      "geocodingStatus": "address_unresolved"
+      "coordinates": {
+        "longitude": 153.05786501241474,
+        "latitude": -27.638006443804628,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%275554%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "990 Gowan Road, Stretton QLD 4116",
+        "centreCode": "5554",
+        "campus": "Gowan Campus (P-6)",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:09+00:00"
+      },
+      "addressSourceUrl": "https://strettonsc.eq.edu.au/our-school/contact-us",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
     },
     {
       "id": "venue-741a80f439e18d1d",
@@ -171,38 +247,80 @@
         "latitude": -27.595187445304926,
         "source": "Queensland Department of Education school location (campus fallback)",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271889%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
         "precision": "school_campus",
         "matchedAddress": "77 Symons Road, Sunnybank Hills QLD 4109",
         "centreCode": "1889",
         "dataCurrency": "22/07/2026",
-        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance."
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-14T09:24:25+00:00"
       },
       "addressSourceUrl": "https://sunnybankhillsss.eq.edu.au/our-school/contact-us",
-      "geocodingStatus": "unmatched"
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
     },
     {
       "id": "venue-d96fded6daf0bc6b",
       "name": "Eagles Sports Complex",
-      "address": "Eagles Sports Complex (full address unresolved)",
+      "address": "109 Weedon Street West, Mansfield QLD 4122",
       "suburb": "Mansfield",
       "coordinates": null,
-      "geocodingStatus": "unmatched"
+      "addressSourceUrl": "https://www.eaglessportcomplex.com.au/contact",
+      "geocodingStatus": "coordinate_unresolved",
+      "gnafStatus": "unmatched"
     },
     {
       "id": "venue-dcb51501f9d9cf7d",
       "name": "Warrigal Road State School",
-      "address": "312 Warrigal Rd, Eight Mile Plains QLD 4113",
+      "address": "314 Warrigal Road, Eight Mile Plains QLD 4113",
       "suburb": "Eight Mile Plains",
-      "coordinates": null,
-      "geocodingStatus": "address_unresolved"
+      "coordinates": {
+        "longitude": 153.085398011906,
+        "latitude": -27.587004456172124,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271885%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "314 Warrigal Road, Eight Mile Plains QLD 4113",
+        "centreCode": "1885",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:10+00:00"
+      },
+      "addressSourceUrl": "https://warrigalroadss.eq.edu.au/our-school/contact-us",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
     },
     {
       "id": "venue-e185e4d7c037ef44",
       "name": "Wishart State School",
-      "address": "41 Colwyn Street, Wishart QLD 4122",
+      "address": "Morella Street, Wishart QLD 4122",
       "suburb": "Wishart",
-      "coordinates": null,
-      "geocodingStatus": "unmatched"
+      "coordinates": {
+        "longitude": 153.09454202266357,
+        "latitude": -27.54957945079753,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%270633%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "Morella Street, Wishart QLD 4122",
+        "centreCode": "0633",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:11+00:00"
+      },
+      "addressSourceUrl": "https://wishartss.eq.edu.au/our-school/contact-us",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "incomplete_address"
     },
     {
       "id": "venue-f9581a5ff5dd2f87",
@@ -217,7 +335,9 @@
       "address": "590 Mains Road, Nathan QLD 4111",
       "suburb": "Nathan",
       "coordinates": null,
-      "geocodingStatus": "unmatched"
+      "addressSourceUrl": "https://qld.netball.com.au/contact-us",
+      "geocodingStatus": "coordinate_unresolved",
+      "gnafStatus": "unmatched"
     }
   ],
   "clubVenues": [
@@ -521,6 +641,13 @@
   ],
   "evidence": [
     {
+      "id": "evidence-03bf91b02024acf6",
+      "kind": "address_resolution",
+      "venueId": "venue-62406adbf51afb65",
+      "sourceUrl": "https://calamvalecc.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/Whole%20College%20Information/College%20Map%202025.pdf",
+      "checkedAt": "2026-11-15T10:06:57+00:00"
+    },
+    {
       "id": "evidence-04d36bbb77911fc4",
       "kind": "training_relationship",
       "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
@@ -575,6 +702,13 @@
       "status": "candidate"
     },
     {
+      "id": "evidence-1a5fe8e1bc355987",
+      "kind": "address_resolution",
+      "venueId": "venue-fd51c00fd22806a2",
+      "sourceUrl": "https://qld.netball.com.au/contact-us",
+      "checkedAt": "2026-11-15T10:23:29+00:00"
+    },
+    {
       "id": "evidence-21101958d720cf9c",
       "kind": "training_relationship",
       "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
@@ -606,12 +740,26 @@
       "status": "confirmed_regular"
     },
     {
+      "id": "evidence-2cb7842ec75fc98f",
+      "kind": "address_resolution",
+      "venueId": "venue-dcb51501f9d9cf7d",
+      "sourceUrl": "https://warrigalroadss.eq.edu.au/our-school/contact-us",
+      "checkedAt": "2026-11-15T09:45:49+00:00"
+    },
+    {
       "id": "evidence-38c68b7b874268f3",
       "kind": "training_relationship",
       "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
       "sourceDate": null,
       "checkedAt": "2026-11-14T11:21:44+00:00",
       "status": "candidate"
+    },
+    {
+      "id": "evidence-40a69de1bc9ae206",
+      "kind": "address_resolution",
+      "venueId": "venue-4d5f0f1001e063fd",
+      "sourceUrl": "https://rochedaleshs.eq.edu.au/our-school/contact-us",
+      "checkedAt": "2026-11-15T09:46:00+00:00"
     },
     {
       "id": "evidence-44065d0f4fde7c78",
@@ -662,6 +810,13 @@
       "status": "candidate"
     },
     {
+      "id": "evidence-621b8a2499c7b5c3",
+      "kind": "address_resolution",
+      "venueId": "venue-e185e4d7c037ef44",
+      "sourceUrl": "https://wishartss.eq.edu.au/our-school/contact-us",
+      "checkedAt": "2026-11-15T09:45:52+00:00"
+    },
+    {
       "id": "evidence-639bfc3de0e84762",
       "kind": "training_relationship",
       "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_5da1f4.pdf",
@@ -686,6 +841,13 @@
       "status": "candidate"
     },
     {
+      "id": "evidence-6c2b4350f39a5de7",
+      "kind": "address_resolution",
+      "venueId": "venue-d96fded6daf0bc6b",
+      "sourceUrl": "https://www.eaglessportcomplex.com.au/contact",
+      "checkedAt": "2026-11-15T10:17:48+00:00"
+    },
+    {
       "id": "evidence-6e20a0facf5f8645",
       "kind": "association_affiliation",
       "clubId": "club-ae06666c394909cc",
@@ -706,6 +868,13 @@
       "sourceDate": null,
       "checkedAt": "2026-11-14T09:22:29+00:00",
       "status": "candidate"
+    },
+    {
+      "id": "evidence-84e48f46418e3625",
+      "kind": "address_resolution",
+      "venueId": "venue-668a6062295571cb",
+      "sourceUrl": "https://www.hibiscusstadium.com.au/copy-2-of-venue-hire",
+      "checkedAt": "2026-11-15T10:23:25+00:00"
     },
     {
       "id": "evidence-8cf44b16a7f0c0dd",
@@ -937,6 +1106,13 @@
       "status": "candidate"
     },
     {
+      "id": "evidence-e24f252f5e619bb4",
+      "kind": "address_resolution",
+      "venueId": "venue-6eddd3cb5691096f",
+      "sourceUrl": "https://strettonsc.eq.edu.au/our-school/contact-us",
+      "checkedAt": "2026-11-15T09:45:40+00:00"
+    },
+    {
       "id": "evidence-ee8a869f22e45462",
       "kind": "training_relationship",
       "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
@@ -1003,15 +1179,6 @@
       "reason": "Current regular training requires verification"
     },
     {
-      "id": "review-070358060a6281fe",
-      "clubId": "club-1558b9149e28871f",
-      "venueId": "venue-668a6062295571cb",
-      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-080591a6438c73e0",
       "clubId": "club-1d7fc48713f3b32c",
       "venueId": "venue-741a80f439e18d1d",
@@ -1019,24 +1186,6 @@
       "checkedAt": "2026-11-14T09:22:13+00:00",
       "status": "candidate",
       "reason": "Current regular training requires verification"
-    },
-    {
-      "id": "review-0cb5c71dd06d64b1",
-      "clubId": "club-735a3cf4a1a90684",
-      "venueId": "venue-fd51c00fd22806a2",
-      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
-      "id": "review-100469a71ed81219",
-      "clubId": "club-1d7fc48713f3b32c",
-      "venueId": "venue-4d5f0f1001e063fd",
-      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
     },
     {
       "id": "review-10193b37b96ae127",
@@ -1183,15 +1332,6 @@
       "reason": "Current regular training requires verification"
     },
     {
-      "id": "review-5787f43847f597bc",
-      "clubId": "club-735a3cf4a1a90684",
-      "venueId": "venue-668a6062295571cb",
-      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-5798ea65f7ae92fd",
       "clubId": "club-1d7fc48713f3b32c",
       "venueId": "venue-741a80f439e18d1d",
@@ -1208,6 +1348,15 @@
       "checkedAt": "2026-11-14T09:22:13+00:00",
       "status": "historical",
       "reason": "Historical training information"
+    },
+    {
+      "id": "review-59a6455bfaf813e1",
+      "clubId": "club-1558b9149e28871f",
+      "venueId": "venue-fd51c00fd22806a2",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "status": "unresolved",
+      "reason": "Location awaiting verification"
     },
     {
       "id": "review-5c3d2ce2be5af28d",
@@ -1291,15 +1440,6 @@
       "reason": "Current regular training requires verification"
     },
     {
-      "id": "review-84ce3218dfb8b1d7",
-      "clubId": "club-1d7fc48713f3b32c",
-      "venueId": "venue-e185e4d7c037ef44",
-      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-86d77bf816209cd4",
       "clubId": "club-1d7fc48713f3b32c",
       "venueId": "venue-741a80f439e18d1d",
@@ -1327,15 +1467,6 @@
       "reason": "Source unavailable or requires review"
     },
     {
-      "id": "review-906c0ace3c520745",
-      "clubId": "club-735a3cf4a1a90684",
-      "venueId": "venue-62406adbf51afb65",
-      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-92998f9dc642fa4c",
       "clubId": "club-1d7fc48713f3b32c",
       "venueId": null,
@@ -1354,15 +1485,6 @@
       "reason": "Historical training information"
     },
     {
-      "id": "review-98444efa4f8ca42c",
-      "clubId": "club-1558b9149e28871f",
-      "venueId": "venue-fd51c00fd22806a2",
-      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-98aa5606c0738611",
       "clubId": "club-1d7fc48713f3b32c",
       "venueId": "venue-d96fded6daf0bc6b",
@@ -1370,6 +1492,15 @@
       "checkedAt": "2026-11-14T09:22:13+00:00",
       "status": "candidate",
       "reason": "Current regular training requires verification"
+    },
+    {
+      "id": "review-9c8cc231f05fc2a4",
+      "clubId": "club-1558b9149e28871f",
+      "venueId": "venue-d96fded6daf0bc6b",
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "status": "unresolved",
+      "reason": "Location awaiting verification"
     },
     {
       "id": "review-9da81230f621a44d",
@@ -1426,15 +1557,6 @@
       "reason": "Source unavailable or requires review"
     },
     {
-      "id": "review-b535f57d029bbe19",
-      "clubId": "club-735a3cf4a1a90684",
-      "venueId": "venue-dcb51501f9d9cf7d",
-      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-b6dedb7791434faf",
       "clubId": "club-738946751486ae10",
       "venueId": null,
@@ -1460,15 +1582,6 @@
       "checkedAt": "2026-11-14T09:22:13+00:00",
       "status": "historical",
       "reason": "Historical training information"
-    },
-    {
-      "id": "review-d5fc9e25dfed6522",
-      "clubId": "club-735a3cf4a1a90684",
-      "venueId": "venue-6eddd3cb5691096f",
-      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
     },
     {
       "id": "review-d65bd13903f6aacf",
@@ -1498,15 +1611,6 @@
       "reason": "Current regular training requires verification"
     },
     {
-      "id": "review-e3b4ec4d4af75ca5",
-      "clubId": "club-1558b9149e28871f",
-      "venueId": "venue-d96fded6daf0bc6b",
-      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
-      "checkedAt": "2026-11-14T09:22:13+00:00",
-      "status": "unresolved",
-      "reason": "Location awaiting verification"
-    },
-    {
       "id": "review-e5cff77a211d2a70",
       "clubId": "club-a905c6238fa75c01",
       "venueId": "venue-62406adbf51afb65",
@@ -1523,6 +1627,15 @@
       "checkedAt": "2026-11-14T09:22:13+00:00",
       "status": "candidate",
       "reason": "Current regular training requires verification"
+    },
+    {
+      "id": "review-e6960895d79dadde",
+      "clubId": "club-735a3cf4a1a90684",
+      "venueId": "venue-fd51c00fd22806a2",
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "status": "unresolved",
+      "reason": "Location awaiting verification"
     },
     {
       "id": "review-e7aa20d705aedc67",
@@ -1607,10 +1720,10 @@
     }
   ],
   "summary": {
-    "checkedAt": "2026-11-14T11:23:03+00:00",
-    "runAt": "2026-11-15T09:08:55+00:00",
-    "pipelineVersion": "swm-v2-coverage-2",
-    "coordinateAttribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+    "checkedAt": "2026-11-15T10:26:23+00:00",
+    "runAt": "2026-11-15T10:33:19+00:00",
+    "pipelineVersion": "swm-v2-geocoding-3",
+    "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
     "sourceCoverage": {
       "club-a905c6238fa75c01": {
         "html": 7,
@@ -1679,13 +1792,17 @@
     "clubsWithConfirmedTraining": 4,
     "uniqueTrainingVenues": 10,
     "gnafMatchedVenues": 0,
-    "verifiedFallbackCoordinates": 2,
-    "mappedVenues": 2,
-    "reviewQueueItems": 69,
+    "verifiedFallbackCoordinates": 8,
+    "officialCampusCoordinates": 7,
+    "officialSportsCoordinates": 0,
+    "openGeospatialCoordinates": 1,
+    "confirmedRelationships": 12,
+    "mappedVenues": 8,
+    "reviewQueueItems": 62,
     "gnafStatus": "Not Verified — no usable real G-NAF match",
     "baselineMissing": [],
     "baselineAdditional": [],
-    "offline": true,
+    "offline": false,
     "limitations": [
       "Only confirmed current regular team training is mapped.",
       "Campus/property coordinates do not identify a basketball hall entrance.",

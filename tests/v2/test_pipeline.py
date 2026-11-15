@@ -37,6 +37,34 @@ class PipelineTests(unittest.TestCase):
     def test_directory_missing_section_fails(self):
         with self.assertRaises(ValueError):
             p.extract_clubs('<p>VENUES</p><p>Some stadium</p>', '2026-11-14')
+    def test_display_suburb_normalization_keeps_identity_across_rebuilds(self):
+        directory = '<h2>AFFILIATED CLUBS</h2><p>Runcorn Rockets</p><p>President: A</p><p>a@example.org</p><h2>FEES</h2>'
+        class DirectoryFetcher:
+            def __init__(self, *args): self.manifest=[]; self.errors=[]; self.failure_times={}
+            def get(self, url):
+                if url != p.DIRECTORY: raise ValueError('No external sources in synthetic identity regression')
+                return {'url':url,'html':directory,'checkedAt':'2026-11-15T00:00:00+00:00','sha256':'fixture'}
+        source = {'url':p.SOURCES['Runcorn Rockets'][1],'type':'html','trusted':True,'checkedAt':'2026-11-15T00:00:00+00:00',
+                  'sha256':'fixture','text':'<p>Summer 2026/27</p><p>TRAINING SCHEDULE</p><p>Monday</p><p>Hibiscus Stadium</p><p>Team: Synthetic fixture</p>'}
+        original_id = p.stable('venue','Hibiscus Stadium Upper Mt Gravatt')
+        def normalize_display(venue, *args):
+            venue['suburb']='Upper Mount Gravatt'
+            venue['coordinates']=None
+            return {'resolvedAddress':venue['address'],'sourceUrl':source['url']}
+        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+            root=Path(temp); output=root/'public/data/v2'; output.mkdir(parents=True)
+            (output/'pilot.json').write_text(json.dumps({'venues':[{'id':original_id,'name':'Hibiscus Stadium','suburb':'Upper Mt Gravatt'}]}))
+            config=root/'verification.json'; config.write_text(json.dumps({'version':1,'venues':[]}))
+            args=SimpleNamespace(cache=root/'cache',output=output,offline=True,refresh=False,gnaf_csv=None,gnaf_index=None,geocoding_verifications=config)
+            identities=[]
+            with patch.object(p,'ROOT',root), patch.object(p,'Fetcher',DirectoryFetcher), patch.object(p,'crawl',return_value=([source],[])), patch.object(p,'resolve_geocoding',side_effect=normalize_display):
+                for _ in range(3):
+                    p.run(args)
+                    result=json.loads((output/'pilot.json').read_text())
+                    self.assertEqual(result['venues'][0]['id'],original_id)
+                    self.assertEqual(result['venues'][0]['suburb'],'Upper Mount Gravatt')
+                    identities.append(result['clubVenues'][0]['id'])
+            self.assertEqual(len(set(identities)),1)
     def test_multiline_name_and_area_preserved(self):
         html = '<h2>AFFILIATED CLUBS</h2><p>Sunnybank Hills<br>Hurricanes</p><p>President: A</p><p>x@example.org</p><p>Cannons Southside (Calamvale area)</p><p>President: B</p><p>b@example.org</p><h2>FEES</h2>'
         clubs = p.extract_clubs(html, 'date')

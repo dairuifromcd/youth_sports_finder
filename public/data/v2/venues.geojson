@@ -3,6 +3,69 @@
   "features": [
     {
       "type": "Feature",
+      "id": "venue-62406adbf51afb65",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.04290501659273,
+          -27.625683446204448
+        ]
+      },
+      "properties": {
+        "venueId": "venue-62406adbf51afb65",
+        "name": "Calamvale Community College",
+        "address": "11 Hamish Street, Calamvale QLD 4116",
+        "clubIds": [
+          "club-735a3cf4a1a90684"
+        ],
+        "coordinateSource": "Queensland Department of Education school location (campus fallback)",
+        "precision": "school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271699%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:08+00:00",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "matchedAddress": "11 Hamish Street, Calamvale QLD 4116",
+        "dataCurrency": "22/07/2026"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "venue-668a6062295571cb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.0726697522462,
+          -27.552877065672945
+        ]
+      },
+      "properties": {
+        "venueId": "venue-668a6062295571cb",
+        "name": "Hibiscus Stadium",
+        "address": "90 Klumpp Road, Upper Mount Gravatt QLD 4122",
+        "clubIds": [
+          "club-1558b9149e28871f",
+          "club-735a3cf4a1a90684"
+        ],
+        "coordinateSource": "Queensland Recreation areas — verified sports complex polygon (derived property point)",
+        "precision": "property",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/MapServer/260/query?where=pfi%3D%27111008000014840%27&outFields=%2A&outSR=4326&f=pjson",
+        "sourceType": "verified_open_geospatial_fallback",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:23:30+00:00",
+        "attribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Location/Places/FeatureServer/16/metadata?f=html&format=default",
+        "matchedAddress": "90 Klumpp Road, Upper Mount Gravatt QLD 4122",
+        "dataCurrency": "Recreation areas revision 2026-09-23; geometry 2023-05-21; attributes 2022-09-26",
+        "featureId": "111008000014840",
+        "coordinateMethod": "verified_polygon_centroid"
+      }
+    },
+    {
+      "type": "Feature",
       "id": "venue-4d10b61f5f39f829",
       "geometry": {
         "type": "Point",
@@ -21,7 +84,74 @@
         "coordinateSource": "Queensland Department of Education school location (campus fallback)",
         "precision": "school_campus",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272167%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
-        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance."
+        "sourceType": "official_school_campus",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-14T09:28:21+00:00",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "matchedAddress": "132 Hill Road, Runcorn QLD 4113",
+        "dataCurrency": "22/07/2026"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "venue-6eddd3cb5691096f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.05786501241474,
+          -27.638006443804628
+        ]
+      },
+      "properties": {
+        "venueId": "venue-6eddd3cb5691096f",
+        "name": "Stretton State College Junior Campus",
+        "address": "990 Gowan Road, Stretton QLD 4116",
+        "clubIds": [
+          "club-735a3cf4a1a90684"
+        ],
+        "coordinateSource": "Queensland Department of Education school location (campus fallback)",
+        "precision": "school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%275554%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:09+00:00",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "matchedAddress": "990 Gowan Road, Stretton QLD 4116",
+        "dataCurrency": "22/07/2026"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "venue-dcb51501f9d9cf7d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.085398011906,
+          -27.587004456172124
+        ]
+      },
+      "properties": {
+        "venueId": "venue-dcb51501f9d9cf7d",
+        "name": "Warrigal Road State School",
+        "address": "314 Warrigal Road, Eight Mile Plains QLD 4113",
+        "clubIds": [
+          "club-735a3cf4a1a90684"
+        ],
+        "coordinateSource": "Queensland Department of Education school location (campus fallback)",
+        "precision": "school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271885%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:10+00:00",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "matchedAddress": "314 Warrigal Road, Eight Mile Plains QLD 4113",
+        "dataCurrency": "22/07/2026"
       }
     },
     {
@@ -44,7 +174,74 @@
         "coordinateSource": "Queensland Department of Education school location (campus fallback)",
         "precision": "school_campus",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271889%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
-        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance."
+        "sourceType": "official_school_campus",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-14T09:24:25+00:00",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "matchedAddress": "77 Symons Road, Sunnybank Hills QLD 4109",
+        "dataCurrency": "22/07/2026"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "venue-4d5f0f1001e063fd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.11149801226853,
+          -27.585613447788706
+        ]
+      },
+      "properties": {
+        "venueId": "venue-4d5f0f1001e063fd",
+        "name": "Rochedale State High School",
+        "address": "249 Priestdale Road, Rochedale QLD 4123",
+        "clubIds": [
+          "club-1d7fc48713f3b32c"
+        ],
+        "coordinateSource": "Queensland Department of Education school location (campus fallback)",
+        "precision": "school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272158%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:12+00:00",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "matchedAddress": "249 Priestdale Road, Rochedale QLD 4123",
+        "dataCurrency": "22/07/2026"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "venue-e185e4d7c037ef44",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.09454202266357,
+          -27.54957945079753
+        ]
+      },
+      "properties": {
+        "venueId": "venue-e185e4d7c037ef44",
+        "name": "Wishart State School",
+        "address": "Morella Street, Wishart QLD 4122",
+        "clubIds": [
+          "club-1d7fc48713f3b32c"
+        ],
+        "coordinateSource": "Queensland Department of Education school location (campus fallback)",
+        "precision": "school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%270633%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-15T10:07:11+00:00",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "matchedAddress": "Morella Street, Wishart QLD 4122",
+        "dataCurrency": "22/07/2026"
       }
     }
   ]

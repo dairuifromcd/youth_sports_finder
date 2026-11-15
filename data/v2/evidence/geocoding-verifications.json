@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "venues": [
+    {
+      "version": 1,
+      "venueId": "venue-4d10b61f5f39f829",
+      "venueName": "Runcorn State High School",
+      "address": "132 Hill Road, Runcorn QLD 4113",
+      "suburb": "Runcorn",
+      "state": "QLD",
+      "postcode": "4113",
+      "addressUrl": "https://runcornshs.eq.edu.au/our-school/contact-us",
+      "addressSha256": "4c2e86f394326b2548c8c478694b1460d6cc87eb4b06c5d4328ab8cc1e7615c9",
+      "identityTerms": [
+        "Runcorn State High School"
+      ],
+      "addressParts": [
+        "132 Hill Road",
+        "Runcorn",
+        "QLD",
+        "4113"
+      ],
+      "acceptedRawAddresses": [
+        "132 Hill Rd, Runcorn QLD 4113"
+      ],
+      "resolutionReason": "Exact named school and official physical address corroborate club training identity; government centre-code-bound campus point.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272167%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "2167",
+      "apiNames": [
+        "Runcorn SHS",
+        "Runcorn State High School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-14T09:22:34+00:00",
+      "coordinateLayer": "5"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-4d5f0f1001e063fd",
+      "venueName": "Rochedale State High School",
+      "address": "249 Priestdale Road, Rochedale QLD 4123",
+      "suburb": "Rochedale",
+      "state": "QLD",
+      "postcode": "4123",
+      "addressUrl": "https://rochedaleshs.eq.edu.au/our-school/contact-us",
+      "addressSha256": "49ede625a0fb036f6c5aae98d76e41abf91f324810a80ba2352a409506ced79b",
+      "identityTerms": [
+        "Rochedale State High School"
+      ],
+      "addressParts": [
+        "249 Priestdale Road",
+        "Rochedale",
+        "QLD",
+        "4123"
+      ],
+      "acceptedRawAddresses": [
+        "249 Priestdale Road, Rochedale QLD 4123"
+      ],
+      "resolutionReason": "Exact named school and official physical address corroborate club training identity; government centre-code-bound campus point.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272158%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "2158",
+      "apiNames": [
+        "Rochedale SHS",
+        "Rochedale State High School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-15T09:46:00+00:00",
+      "coordinateLayer": "5"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-62406adbf51afb65",
+      "venueName": "Calamvale Community College",
+      "address": "11 Hamish Street, Calamvale QLD 4116",
+      "suburb": "Calamvale",
+      "state": "QLD",
+      "postcode": "4116",
+      "addressUrl": "https://calamvalecc.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/Whole%20College%20Information/College%20Map%202025.pdf",
+      "addressSha256": "70603aa25767f73c29297dbe90176db187b89125df4d82e0f74b578b74139be7",
+      "identityTerms": [
+        "Calamvale Community College",
+        "Sports Centre"
+      ],
+      "addressParts": [
+        "11 Hamish Street",
+        "Calamvale",
+        "QLD",
+        "4116"
+      ],
+      "acceptedRawAddresses": [
+        "School Access Rd, off Hamish St, Calamvale QLD 4116"
+      ],
+      "resolutionReason": "Club gymnasium Access Road off Hamish Street is an access description, not a separate numbered property. Official campus map identifies Sports Centre (SC) within Calamvale Community College at 11 Hamish Street; campus point only, not gym or access road entrance.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271699%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "1699",
+      "apiNames": [
+        "Calamvale Community College"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-15T10:06:57+00:00",
+      "coordinateLayer": "4"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-6eddd3cb5691096f",
+      "venueName": "Stretton State College Junior Campus",
+      "address": "990 Gowan Road, Stretton QLD 4116",
+      "suburb": "Stretton",
+      "state": "QLD",
+      "postcode": "4116",
+      "addressUrl": "https://strettonsc.eq.edu.au/our-school/contact-us",
+      "addressSha256": "2060b0f61fb055c1a520684aaf3588729100853db516c77e0aea4ba7366c0aed",
+      "identityTerms": [
+        "Stretton State College",
+        "Gowan Campus (P-6)"
+      ],
+      "addressParts": [
+        "990 Gowan Road",
+        "Stretton",
+        "QLD",
+        "4116"
+      ],
+      "acceptedRawAddresses": [
+        "Stretton State College Primary (full address unresolved)"
+      ],
+      "resolutionReason": "Club explicitly names Primary. Official college homepage identifies primary (Gowan) and secondary (Illaweena); contact page gives Gowan P-6 at 990 Gowan Road. Primary sites layer 4 is selected, not junior secondary layer 5. The old 966 suggestion was uncorroborated and is rejected.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%275554%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "5554",
+      "apiNames": [
+        "Stretton State College"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-15T09:45:40+00:00",
+      "coordinateLayer": "4",
+      "campus": "Gowan Campus (P-6)",
+      "supportingSources": [
+        {
+          "url": "https://strettonsc.eq.edu.au/",
+          "sha256": "40dfc6345daf5b6fc912432b07073c2e40d55b7e439cc17c86071bed504c26e2",
+          "terms": [
+            "primary (Gowan)",
+            "secondary (Illaweena)"
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "venueId": "venue-8a096bd48a00fe53",
+      "venueName": "Sunnybank Hills State School",
+      "address": "77 Symons Road, Sunnybank Hills QLD 4109",
+      "suburb": "Sunnybank Hills",
+      "state": "QLD",
+      "postcode": "4109",
+      "addressUrl": "https://sunnybankhillsss.eq.edu.au/our-school/contact-us",
+      "addressSha256": "22552335acea055155a6de61cc9d2ef11909b656029bc56ae349f51e529ec24d",
+      "identityTerms": [
+        "Sunnybank Hills State School"
+      ],
+      "addressParts": [
+        "77 Symons Road",
+        "Sunnybank Hills",
+        "QLD",
+        "4109"
+      ],
+      "acceptedRawAddresses": [
+        "77 Symons Rd, Sunnybank Hills QLD 4109"
+      ],
+      "resolutionReason": "Exact named school and official physical address corroborate club training identity; government centre-code-bound campus point.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271889%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "1889",
+      "apiNames": [
+        "Sunnybank Hills SS",
+        "Sunnybank Hills State School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-14T09:22:48+00:00",
+      "coordinateLayer": "4"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-dcb51501f9d9cf7d",
+      "venueName": "Warrigal Road State School",
+      "address": "314 Warrigal Road, Eight Mile Plains QLD 4113",
+      "suburb": "Eight Mile Plains",
+      "state": "QLD",
+      "postcode": "4113",
+      "addressUrl": "https://warrigalroadss.eq.edu.au/our-school/contact-us",
+      "addressSha256": "cd48d72171bbbc039457b3645c189e04020d12c3b23ec9f5212264d6fc77d4e1",
+      "identityTerms": [
+        "Warrigal Road State School"
+      ],
+      "addressParts": [
+        "314 Warrigal Road",
+        "Eight Mile Plains",
+        "QLD",
+        "4113"
+      ],
+      "acceptedRawAddresses": [
+        "312 Warrigal Rd, Eight Mile Plains QLD 4113"
+      ],
+      "resolutionReason": "Reviewed correction of club 312 Warrigal Rd to the official school Physical address 314 Warrigal Road, same exact named school and suburb. Club training identity preserved; only campus-level position claimed. Any other numeric address remains rejected.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271885%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "1885",
+      "apiNames": [
+        "Warrigal Road SS",
+        "Warrigal Road State School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-15T09:45:49+00:00",
+      "coordinateLayer": "4"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-e185e4d7c037ef44",
+      "venueName": "Wishart State School",
+      "address": "Morella Street, Wishart QLD 4122",
+      "suburb": "Wishart",
+      "state": "QLD",
+      "postcode": "4122",
+      "addressUrl": "https://wishartss.eq.edu.au/our-school/contact-us",
+      "addressSha256": "7a75c2387ec3d9af3ae5733b8d2c57809492f052825ea8dfe623378ccd872e34",
+      "identityTerms": [
+        "Wishart State School"
+      ],
+      "addressParts": [
+        "Morella Street",
+        "Wishart",
+        "QLD",
+        "4122"
+      ],
+      "acceptedRawAddresses": [
+        "41 Colwyn Street, Wishart QLD 4122"
+      ],
+      "resolutionReason": "Club poster explicitly names Wishart State School at 41 Colwyn Street. Official school lists Morella Street physical address and its official tuckshop page confirms Colwyn St side of the same school. Resolve to official unnumbered campus address, not an inferred Colwyn property or hall entrance. G-NAF skipped because official street number absent.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%270633%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "0633",
+      "apiNames": [
+        "Wishart SS",
+        "Wishart State School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-15T09:45:52+00:00",
+      "coordinateLayer": "4",
+      "supportingSources": [
+        {
+          "url": "https://wishartss.eq.edu.au/ourfacilities/Tuckshop",
+          "sha256": "31a45944e639e76144f0c0d04250a9a0328e683104e2d1639111f838a68cb4e1",
+          "terms": [
+            "Wishart State School",
+            "Colwyn St side of the school"
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "venueId": "venue-668a6062295571cb",
+      "venueName": "Hibiscus Stadium",
+      "address": "90 Klumpp Road, Upper Mount Gravatt QLD 4122",
+      "suburb": "Upper Mount Gravatt",
+      "state": "QLD",
+      "postcode": "4122",
+      "addressUrl": "https://www.hibiscusstadium.com.au/copy-2-of-venue-hire",
+      "addressSha256": "370a94fea96be68ace2a93da19a56bec46d3d72f5bd8ab2be7b834035cef059e",
+      "identityTerms": [
+        "Hibiscus Stadium"
+      ],
+      "addressParts": [
+        "90 Klumpp Road",
+        "Upper Mount Gravatt",
+        "QLD",
+        "4122"
+      ],
+      "acceptedRawAddresses": [
+        "90 Klumpp Rd, Upper Mt Gravatt",
+        "Hibiscus Stadium (full address unresolved)"
+      ],
+      "reviewedAt": "2026-11-15T10:23:25+00:00",
+      "sourceType": "verified_open_geospatial_fallback",
+      "precision": "property",
+      "coordinateFormat": "arcgis_polygon",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/MapServer/260/query?where=pfi%3D%27111008000014840%27&outFields=%2A&outSR=4326&f=pjson",
+      "identityFields": {
+        "name": [
+          "Hibiscus Sports Complex"
+        ],
+        "feature_type": [
+          "Sporting Complex"
+        ],
+        "pfi": [
+          "111008000014840"
+        ]
+      },
+      "source": "Queensland Recreation areas \u2014 verified sports complex polygon (derived property point)",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Location/Places/FeatureServer/16/metadata?f=html&format=default",
+      "attribution": "\u00a9 Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas \u2014 Queensland; approximate sports-complex property point, not a surveyed hall or entrance.",
+      "dataRelease": "Recreation areas revision 2026-09-23; geometry 2023-05-21; attributes 2022-09-26",
+      "resolutionReason": "Official Hibiscus Stadium Getting Here gives 90 Klumpp Road, Upper Mount Gravatt QLD 4122 and locates its entry in the complex. Government Recreation areas names the corresponding Sporting Complex, PFI 111008000014840. Use a verified interior area-centroid of the full complex property, not the separate Pool feature PFI 111008000014841. Stadium is retained as the stable training venue identity; no new alias marker or training inference.",
+      "supportingSources": [
+        {
+          "url": "https://www.piratesbasketball.net.au/pirates-basketball",
+          "sha256": "448094278904aadc8a546ce3059f7cd7db65543ab257913d1d60e9d6d555cc15",
+          "terms": [
+            "Hibiscus Stadium",
+            "90 Klumpp Road",
+            "4122"
+          ]
+        },
+        {
+          "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Location/Places/FeatureServer/16/metadata?f=html&format=default",
+          "sha256": "4396f6d8630035369faf3bc6fea7ff6d9c8dc4aec0d913c5e5b1fe878442ab43",
+          "terms": [
+            "Recreation areas - Queensland",
+            "Creative Commons",
+            "Attribution 4.0 International"
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "venueId": "venue-d96fded6daf0bc6b",
+      "venueName": "Eagles Sports Complex",
+      "address": "109 Weedon Street West, Mansfield QLD 4122",
+      "suburb": "Mansfield",
+      "state": "QLD",
+      "postcode": "4122",
+      "addressUrl": "https://www.eaglessportcomplex.com.au/contact",
+      "addressSha256": "86dab8835d7556ccd945278b7ec74436601cff2c455bbfdcd814a44d9a51e3ae",
+      "identityTerms": [
+        "Eagles Sports Complex"
+      ],
+      "addressParts": [
+        "109 Weedon St W",
+        "Mansfield",
+        "QLD",
+        "4122"
+      ],
+      "acceptedRawAddresses": [
+        "Eagles Sports Complex (full address unresolved)"
+      ],
+      "reviewedAt": "2026-11-15T10:17:48+00:00",
+      "sourceType": "official_sports_venue",
+      "precision": "sports_venue",
+      "resolutionReason": "Current venue official Contact page confirms 109 Weedon St W, Mansfield QLD 4122; the older 3 Weedon lead is not adopted. Street West is an expansion of St W. Training source names the same complex; unresolved raw address does not imply a different property.",
+      "coordinateUnavailableReason": "Official address verified. No independently obtained, licensed venue point; venue Google embed not used. Named government recreation/sports query did not identify this venue; OSM API robots disallowed and Overpass robots unavailable."
+    },
+    {
+      "version": 1,
+      "venueId": "venue-fd51c00fd22806a2",
+      "venueName": "Nissan Arena",
+      "address": "590 Mains Road, Nathan QLD 4111",
+      "suburb": "Nathan",
+      "state": "QLD",
+      "postcode": "4111",
+      "addressUrl": "https://qld.netball.com.au/contact-us",
+      "addressSha256": "9cc649233bb11a09332bd7ebbed2361ba9bbb1536a02792d015d6b012321ab59",
+      "identityTerms": [
+        "Nissan Arena"
+      ],
+      "addressParts": [
+        "590 Mains Road",
+        "Nathan",
+        "QLD",
+        "4111"
+      ],
+      "acceptedRawAddresses": [
+        "590 Mains Rd Nathan QLD 4111",
+        "590 Mains Road, Nathan QLD 4111"
+      ],
+      "reviewedAt": "2026-11-15T10:23:29+00:00",
+      "sourceType": "official_sports_venue",
+      "precision": "sports_venue",
+      "resolutionReason": "Venue operator Netball Queensland Contact Us explicitly gives Physical Address Nissan Arena, 590 Mains Road, Nathan QLD 4111. Door A Level 0 is an office/access detail; coordinate would represent venue property only.",
+      "coordinateUnavailableReason": "Official address verified. Nissan website robots disallows collection. Operator address is corroborated but is not a coordinate; named government query did not identify venue. OSM API robots disallowed and Overpass robots unavailable."
+    }
+  ]
+}

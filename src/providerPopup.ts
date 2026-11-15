@@ -64,9 +64,10 @@ export function keepProviderPopupInView(map: Map, popup: Popup, markerButton: HT
   }
   const placeAndFocus = () => {
     fit()
-    const firstProvider = element?.querySelector<HTMLElement>('.provider-popup-body button')
-    firstProvider?.focus({ preventScroll: true })
-    firstProvider?.scrollIntoView({ block: 'nearest' })
+    const focusTarget = element?.querySelector<HTMLElement>('[data-popup-focus]') ??
+      element?.querySelector<HTMLElement>('.provider-popup-body button')
+    focusTarget?.focus({ preventScroll: true })
+    focusTarget?.scrollIntoView({ block: 'nearest' })
   }
   const open = () => {
     element = popup.getElement()

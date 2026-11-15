@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from discovery import Collector, SourceError, crawl, association_links, period_status, activity_type, venue_candidates
+from geocoding import resolve as resolve_geocoding
 
 ROOT = Path(__file__).resolve().parents[2]
 DIRECTORY = 'https://www.piratesbasketball.net.au/juniorclub'
@@ -148,6 +149,7 @@ class Fetcher:
         hosts = {urllib.parse.urlsplit(u).hostname for urls in SOURCES.values() for u in urls}
         hosts |= {urllib.parse.urlsplit(u).hostname for school in SCHOOLS.values() for u in school[3:] if u}
         hosts |= {'spatial-gis.information.qld.gov.au', 'www.piratesbasketball.net.au'}
+        hosts |= getattr(self, 'geocoding_hosts', set())
         if not hasattr(self, 'collector'):
             self.collector = Collector(self.cache, self.offline, self.refresh)
         result = self.collector.read(url, hosts)
@@ -286,6 +288,14 @@ def attestation_matches(review, source, club_id):
 
 def run(args):
     fetch = Fetcher(args.cache, args.offline, args.refresh)
+    verification_file = getattr(args, 'geocoding_verifications', None) or ROOT/'data/v2/evidence/geocoding-verifications.json'
+    configuration = json.loads(verification_file.read_text())
+    if configuration.get('version') != 1:
+        raise ValueError('Unsupported geocoding verification version')
+    geocoding_records = configuration['venues']
+    fetch.geocoding_hosts = {urllib.parse.urlsplit(url).hostname for record in geocoding_records
+                            for url in [record.get('addressUrl', ''), record.get('coordinateUrl', ''),
+                                        *[s['url'] for s in record.get('supportingSources', [])]] if url}
     directory = fetch.get(DIRECTORY)  # systemic failure must not touch good output
     clubs = extract_clubs(directory['html'], directory['checkedAt'])
     geocoder = Geocoder(args.gnaf_csv, args.gnaf_index)
@@ -304,9 +314,12 @@ def run(args):
             note = 'Club source identity not verified; ' + (note or 'Training requires verification')
         # A reviewed alias, shared across clubs, uses one physical campus ID.
         prior = prior_identity.get(normalize(name))
+        inherited_identity = not suburb and prior
         if not suburb and prior:suburb = prior.get('suburb','')
         canonical = SCHOOLS.get(name, (name, address, suburb, None, None))
-        vid = stable('venue', canonical[0] + ' ' + canonical[2])
+        # A normalized display suburb must not create a new physical identity
+        # when the source omitted its suburb and we inherited the prior venue.
+        vid = prior['id'] if inherited_identity and normalize(canonical[0]) == normalize(prior['name']) else stable('venue', canonical[0] + ' ' + canonical[2])
         if vid not in venues:
             venues[vid] = {'id': vid, 'name': canonical[0], 'address': address, 'suburb': canonical[2], 'rawNames': [], 'rawAddresses': [], 'coordinates': None}
         if name not in venues[vid]['rawNames']:
@@ -455,31 +468,14 @@ def run(args):
         if not any(r['venueId'] == venue['id'] and r['evidenceStatus'] == 'confirmed_regular' for r in relations.values()):
             continue
         state = 'unmatched'
-        school = next((s for s in SCHOOLS.values() if s[0] == venue['name']), None)
         try:
-            if school:
-                    addresses = [r['trainingAddress'] for r in relations.values() if r['venueId'] == venue['id'] and r['evidenceStatus'] == 'confirmed_regular']
-                    contact = fetch.get(school[3])
-                    resolution = corroborate_school_address(school, addresses, contact)
-                    venue['address'] = resolution['resolvedAddress']
-                    venue['addressResolution'] = resolution
-                    venue['addressSourceUrl'] = school[3]
-                    eid = stable('evidence', venue['id'] + 'address-resolution')
-                    evidence[eid] = {'id': eid, 'kind': 'address_resolution', 'venueId': venue['id'], **resolution}
-            # Both G-NAF and fallback are downstream of school address validation.
-            coord, state = geocoder.match(venue['address'])
-            venue['coordinates'] = coord
-            if not coord and state != 'ambiguous' and school:
-                    if venue['name'] in SCHOOL_CODES:
-                        code = SCHOOL_CODES[venue['name']]
-                        query = school_query(code)
-                        locations = fetch.get(query)
-                        venue['coordinates'] = official_school_coordinates(locations['html'], venue['name'], code, query, school[1])
-                    else:
-                        maps = fetch.get(school[4])
-                        venue['coordinates'] = campus_coordinates(maps['html'], school[4], school[1])
+            addresses = [r['trainingAddress'] for r in relations.values() if r['venueId'] == venue['id'] and r['evidenceStatus'] == 'confirmed_regular']
+            resolution = resolve_geocoding(venue, addresses, fetch, geocoder, geocoding_records)
+            state = venue['geocodingStatus']
+            eid = stable('evidence', venue['id'] + 'address-resolution')
+            evidence[eid] = {'id': eid, 'kind': 'address_resolution', 'venueId': venue['id'], **resolution}
         except Exception as exc:
-            state = 'address_unresolved'
+            state = venue.get('geocodingStatus', 'address_unresolved')
             venue['geocodingNote'] = str(exc)
         venue['geocodingStatus'] = state
         if not venue['coordinates']:
@@ -494,11 +490,12 @@ def run(args):
             p = venue['coordinates']
             features.append({'type': 'Feature', 'id': venue['id'], 'geometry': {'type': 'Point', 'coordinates': [p['longitude'], p['latitude']]},
                              'properties': {'venueId': venue['id'], 'name': venue['name'], 'address': venue['address'], 'clubIds': sorted({r['clubId'] for r in confirmed}),
-                                            'coordinateSource': p['source'], 'precision': p['precision'], 'sourceUrl': p['sourceUrl']}})
+                                            'coordinateSource': p['source'], 'precision': p['precision'], 'sourceUrl': p['sourceUrl'],
+                                            **{k:p[k] for k in ('sourceType','verificationStatus','checkedAt','attribution','licence','licenceUrl','matchedAddress','dataCurrency','featureId','coordinateMethod') if k in p}}})
     discovered = [re.sub(r'\s*\([^)]*\)', '', c['name']) for c in clubs]
     summary = {'checkedAt': max([directory['checkedAt']] + [m['checkedAt'] for m in fetch.manifest]), 'runAt': now(),
-               'pipelineVersion': 'swm-v2-coverage-2', 'pipelineSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-               'coordinateAttribution': COORDINATE_ATTRIBUTION,
+               'pipelineVersion': 'swm-v2-geocoding-3', 'pipelineSha256': hashlib.sha256(Path(__file__).read_bytes() + Path(__file__).with_name('geocoding.py').read_bytes() + verification_file.read_bytes()).hexdigest(),
+               'coordinateAttribution': ' | '.join(sorted({v['coordinates']['attribution'] for v in venues.values() if v['coordinates']})),
                'sourceCoverage': {c['id']: {kind: sum(r['clubId']==c['id'] and r['type']==kind for r in source_registry) for kind in ('html','facebook','pdf','image')} for c in clubs},
                'visualReviewedSources': {kind: sum(r['type']==kind and r.get('visualReviewApplied',False) for r in source_registry) for kind in ('html','facebook','pdf','image')},
                'processedSources': {kind: sum(r['type']==kind and r['status']=='read' for r in source_registry) for kind in ('html','facebook','pdf','image')},
@@ -507,6 +504,10 @@ def run(args):
                'uniqueTrainingVenues': len({r['venueId'] for r in relations.values() if r['evidenceStatus'] == 'confirmed_regular'}),
                'gnafMatchedVenues': sum(v['coordinates'] is not None and v['coordinates']['source'] == 'G-NAF' for v in venues.values()),
                'verifiedFallbackCoordinates': sum(v['coordinates'] is not None and v['coordinates']['source'] != 'G-NAF' for v in venues.values()),
+               'officialCampusCoordinates': sum(bool(v['coordinates'] and v['coordinates'].get('sourceType') == 'official_school_campus') for v in venues.values()),
+               'officialSportsCoordinates': sum(bool(v['coordinates'] and v['coordinates'].get('sourceType') == 'official_sports_venue') for v in venues.values()),
+               'openGeospatialCoordinates': sum(bool(v['coordinates'] and v['coordinates'].get('sourceType') == 'verified_open_geospatial_fallback') for v in venues.values()),
+               'confirmedRelationships': sum(r['evidenceStatus'] == 'confirmed_regular' for r in relations.values()),
                'mappedVenues': len(features), 'reviewQueueItems': len(review),
                'gnafStatus': 'Verified' if any(v['coordinates'] and v['coordinates']['source'] == 'G-NAF' for v in venues.values()) else 'Not Verified — no usable real G-NAF match',
                'baselineMissing': sorted(set(BASELINE) - set(discovered)), 'baselineAdditional': sorted(set(discovered) - set(BASELINE)),
@@ -521,8 +522,6 @@ def run(args):
     private_file.write_text(json.dumps(pilot, ensure_ascii=False, indent=2) + '\n')
     pilot = public_projection(pilot)
     summary = pilot['summary']
-    for feature in features:
-        feature['properties']['attribution'] = COORDINATE_ATTRIBUTION
     args.output.mkdir(parents=True, exist_ok=True)
     for name, obj in [('pilot.json', pilot), ('venues.geojson', {'type':'FeatureCollection','features':features}), ('review.json',pilot['reviewItems']), ('summary.json',summary)]:
         temporary = args.output / (name + '.tmp')
@@ -540,7 +539,7 @@ def public_projection(pilot):
     result = {
         'associations': pilot['associations'],
         'clubs': [fields(c, 'id name associationId website sourceUrl checkedAt eligibilityNote') for c in pilot['clubs']],
-        'venues': [fields(v, 'id name address suburb coordinates addressSourceUrl geocodingStatus') for v in pilot['venues']],
+        'venues': [fields(v, 'id name address suburb coordinates addressSourceUrl geocodingStatus gnafStatus') for v in pilot['venues']],
         'clubVenues': [fields(r, 'id clubId venueId activityType sourceUrl sourceDate checkedAt evidenceStatus evidenceId') for r in pilot['clubVenues']],
         'evidence': [fields(e, 'id kind clubId venueId sourceUrl sourceDate checkedAt status') for e in pilot['evidence']],
         'reviewItems': [],
@@ -548,7 +547,7 @@ def public_projection(pilot):
     }
     for venue in result['venues']:
         if venue.get('coordinates'):
-            venue['coordinates'] = fields(venue['coordinates'], 'longitude latitude source sourceUrl precision matchedAddress centreCode dataCurrency attribution gnafPid release')
+            venue['coordinates'] = fields(venue['coordinates'], 'longitude latitude source sourceUrl sourceType precision matchedAddress centreCode campus dataCurrency attribution licence licenceUrl verificationStatus checkedAt gnafPid release featureId coordinateMethod')
     for item in pilot['reviewItems']:
         public = fields(item, 'id clubId venueId sourceUrl checkedAt status')
         reason = item['reason']
@@ -584,8 +583,9 @@ def main():
     parser.add_argument('--visual-reviews', type=Path, help='Project-private source-hash-bound verified visual extraction JSON')
     parser.add_argument('--gnaf-csv', type=Path)
     parser.add_argument('--gnaf-index', type=Path)
+    parser.add_argument('--geocoding-verifications', type=Path, help='Versioned verified address/source records; no embedded coordinates')
     args = parser.parse_args()
-    for p in [args.cache, args.output, args.gnaf_csv, args.gnaf_index, args.visual_reviews]:
+    for p in [args.cache, args.output, args.gnaf_csv, args.gnaf_index, args.visual_reviews, args.geocoding_verifications]:
         if p and not p.resolve().is_relative_to(ROOT):
             parser.error('All inputs and outputs must remain inside this V2 worktree')
     try:

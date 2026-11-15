@@ -12,6 +12,7 @@ export interface PilotVenue {
   name: string
   address: string
   suburb?: string
+  addressSourceUrl?: string
   coordinates?: {
     longitude: number
     latitude: number
@@ -19,6 +20,12 @@ export interface PilotVenue {
     sourceUrl: string
     precision: string
     matchedAddress?: string
+    sourceType?: string
+    verificationStatus?: string
+    checkedAt?: string
+    attribution?: string
+    licence?: string
+    licenceUrl?: string
   } | null
 }
 export interface ClubVenue {

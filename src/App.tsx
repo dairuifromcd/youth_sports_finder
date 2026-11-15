@@ -72,6 +72,7 @@ export default function App() {
                     {mapped && <button className="show-venue" type="button" onClick={() => setFocusRequest({ venueId: venue.id })}>Show training venue on map</button>}
                     <SourceLink url={relation?.sourceUrl}>Training source</SourceLink>
                     {venue.coordinates && <SourceLink url={venue.coordinates.sourceUrl}>Coordinate source</SourceLink>}
+                    <SourceLink url={venue.addressSourceUrl}>Verified address source</SourceLink>
                   </div>
                 })}
                 <div className="provider-links"><SourceLink url={club.website}>Club information</SourceLink><SourceLink url={club.sourceUrl}>Association affiliation</SourceLink></div>

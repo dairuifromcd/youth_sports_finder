@@ -15,6 +15,10 @@ function providerPopup(group: TrainingLocation, onSelect: (id: string) => void):
   const addText = (tag: string, text: string) => {
     const element = document.createElement(tag)
     element.textContent = text
+    if (tag === 'h2') {
+      element.tabIndex = -1
+      element.dataset.popupFocus = 'true'
+    }
     content.append(element)
   }
   const addLink = (text: string, url: string) => {
@@ -32,6 +36,7 @@ function providerPopup(group: TrainingLocation, onSelect: (id: string) => void):
     addText('p', venue.address)
     addText('p', `${venue.coordinates?.precision.replaceAll('_', ' ')} · ${venue.coordinates?.source}. Approximate location; not a hall entrance.`)
     if (venue.coordinates) addLink('Coordinate source', venue.coordinates.sourceUrl)
+    if (venue.addressSourceUrl) addLink('Verified address source', venue.addressSourceUrl)
   }
   addText('p', 'Confirmed regular training for:')
   const list = document.createElement('ul')
@@ -51,6 +56,9 @@ function providerPopup(group: TrainingLocation, onSelect: (id: string) => void):
   }
   content.append(list)
   for (const relation of group.relationships) addLink('Training source', relation.sourceUrl)
+  for (const venue of group.venues) {
+    if (venue.coordinates?.licenceUrl) addLink(venue.coordinates.licence ?? 'Data licence', venue.coordinates.licenceUrl)
+  }
   return content
 }
 
