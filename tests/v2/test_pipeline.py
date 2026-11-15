@@ -11,6 +11,17 @@ spec = importlib.util.spec_from_file_location('pipeline', ROOT/'scripts/v2/run_p
 p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
 
+def fixture_collector(factory):
+    class FixtureCollector:
+        def __init__(self, *args): self.fetcher = factory(*args)
+        def read(self, url, hosts):
+            try:
+                obj = self.fetcher.get(url)
+            except Exception as exc:
+                raise p.SourceError('network_error', str(exc))
+            return {**obj, 'finalUrl':url, 'type':'html', 'text':obj['html'], 'status':'read'}
+    return FixtureCollector
+
 class PipelineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -75,7 +86,7 @@ class PipelineTests(unittest.TestCase):
             old = folder/'pilot.json'
             old.write_text('existing-approved-data')
             args = SimpleNamespace(cache=folder/'cache', output=folder, offline=True, refresh=False, gnaf_csv=None, gnaf_index=None)
-            with patch.object(p, 'Fetcher', FailedClubFetcher):
+            with patch.object(p, 'Fetcher', FailedClubFetcher), patch.object(p, 'Collector', fixture_collector(FailedClubFetcher)):
                 with self.assertRaisesRegex(RuntimeError, 'Systemic discovery failure'):
                     p.run(args)
             self.assertEqual(old.read_text(), 'existing-approved-data')
@@ -86,7 +97,7 @@ class PipelineTests(unittest.TestCase):
             def __init__(self, *args):
                 self.manifest, self.errors, self.failure_times = [], [], {}
             def get(self, url):
-                html = directory if url == p.DIRECTORY else '<p>TRAINING SCHEDULE</p><p>Monday</p><p>Warrigal Rd State School</p><p>Team: Synthetic test</p>'
+                html = directory if url == p.DIRECTORY else '<p>TRAINING SCHEDULE</p><p>Monday</p><p>Warrigal Rd State School</p><p>312 Warrigal Road, Eight Mile Plains QLD 4113</p><p>Team: Synthetic test</p>'
                 if url == p.SCHOOLS['Warrigal Rd State School'][3]:
                     html = '314 Warrigal Road, Eight Mile Plains QLD 4113'
                 return {'url':url,'checkedAt':p.now(),'sha256':'fixture','html':html}
@@ -98,7 +109,7 @@ class PipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
             folder = Path(temp)
             args = SimpleNamespace(cache=folder/'cache',output=folder,offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
-            with patch.object(p, 'Fetcher', FakeFetcher), patch.object(p, 'Geocoder', FakeGeocoder), patch.object(p, 'current_summer_source', return_value=True):
+            with patch.object(p, 'Fetcher', FakeFetcher), patch.object(p, 'Collector', fixture_collector(FakeFetcher)), patch.object(p, 'Geocoder', FakeGeocoder), patch.object(p, 'current_summer_source', return_value=True):
                 result = p.run(args)
             self.assertEqual(calls, [])
             self.assertEqual(result['mappedVenues'], 0)
@@ -116,14 +127,14 @@ class PipelineTests(unittest.TestCase):
                 elif url == p.SOURCES['Algester Hawks'][0]:
                     html = 'Club trainings at Yugumbir State School or Calamvale College'
                 elif url in p.SOURCES['Runcorn Rockets']:
-                    html = '<p>TRAINING SCHEDULE</p><p>Monday</p><p>Calamvale CC School Gymnasium</p><p>Team: Synthetic test</p>'
+                    html = '<p>TRAINING SCHEDULE</p><p>Monday</p><p>Calamvale CC School Gymnasium</p><p>School Access Rd, off Hamish St, Calamvale QLD 4116</p><p>Team: Synthetic test</p>'
                 else:
                     raise RuntimeError('Official address unavailable in this synthetic test')
                 return {'url':url,'checkedAt':p.now(),'sha256':'fixture','html':html}
         with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
             folder = Path(temp)
             args = SimpleNamespace(cache=folder/'cache',output=folder,offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
-            with patch.object(p, 'Fetcher', FakeFetcher), patch.object(p, 'current_summer_source', return_value=True):
+            with patch.object(p, 'Fetcher', FakeFetcher), patch.object(p, 'Collector', fixture_collector(FakeFetcher)), patch.object(p, 'current_summer_source', return_value=True):
                 p.run(args)
             pilot = json.loads((folder/'pilot.json').read_text())
             venue = next(v for v in pilot['venues'] if v['name'] == 'Calamvale Community College')
@@ -134,14 +145,72 @@ class PipelineTests(unittest.TestCase):
             self.assertIn('Calamvale College (community directory)', venue['rawAddresses'])
             self.assertIn(venue['address'], venue['rawAddresses'])
             self.assertIsNone(venue['coordinates'])
+    def test_generic_document_activity_does_not_confirm_every_venue(self):
+        directory='<h2>AFFILIATED CLUBS</h2><p>Runcorn Rockets</p><p>President: A</p><p>a@example.org</p><h2>FEES</h2>'
+        class DirectoryFetcher:
+            def __init__(self,*args):self.manifest=[];self.errors=[];self.failure_times={}
+            def get(self,url):
+                if url!=p.DIRECTORY:raise ValueError('No official address evidence in fixture')
+                return {'url':url,'html':directory,'checkedAt':p.now(),'sha256':'directory'}
+        source={'url':'https://www.rocketsbasketball.com.au/mixed.pdf','finalUrl':'https://www.rocketsbasketball.com.au/mixed.pdf','type':'pdf','trusted':True,'checkedAt':p.now(),'sha256':'mixed','text':'Summer 2026/27 Team Training Monday Nissan Arena. Competition Tuesday Example Stadium.'}
+        registry=[{'clubId':'fixture','type':'pdf','status':'read','sourceUrl':source['url']}]
+        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+            args=SimpleNamespace(cache=Path(temp)/'cache',output=Path(temp),offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
+            with patch.object(p,'Fetcher',DirectoryFetcher),patch.object(p,'crawl',return_value=([source],registry)):
+                result=p.run(args)
+            self.assertEqual(result['clubsWithConfirmedTraining'],0)
+            pilot=json.loads(p.private_output_path(args.output).read_text())
+            self.assertTrue(pilot['clubVenues'])
+            self.assertTrue(all(r['evidenceStatus']=='candidate' for r in pilot['clubVenues']))
+
+    def test_confirmed_relation_evidence_cannot_be_downgraded_by_generic_candidate(self):
+        directory='<h2>AFFILIATED CLUBS</h2><p>Runcorn Rockets</p><p>President: A</p><p>a@example.org</p><h2>FEES</h2>'
+        class DirectoryFetcher:
+            def __init__(self,*args):self.manifest=[];self.errors=[];self.failure_times={}
+            def get(self,url):
+                if url!=p.DIRECTORY:raise ValueError('No official address evidence in fixture')
+                return {'url':url,'html':directory,'checkedAt':p.now(),'sha256':'directory'}
+        source={'url':'https://www.rocketsbasketball.com.au/new-training','finalUrl':'https://www.rocketsbasketball.com.au/new-training','type':'html','trusted':True,'checkedAt':p.now(),'sha256':'confirmed-fixture','text':'<p>Summer 2026/27</p><p>TRAINING SCHEDULE</p><p>Monday</p><p>Nissan Arena</p><p>590 Mains Road, Nathan QLD 4111</p><p>Team: U16 Girls</p>'}
+        registry=[{'clubId':'fixture','type':'html','status':'read','sourceUrl':source['url']}]
+        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+            args=SimpleNamespace(cache=Path(temp)/'cache',output=Path(temp),offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
+            with patch.object(p,'Fetcher',DirectoryFetcher),patch.object(p,'crawl',return_value=([source],registry)):
+                p.run(args)
+            pilot=json.loads(p.private_output_path(args.output).read_text())
+            relation=next(r for r in pilot['clubVenues'] if r['evidenceStatus']=='confirmed_regular')
+            evidence=next(e for e in pilot['evidence'] if e['id']==relation['evidenceId'])
+            self.assertEqual(evidence['status'],'confirmed_regular')
+            self.assertEqual(evidence['contentHash'],'confirmed-fixture')
+    def test_downloaded_image_can_use_verified_visual_without_claiming_ocr(self):
+        directory='<h2>AFFILIATED CLUBS</h2><p>Runcorn Rockets</p><p>President: A</p><p>a@example.org</p><h2>FEES</h2>'
+        class DirectoryFetcher:
+            def __init__(self,*args):self.manifest=[];self.errors=[];self.failure_times={}
+            def get(self,url):
+                if url!=p.DIRECTORY:raise ValueError('No address evidence in fixture')
+                return {'url':url,'html':directory,'checkedAt':p.now(),'sha256':'directory'}
+        source={'url':'https://www.rocketsbasketball.com.au/training.jpg','finalUrl':'https://www.rocketsbasketball.com.au/training.jpg','type':'image','status':'visual_review_required','trusted':True,'checkedAt':p.now(),'sha256':'image-fixture','text':'','parentUrl':'https://www.rocketsbasketball.com.au/'}
+        registry=[{'clubId':'fixture','type':'image','status':'visual_review_required','sourceUrl':source['url']}]
+        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+            folder=Path(temp); visual=folder/'visual.json'
+            record={'attestationVersion':1,'clubId':p.stable('club',p.ASSOCIATION+' Runcorn Rockets'),'parentUrl':source['parentUrl'],'verificationStatus':'verified','reviewMethod':'Synthetic unit test only','sourceUrl':source['url'],'sha256':'image-fixture','visualVerified':True,'period':'2026 Term 4','activities':[{'venueName':'Example State School','activityType':'regular_team_training','evidenceText':'Synthetic verified row'}]}
+            visual.write_text(json.dumps({'reviews':[record]}))
+            args=SimpleNamespace(cache=folder/'cache',output=folder/'output',offline=True,refresh=False,gnaf_csv=None,gnaf_index=None,visual_reviews=visual)
+            with patch.object(p,'Fetcher',DirectoryFetcher),patch.object(p,'crawl',return_value=([source],registry)):
+                result=p.run(args)
+                self.assertEqual(result['clubsWithConfirmedTraining'],1)
+                self.assertEqual(result['processedSources']['image'],0)
+                self.assertEqual(result['visualReviewedSources']['image'],1)
+                record['sha256']='wrong-hash';visual.write_text(json.dumps({'reviews':[record]}))
+                args.output=folder/'wrong-hash'
+                self.assertEqual(p.run(args)['clubsWithConfirmedTraining'],0)
     def test_viewport_coordinates_cannot_be_campus(self):
         self.assertIsNone(p.campus_coordinates('<iframe src="https://google.com/maps?ll=-27.5,153.0"></iframe>', 'https://school.test', 'address'))
     def test_historical_season_and_stale_source_never_current(self):
         self.assertFalse(p.current_summer_source({'checkedAt':p.now(), 'html':'Summer Season 2020/2021'}))
-        self.assertFalse(p.current_summer_source({'checkedAt':'2020-11-14T00:00:00+00:00', 'html':'Summer Season 2026/2027'}))
+        self.assertTrue(p.current_summer_source({'checkedAt':'2020-11-14T00:00:00+00:00', 'html':'Summer Season 2026/2027'}))
     def test_offline_cache_and_timestamp(self):
         with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
-            url = 'https://fixture.test/page'
+            url = p.DIRECTORY
             key = p.hashlib.sha256(url.encode()).hexdigest()
             obj = {'url':url,'checkedAt':'2026-01-01T00:00:00+00:00','sha256':'test','html':'test'}
             (Path(temp)/(key+'.json')).write_text(json.dumps(obj))
@@ -149,6 +218,32 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(fetch.get(url)['checkedAt'], '2026-01-01T00:00:00+00:00')
             with self.assertRaises(RuntimeError):
                 fetch.get('https://fixture.test/uncached')
+
+    def test_untrusted_facebook_cannot_confirm_training(self):
+        directory = '<h2>AFFILIATED CLUBS</h2><p>Sunnybank Hills Hurricanes</p><p>President: Adult</p><p>a@example.org</p><h2>FEES</h2>'
+        class FakeFetcher:
+            def __init__(self, *args):
+                self.manifest, self.errors, self.failure_times = [], [], {}
+            def get(self, url):
+                return {'url':url,'checkedAt':p.now(),'sha256':'fixture','html':directory}
+        source = {'url':'https://www.facebook.com/profile.php?id=123','finalUrl':'https://www.facebook.com/profile.php?id=123','type':'facebook','status':'read','checkedAt':p.now(),'sha256':'fixture','trusted':False,'text':'Summer 2026/27. All team training will be held at Example State School (1 Example Road, Example QLD 4111)'}
+        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+            folder=Path(temp)
+            args=SimpleNamespace(cache=folder/'cache',output=folder,offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
+            with patch.object(p,'Fetcher',FakeFetcher), patch.object(p,'crawl',return_value=([source],[])):
+                result=p.run(args)
+            pilot=json.loads((folder/'pilot.json').read_text())
+            self.assertEqual(result['clubsWithConfirmedTraining'],0)
+            self.assertTrue(all(r['evidenceStatus']!='confirmed_regular' for r in pilot['clubVenues']))
+
+    def test_attestation_identity_and_version_fail_closed(self):
+        review=json.loads((ROOT/'data/v2/evidence/training-attestations.json').read_text())['reviews'][0]
+        source={'url':review['sourceUrl'],'sha256':review['sha256'],'parentUrl':review['parentUrl'],'trusted':True}
+        self.assertTrue(p.attestation_matches(review,source,review['clubId']))
+        for key,value in [('attestationVersion',None),('attestationVersion',2),('sha256','changed'),('clubId','wrong'),('parentUrl','https://wrong.test/'),('verificationStatus','candidate')]:
+            changed=dict(review);changed[key]=value
+            self.assertFalse(p.attestation_matches(changed,source,review['clubId']))
+        self.assertFalse(p.attestation_matches(review,{**source,'trusted':False},review['clubId']))
 
 if __name__ == '__main__':
     unittest.main()

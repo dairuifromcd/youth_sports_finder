@@ -1,17 +1,79 @@
 {
-  "checkedAt": "2026-11-14T09:28:21+00:00",
-  "runAt": "2026-11-14T09:47:50+00:00",
-  "pipelineVersion": "swm-v2-1",
+  "checkedAt": "2026-11-14T11:23:03+00:00",
+  "runAt": "2026-11-15T09:08:55+00:00",
+  "pipelineVersion": "swm-v2-coverage-2",
   "coordinateAttribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+  "sourceCoverage": {
+    "club-a905c6238fa75c01": {
+      "html": 7,
+      "facebook": 1,
+      "pdf": 0,
+      "image": 0
+    },
+    "club-738946751486ae10": {
+      "html": 2,
+      "facebook": 0,
+      "pdf": 0,
+      "image": 0
+    },
+    "club-1558b9149e28871f": {
+      "html": 4,
+      "facebook": 0,
+      "pdf": 6,
+      "image": 0
+    },
+    "club-9aa679826dae07cb": {
+      "html": 1,
+      "facebook": 1,
+      "pdf": 1,
+      "image": 0
+    },
+    "club-735a3cf4a1a90684": {
+      "html": 9,
+      "facebook": 1,
+      "pdf": 0,
+      "image": 1
+    },
+    "club-af34fe7e39854aaf": {
+      "html": 5,
+      "facebook": 1,
+      "pdf": 0,
+      "image": 0
+    },
+    "club-ae06666c394909cc": {
+      "html": 1,
+      "facebook": 1,
+      "pdf": 10,
+      "image": 2
+    },
+    "club-1d7fc48713f3b32c": {
+      "html": 15,
+      "facebook": 1,
+      "pdf": 0,
+      "image": 2
+    }
+  },
+  "visualReviewedSources": {
+    "html": 0,
+    "facebook": 0,
+    "pdf": 1,
+    "image": 1
+  },
+  "processedSources": {
+    "html": 23,
+    "facebook": 0,
+    "pdf": 14,
+    "image": 4
+  },
   "associationCount": 1,
   "clubCount": 8,
   "clubsAttempted": 8,
-  "clubsWithConfirmedTraining": 3,
-  "uniqueTrainingVenues": 8,
+  "clubsWithConfirmedTraining": 4,
+  "uniqueTrainingVenues": 10,
   "gnafMatchedVenues": 0,
   "verifiedFallbackCoordinates": 2,
   "mappedVenues": 2,
-  "reviewQueueItems": 22,
+  "reviewQueueItems": 69,
   "gnafStatus": "Not Verified — no usable real G-NAF match",
   "baselineMissing": [],
   "baselineAdditional": [],

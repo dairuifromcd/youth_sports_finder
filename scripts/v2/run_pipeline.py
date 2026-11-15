@@ -13,11 +13,15 @@ import sqlite3
 import sys
 import time
 import urllib.request
+import urllib.parse
 import urllib.robotparser
 from datetime import datetime, timezone, timedelta
-from html import unescape
+from html import unescape, escape
 from html.parser import HTMLParser
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from discovery import Collector, SourceError, crawl, association_links, period_status, activity_type, venue_candidates
 
 ROOT = Path(__file__).resolve().parents[2]
 DIRECTORY = 'https://www.piratesbasketball.net.au/juniorclub'
@@ -141,63 +145,20 @@ class Fetcher:
                 self.failure_times[url] = obj['checkedAt']
             raise
     def _get(self, url):
-        key = hashlib.sha256(url.encode()).hexdigest()
-        file = self.cache / (key + '.json')
-        if file.exists() and not self.refresh:
-            obj = json.loads(file.read_text())
-            age = datetime.now(timezone.utc) - datetime.fromisoformat(obj['checkedAt'])
-            if self.offline or age < timedelta(days=7):
-                self.manifest.append({k: obj[k] for k in ('url', 'checkedAt', 'sha256')})
-                return obj
-        if self.offline:
-            raise RuntimeError('Offline cache miss: ' + url)
-        if url.lower().endswith('.pdf'):
-            raise RuntimeError('PDF evidence requires manual text review; no automatic training inference')
-        # Never authenticate or attempt to circumvent Facebook access controls.
-        if 'facebook.com' in url:
-            raise RuntimeError('Facebook not fetched: no login or access-control bypass; public page requires review')
-        from urllib.parse import urlsplit
-        p = urlsplit(url)
-        origin = p.scheme + '://' + p.netloc
-        if origin not in self.robots:
-            robot = urllib.robotparser.RobotFileParser()
-            try:
-                with urllib.request.urlopen(origin + '/robots.txt', timeout=15) as r:
-                    robot.parse(r.read(512_000).decode('utf-8', errors='replace').splitlines())
-                self.robots[origin] = robot
-            except Exception:
-                self.robots[origin] = None
-        robot = self.robots[origin]
-        if robot and not robot.can_fetch('YouthSportsFinder', url):
-            raise RuntimeError('robots.txt disallows: ' + url)
-        delay = max(1.0, (robot.crawl_delay('YouthSportsFinder') or 0) if robot else 0)
-        time.sleep(max(0, delay - (time.monotonic() - self.last_request)))
-        req = urllib.request.Request(url, headers={'User-Agent': 'YouthSportsFinder/2.0 (public organisation training-venue research)'})
-        self.last_request = time.monotonic()
-        with urllib.request.urlopen(req, timeout=25) as r:
-            raw = r.read(5_000_001)
-            if len(raw) > 5_000_000:
-                raise RuntimeError('Page exceeds 5 MB cap')
-            html = raw.decode('utf-8', errors='replace')
-        obj = {'url': url, 'checkedAt': now(), 'sha256': hashlib.sha256(raw).hexdigest(), 'html': html}
-        file.write_text(json.dumps(obj, ensure_ascii=False))
-        failure = self.cache / (key + '.error.json')
-        if failure.exists():
-            failure.unlink()
-        self.manifest.append({k: obj[k] for k in ('url', 'checkedAt', 'sha256')})
+        hosts = {urllib.parse.urlsplit(u).hostname for urls in SOURCES.values() for u in urls}
+        hosts |= {urllib.parse.urlsplit(u).hostname for school in SCHOOLS.values() for u in school[3:] if u}
+        hosts |= {'spatial-gis.information.qld.gov.au', 'www.piratesbasketball.net.au'}
+        if not hasattr(self, 'collector'):
+            self.collector = Collector(self.cache, self.offline, self.refresh)
+        result = self.collector.read(url, hosts)
+        obj = {'url':result['url'],'checkedAt':result['checkedAt'],'sha256':result['sha256'],
+               'html':result['text'] if result['type']=='html' else '<pre>'+escape(result['text'])+'</pre>'}
+        self.manifest.append({k:obj[k] for k in ('url','checkedAt','sha256')})
         return obj
 
 def current_summer_source(source):
-    """Do not keep a historical season current forever, even in offline mode."""
-    checked = datetime.fromisoformat(source['checkedAt'])
-    today = datetime.now(timezone.utc)
-    if today - checked > timedelta(days=30):
-        return False
-    for year, end in re.findall(r'(20\d{2})\s*/\s*(20\d{2}|\d{2})', Page(source['html']).text):
-        y, e = int(year), int(end) if len(end) == 4 else int(year[:2] + end)
-        if e == y + 1 and datetime(y, 10, 1, tzinfo=timezone.utc) <= today < datetime(e, 4, 1, tzinfo=timezone.utc):
-            return True
-    return False
+    """Explicit current season wins over age of publication/collection."""
+    return period_status(Page(source['html']).text) == 'current'
 
 def corroborate_school_address(school, raw_addresses, source):
     """A reviewed school alias never licenses silently changing a house number."""
@@ -314,18 +275,36 @@ def campus_coordinates(html, source_url, address):
     return {'longitude': lon, 'latitude': lat, 'source': 'Official school embedded map (campus fallback)',
             'sourceUrl': source_url, 'precision': 'school_campus', 'matchedAddress': address}
 
+def attestation_matches(review, source, club_id):
+    return bool(review.get('attestationVersion') == 1 and
+                all(review.get(k) for k in ('clubId','parentUrl','sourceUrl','sha256','reviewMethod','period')) and
+                review.get('sourceUrl') == source.get('url') and review.get('sha256') == source.get('sha256') and
+                review.get('visualVerified') is True and source.get('trusted') is True and
+                review.get('clubId') == club_id and review.get('parentUrl') == source.get('parentUrl') and
+                review.get('verificationStatus') == 'verified')
+
+
 def run(args):
     fetch = Fetcher(args.cache, args.offline, args.refresh)
     directory = fetch.get(DIRECTORY)  # systemic failure must not touch good output
     clubs = extract_clubs(directory['html'], directory['checkedAt'])
     geocoder = Geocoder(args.gnaf_csv, args.gnaf_index)
     venues, relations, evidence, review = {}, {}, {}, {}
+    baseline_file = ROOT/'public/data/v2/pilot.json'
+    prior_venues = json.loads(baseline_file.read_text()).get('venues', []) if baseline_file.exists() else []
+    # Reuse V2 physical identity only; never import prior training decisions.
+    prior_identity = {normalize(v['name']):v for v in prior_venues}
     def item(club, reason, url, venue=None, status='unresolved'):
         key = stable('review', club['id'] + reason + str(venue))
         review[key] = {'id': key, 'clubId': club['id'], 'venueId': venue, 'reason': reason,
                        'sourceUrl': url, 'checkedAt': club['checkedAt'], 'status': status}
-    def relation(club, name, address, suburb, source, status='confirmed_regular', note=None):
+    def relation(club, name, address, suburb, source, status='confirmed_regular', note=None, activity='regular_team_training'):
+        if status == 'confirmed_regular' and not source.get('trusted', False):
+            status = 'candidate'
+            note = 'Club source identity not verified; ' + (note or 'Training requires verification')
         # A reviewed alias, shared across clubs, uses one physical campus ID.
+        prior = prior_identity.get(normalize(name))
+        if not suburb and prior:suburb = prior.get('suburb','')
         canonical = SCHOOLS.get(name, (name, address, suburb, None, None))
         vid = stable('venue', canonical[0] + ' ' + canonical[2])
         if vid not in venues:
@@ -340,18 +319,27 @@ def run(args):
                 venues[vid]['address'] = address
         date_match = re.search(r'Updated\s+(\d{1,2})/(\d{1,2})/(20\d{2})', Page(source['html']).text, re.I)
         source_date = datetime(int(date_match[3]), int(date_match[2]), int(date_match[1])).date().isoformat() if date_match else None
+        rid = stable('club-venue', club['id'] + vid)
+        if rid in relations and relations[rid]['evidenceStatus']=='confirmed_regular' and status!='confirmed_regular':
+            item(club, note or 'Additional source requires review', source['url'], vid, status)
+            return
         eid = stable('evidence', source['url'] + club['id'] + vid)
         evidence[eid] = {'id': eid, 'kind': 'training_relationship', 'sourceUrl': source['url'], 'sourceDate': source_date,
                          'checkedAt': source['checkedAt'], 'contentHash': source['sha256'], 'status': status,
                          'basis': note or 'Club official current weekly team training schedule explicitly names venue'}
         rid = stable('club-venue', club['id'] + vid)
         relations[rid] = {'id': rid, 'clubId': club['id'], 'venueId': vid, 'venueName': name,
-                          'trainingAddress': address, 'activityType': 'regular_team_training', 'sourceUrl': source['url'],
+                          'trainingAddress': address, 'activityType': activity, 'sourceUrl': source['url'],
                           'sourceDate': source_date, 'checkedAt': source['checkedAt'], 'evidenceStatus': status, 'evidenceId': eid,
                           'note': note}
         if status != 'confirmed_regular':
             item(club, note or 'Training relationship requires verification', source['url'], vid, status)
     read_club_sources = set()
+    source_registry = []
+    collector = Collector(args.cache, args.offline, args.refresh)
+    fb_links = association_links(directory['html'], clubs, normalize)
+    visual_file = getattr(args, 'visual_reviews', None) or ROOT/'data/v2/evidence/training-attestations.json'
+    visual_reviews = json.loads(visual_file.read_text()).get('reviews', []) if visual_file.exists() else []
     for club in clubs:
         for kind, basis in [('association_affiliation', 'Official SWM affiliated junior club directory'), ('junior_eligibility', 'SWM Junior Club Competition directory; school-only restriction retained where stated')]:
             eid = stable('evidence', DIRECTORY + club['id'] + kind)
@@ -364,55 +352,99 @@ def run(args):
         if not key:
             item(club, 'New directory club: no reviewed discovery adapter', DIRECTORY)
             continue
-        for url in SOURCES[key]:
+        seeds = SOURCES[key]
+        discovered, registry = crawl(club, seeds, collector, fb_links.get(club['id'], []))
+        source_registry.extend(registry)
+        for record in registry:
+            if record['status'] != 'read':
+                attempts.append({'sourceUrl':record['sourceUrl'], 'checkedAt':record.get('checkedAt', club['checkedAt']), 'outcome':record['status']})
+                item(club, 'Source unavailable: '+record['status'], record['sourceUrl'])
+        for collected in discovered:
+            url = collected['url']
             try:
-                source = fetch.get(url)
+                source = {'trusted':collected.get('trusted',False),'url':url,'checkedAt':collected['checkedAt'],'sha256':collected['sha256'], 'html':collected['text'] if collected['type']=='html' else '<pre>'+escape(collected['text'])+'</pre>'}
+                fetch.manifest.append({k:source[k] for k in ('url','checkedAt','sha256')})
                 page = Page(source['html'])
                 if url != DIRECTORY:
                     read_club_sources.add(url)
-                attempts.append({'sourceUrl': url, 'checkedAt': source['checkedAt'], 'outcome': 'read'})
-                if key == 'Sunnybank Hills Hurricanes' and current_summer_source(source) and re.search(r'All\s+team\s+training\s+will\s+be\s+held\s+at\s+Sunnybank Hills State School', page.text, re.I):
-                    relation(club, 'Sunnybank Hills State School', '77 Symons Road, Sunnybank Hills QLD 4109', 'Sunnybank Hills', source,
-                             note='2026/2027 summer registration explicitly locates all team training here; confirm session with club')
+                attempts.append({'sourceUrl': url, 'checkedAt': source['checkedAt'], 'outcome': 'downloaded_visual_review_required' if collected.get('status')=='visual_review_required' else 'read'})
+                training_location = re.search(r'All\s+team\s+training\s+will\s+be\s+held\s+at\s+([^\n(]+)\s*\(([^)]+)\)',page.text,re.I)
+                if current_summer_source(source) and training_location:
+                    name,address=training_location[1].strip(),training_location[2].strip()
+                    location=re.search(r',\s*([A-Za-z ]+)\s+QLD\s+\d{4}',address)
+                    relation(club,name,address,location[1].strip() if location else '',source,
+                             note='Current season official source explicitly locates all team training here; confirm session with club')
                 elif key == 'Runcorn Rockets' and current_summer_source(source) and 'TRAINING SCHEDULE' in page.text:
                     schedule = page.text.split('TRAINING SCHEDULE', 1)[1]
                     # Only the actual weekly table after Monday, not temporary
                     # unavailability notices above it or competition addresses.
                     schedule = schedule.split('Monday', 1)[-1]
-                    for name, rawaddress, suburb in [
-                      ('Calamvale CC School Gymnasium', 'School Access Rd, off Hamish St, Calamvale QLD 4116', 'Calamvale'),
-                      ('Hibiscus Stadium', '90 Klumpp Road, Upper Mt Gravatt QLD 4122', 'Upper Mt Gravatt'),
-                      ('Nissan Arena', '590 Mains Road, Nathan QLD 4111', 'Nathan'),
-                      ('Runcorn SHS Stadium', '132 Hill Road, Runcorn QLD 4113', 'Runcorn'),
-                      ('Stretton State College Primary', '966 Gowan Road, Stretton QLD 4116', 'Stretton'),
-                      ('Warrigal Rd State School', '312 Warrigal Road, Eight Mile Plains QLD 4113', 'Eight Mile Plains')]:
-                        if name in schedule and re.search(r'Team\s*:', schedule):
-                            relation(club, name, rawaddress, suburb, source, note='2026/2027 weekly team schedule; school-event cancellations also published. Check club before visiting.')
+                    for name in venue_candidates(schedule):
+                        after = schedule.split(name, 1)[1].splitlines()
+                        rawaddress = next((line.strip() for line in after[:5] if re.match(r'(?:\d+|School Access R)',line.strip()) and re.search(r'Road|Rd|Street|St|QLD|Access',line,re.I)), name+' (full address unresolved)')
+                        location = re.search(r',\s*([A-Za-z ]+)\s+QLD\s+\d{4}',rawaddress)
+                        suburb = location[1].strip() if location else SCHOOLS.get(name, ('','',''))[2]
+                        if re.search(r'Team\s*:', schedule):
+                            relation(club, name, rawaddress, suburb, source, note='Current weekly team schedule parsed from source; check published school-event cancellations before visiting.')
                 elif key == 'Cannons Southside' and 'Visit us when' in page.text and 'Calamvale Community College Sports Hall' in page.text:
                     relation(club, 'Calamvale CC School Gymnasium', '11 Hamish Street, Calamvale QLD 4116', 'Calamvale', source, 'candidate',
                              'Undated invitation to visit training and hall address; weekly/current-season relationship not explicit')
-                elif key == 'River City Hornets' and current_summer_source(source) and 'There will be a training session each week apart from school holidays' in page.text:
+                elif current_summer_source(source) and 'There will be a training session each week apart from school holidays' in page.text:
                     training = re.search(r'Venues used for training are\s+([^\n]+)', page.text)
-                    if training and 'Hibiscus Stadium (Mt Gravatt)' in training[1]:
-                        relation(club, 'Hibiscus Stadium', 'Hibiscus Stadium, Mt Gravatt', 'Upper Mt Gravatt', source,
-                                 note='2026/27 current official weekly squad and individual team training; excludes school holidays')
-                    if training and 'Eagles Sports Complex (Mansfield)' in training[1]:
-                        relation(club, 'Eagles Sports Complex', 'Eagles Sports Complex, Mansfield (full address unresolved)', 'Mansfield', source,
-                                 note='2026/27 current official weekly squad and individual team training; full address needs official resolution')
+                    if training:
+                        for name in venue_candidates(training[1]):
+                            relation(club,name,name+' (full address unresolved)','',source,
+                                     note='Current official weekly squad and individual team training; excludes school holidays')
                 elif key == 'Algester Hawks' and 'Yugumbir State School' in page.text and 'trainings' in page.text:
                     relation(club, 'Yugumbir State School', 'School name only; full address not resolved', 'Regents Park', source, 'candidate',
                              'Undated community directory auxiliary evidence only; official/current-season training not verified; Facebook not accessed')
                     if 'Calamvale College' in page.text:
                         relation(club, 'Calamvale CC School Gymnasium', 'Calamvale College (community directory)', 'Calamvale', source, 'candidate',
                                  'Undated auxiliary source uses Calamvale College; identity/current training requires official verification')
-                elif key == 'Dunk Star Basketball Club' and 'Regular Training & Game Venues' in page.text:
-                    for name, address, suburb in [('Runcorn SHS Stadium', 'Runcorn State High School', 'Runcorn'), ('Calamvale CC School Gymnasium', 'Calamvale Community College', 'Calamvale'), ('Rochedale State High School', 'School name only', 'Rochedale'), ('Hibiscus Stadium', 'Address not resolved', 'Upper Mt Gravatt'), ('Eagles Sports Complex', 'Address not resolved', 'Mansfield')]:
-                        relation(club, name, address, suburb, source, 'candidate', 'Official combined training/game venue list does not distinguish ordinary team training from competition')
+                elif 'Regular Training & Game Venues' in page.text:
+                    section=page.text.split('Regular Training & Game Venues',1)[1]
+                    for name in venue_candidates(section):
+                        relation(club,name,name+' (full address unresolved)','',source,'candidate',
+                                 'Official combined training/game venue list does not distinguish ordinary team training from competition',activity='unconfirmed')
                 elif key == 'Dunk Star Basketball Club' and '2026 Term3 Training' in page.text:
                     item(club, 'Term 3 2026 schedule is historical at November check; Wishart/Rochedale locality alone cannot identify current venue', url, status='historical')
+                if collected['type'] in ('pdf', 'image') or url not in SOURCES[key]:
+                    period = period_status(page.text + ' ' + url)
+                    activity = activity_type(page.text)
+                    names = venue_candidates(page.text)
+                    reviewed_names={normalize(f.get('venueName','')) for v in visual_reviews if v.get('sourceUrl')==url and v.get('sha256')==collected['sha256'] and v.get('visualVerified') for f in v.get('activities',[])}
+                    for name in names:
+                        if normalize(name) in reviewed_names:continue
+                        # New names remain address-unresolved; geocoding is separate.
+                        canonical_name = next((alias for alias, details in SCHOOLS.items() if normalize(details[0]) == normalize(name)), name)
+                        known = SCHOOLS.get(canonical_name)
+                        suburb = known[2] if known else ''
+                        status = 'historical' if period == 'historical' else 'candidate'
+                        # Document-level activity cannot prove a particular table row.
+                        # Unreviewed PDF/OCR names stay candidates; verified rows below can confirm.
+                        relation(club, canonical_name, name + ' (full address unresolved)', suburb, source, status,
+                                 'Discovered '+collected['type']+'; activity='+activity+'; period='+period+'; source-linked venue extraction', activity=activity)
+                    if activity != 'regular_team_training' or not names:
+                        item(club, 'Discovered '+collected['type']+' source: '+activity+' / '+period+'; verify ordinary team training separately', url, status='historical' if period=='historical' else 'candidate')
+
+                for visual in visual_reviews:
+                    if not attestation_matches(visual, collected, club['id']):
+                        continue
+                    for record in registry:
+                        if record['sourceUrl']==url:record['visualReviewApplied']=True
+                    current = period_status(visual.get('period','')+' '+Page(source['html']).text) == 'current'
+                    for fact in visual.get('activities', []):
+                        activity = fact.get('activityType','unconfirmed')
+                        status = 'confirmed_regular' if current and activity=='regular_team_training' else 'candidate'
+                        if not fact.get('venueName') or not fact.get('evidenceText'):continue
+                        relation(club, fact['venueName'], fact.get('address') or fact['venueName']+' (full address unresolved)', fact.get('suburb',''), source, status,
+                                 'Source-hash-bound visual review: '+fact['evidenceText'], activity=activity)
             except Exception as exc:
                 attempts.append({'sourceUrl': url, 'checkedAt': fetch.failure_times.get(url, club['checkedAt']), 'outcome': 'unresolved', 'reason': str(exc)})
                 item(club, 'Source unavailable: ' + str(exc), url)
+        for attestation in visual_reviews:
+            if attestation.get('clubId') == club['id'] and not any(attestation_matches(attestation, doc, club['id']) for doc in discovered):
+                item(club, 'Evidence attestation source identity/hash unavailable or changed; re-review required', attestation['sourceUrl'], status='candidate')
         if not any(r['clubId'] == club['id'] and r['evidenceStatus'] == 'confirmed_regular' for r in relations.values()):
             item(club, 'No confirmed current regular team training venue extracted; contact club', SOURCES[key][-1])
     if not read_club_sources:
@@ -465,8 +497,11 @@ def run(args):
                                             'coordinateSource': p['source'], 'precision': p['precision'], 'sourceUrl': p['sourceUrl']}})
     discovered = [re.sub(r'\s*\([^)]*\)', '', c['name']) for c in clubs]
     summary = {'checkedAt': max([directory['checkedAt']] + [m['checkedAt'] for m in fetch.manifest]), 'runAt': now(),
-               'pipelineVersion': 'swm-v2-1', 'pipelineSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               'pipelineVersion': 'swm-v2-coverage-2', 'pipelineSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                'coordinateAttribution': COORDINATE_ATTRIBUTION,
+               'sourceCoverage': {c['id']: {kind: sum(r['clubId']==c['id'] and r['type']==kind for r in source_registry) for kind in ('html','facebook','pdf','image')} for c in clubs},
+               'visualReviewedSources': {kind: sum(r['type']==kind and r.get('visualReviewApplied',False) for r in source_registry) for kind in ('html','facebook','pdf','image')},
+               'processedSources': {kind: sum(r['type']==kind and r['status']=='read' for r in source_registry) for kind in ('html','facebook','pdf','image')},
                'associationCount': 1, 'clubCount': len(clubs), 'clubsAttempted': len(clubs),
                'clubsWithConfirmedTraining': len({r['clubId'] for r in relations.values() if r['evidenceStatus'] == 'confirmed_regular'}),
                'uniqueTrainingVenues': len({r['venueId'] for r in relations.values() if r['evidenceStatus'] == 'confirmed_regular'}),
@@ -478,7 +513,7 @@ def run(args):
                'offline': args.offline, 'inputManifest': fetch.manifest, 'sourceFailures': fetch.errors,
                'limitations': ['Only confirmed current regular team training is mapped.', 'Campus/property coordinates do not identify a basketball hall entrance.', 'Some official pages are undated or inaccessible; confirm arrangements with clubs.', 'G-NAF raw data not bundled. No paid geocoding.']}
     pilot = {'associations': [{'id': ASSOCIATION, 'name': 'South West Metro Pirates Basketball Association', 'sourceUrl': DIRECTORY, 'checkedAt': directory['checkedAt']}],
-             'clubs': clubs, 'venues': sorted(venues.values(), key=lambda v:v['id']), 'clubVenues': sorted(relations.values(), key=lambda r:r['id']),
+             'sourceRegistry': source_registry, 'clubs': clubs, 'venues': sorted(venues.values(), key=lambda v:v['id']), 'clubVenues': sorted(relations.values(), key=lambda r:r['id']),
              'evidence': sorted(evidence.values(), key=lambda e:e['id']), 'reviewItems': sorted(review.values(), key=lambda r:r['id']), 'summary': summary}
     validate(pilot)
     private_file = private_output_path(args.output)
@@ -546,10 +581,11 @@ def main():
     mode.add_argument('--refresh', action='store_true')
     parser.add_argument('--cache', type=Path, default=ROOT/'data/v2/private/cache')
     parser.add_argument('--output', type=Path, default=ROOT/'public/data/v2')
+    parser.add_argument('--visual-reviews', type=Path, help='Project-private source-hash-bound verified visual extraction JSON')
     parser.add_argument('--gnaf-csv', type=Path)
     parser.add_argument('--gnaf-index', type=Path)
     args = parser.parse_args()
-    for p in [args.cache, args.output, args.gnaf_csv, args.gnaf_index]:
+    for p in [args.cache, args.output, args.gnaf_csv, args.gnaf_index, args.visual_reviews]:
         if p and not p.resolve().is_relative_to(ROOT):
             parser.error('All inputs and outputs must remain inside this V2 worktree')
     try:

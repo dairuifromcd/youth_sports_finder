@@ -76,11 +76,13 @@ test('real generated pilot and GeoJSON agree on confirmed training and coordinat
 test('public payload excludes contacts, raw evidence and internal operational details', () => {
   const pilot = JSON.parse(readFileSync(new URL('../public/data/v2/pilot.json', import.meta.url), 'utf8'))
   const forbidden = new Set(['contactUrl', 'discoveryAttempts', 'rawNames', 'rawAddresses', 'addressResolution', 'geocodingNote', 'contentHash', 'basis', 'inputManifest', 'sourceFailures', 'html'])
-  function inspect(value) {
+  function inspect(value, path = []) {
     if (!value || typeof value !== 'object') return
     for (const [key, child] of Object.entries(value)) {
-      assert.ok(!forbidden.has(key), `Private field exported: ${key}`)
-      inspect(child)
+      const coverageCount = key === 'html' && Number.isInteger(child) && child >= 0 && path[0] === 'summary' &&
+        ((path[1] === 'sourceCoverage' && path.length === 3) || (path[1] === 'processedSources' && path.length === 2) || (path[1] === 'visualReviewedSources' && path.length === 2))
+      assert.ok(!forbidden.has(key) || coverageCount, `Private field exported: ${[...path, key].join('.')}`)
+      inspect(child, [...path, key])
     }
   }
   inspect(pilot)

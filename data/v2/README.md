@@ -4,8 +4,7 @@
 keyed by URL SHA-256. It is ignored by Git and is not a frontend asset. Successful
 and failed requests expire after seven days; `--refresh` bypasses that cache.
 `--offline` reuses original collection times and performs no HTTP requests.
-Current-season confirmation additionally expires after 30 days and outside the
-stated October–March summer season. Refresh before relying on older results.
+Explicit activity dates and current term/season govern confirmation; publication age over 30 days alone does not make a current schedule historical. Refresh before relying on changed arrangements.
 
 The frontend reads only `public/data/v2/pilot.json`; `venues.geojson`,
 `review.json`, and `summary.json` are derived alongside it. No raw pages, team
@@ -52,3 +51,7 @@ Source club/association pages do not grant a blanket open-content licence: only
 independently expressed organization/venue facts and source links are exported,
 not HTML, prose, photographs, logos, schedules or team/player lists. Government
 school point data is reused under its stated CC BY 4.0 licence with attribution.
+
+Source discovery uses `scripts/v2/discovery.py`, depth 2 and at most 18 registry entries per club. All seed sources are reserved before child links; relevant HTML/PDF and Facebook precede posters, with at most 5 images per club and 3 per page. Registry includes unreadable sources and their precise failure statuses. `private/visual-reviews.json` binds actual visual inspection to source URL and raw SHA-256; changed bytes invalidate that approval. Generic PDF/OCR venue extraction remains candidate-only; source identity and row-specific visual evidence are required for new media confirmations. Full media and OCR stay private.
+
+Private repository policy: minimal internal attestations are versioned under evidence/. The pipeline defaults to those records, not private/visual-reviews.json. Source URL, SHA-256, trusted parent, club identity, version and verification status must agree. Private Git metadata is not website data: public/data/v2 retains its existing minimization, and raw images/PDFs/caches/indices remain ignored.

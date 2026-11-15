@@ -1,0 +1,55 @@
+{
+  "reviews": [
+    {
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "sha256": "b3764c3fd202e6d56ce836f0cb3c443b41c1eff08b6358521096dc857c18fce9",
+      "visualVerified": true,
+      "period": "2026 Term 4: 7 October - 7 December 2026",
+      "activities": [
+        {
+          "venueName": "Wishart State School",
+          "suburb": "Wishart",
+          "address": "41 Colwyn Street, Wishart QLD 4122",
+          "activityType": "regular_team_training",
+          "evidenceText": "Poster row 601: Team Training U12-U14, Friday, Club Teams; venue legend names Wishart State School"
+        },
+        {
+          "venueName": "Rochedale State High School",
+          "suburb": "Rochedale",
+          "address": "249 Priestdale Road, Rochedale QLD 4123",
+          "activityType": "regular_team_training",
+          "evidenceText": "Poster row 602: Team Training U14-U16, Saturday, Club Teams; venue legend names Rochedale State High School"
+        }
+      ],
+      "attestationVersion": 1,
+      "clubId": "club-1d7fc48713f3b32c",
+      "parentUrl": "https://dunkstar.com.au/pages/2026-term4-training",
+      "verificationStatus": "verified",
+      "reviewMethod": "Direct visual inspection of original poster/PDF and independent QA visual cross-check",
+      "verifiedAt": "2026-11-14",
+      "sourceDate": null
+    },
+    {
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+      "sha256": "a7d0e4196c45b4136c74a59907b155adb51ce2aa84fc960e01882b7686e60d06",
+      "visualVerified": true,
+      "period": "Summer Season 2026/27",
+      "activities": [
+        {
+          "venueName": "Nissan Arena",
+          "suburb": "Nathan",
+          "address": "590 Mains Road, Nathan QLD 4111",
+          "activityType": "regular_team_training",
+          "evidenceText": "Current official training PDF Nissan Arena column Tuesday Court 5 lists U16 Girls teams Queens and Jackets; weekly training context from parent official page"
+        }
+      ],
+      "attestationVersion": 1,
+      "clubId": "club-1558b9149e28871f",
+      "parentUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
+      "verificationStatus": "verified",
+      "reviewMethod": "Direct visual inspection of original poster/PDF and independent QA visual cross-check",
+      "verifiedAt": "2026-11-14",
+      "sourceDate": "2026-11-08"
+    }
+  ]
+}

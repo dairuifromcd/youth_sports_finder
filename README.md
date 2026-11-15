@@ -2,13 +2,15 @@
 
 SWM Pirates pilot for Greater Brisbane: discover affiliated junior basketball clubs and confirmed regular team training venues. The React/MapLibre app uses **only V2 pilot data**. Clubs awaiting training or coordinate evidence remain in the directory without a marker.
 
-2026-11-14 result: **8 clubs, 3 with confirmed training, 8 unique training venues, 2 mapped campus fallback locations**. G-NAF remains Not Verified, so the overall status is **Partial Pass**. See [implementation result](docs/SWM-PIRATES-MVP-RESULT.md) and [input/cache/geocoder details](data/v2/README.md).
+2026-11-14 result: **8 clubs, 4 with confirmed training, 10 unique training venues, 2 mapped campus fallback locations**. G-NAF remains Not Verified, so the overall status is **Partial Pass**. See [implementation result](docs/SWM-PIRATES-MVP-RESULT.md) and [input/cache/geocoder details](data/v2/README.md).
 
 ## Run locally
 
 Use Node.js 22.12+ and Python 3.10+. Install locked project dependencies with `npm ci` (free dependencies; no global install), then:
 
 ```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r scripts/v2/requirements.txt
 npm run pipeline:swm
 npm run dev -- --host 127.0.0.1
 ```
@@ -57,3 +59,7 @@ npm run build
 `npm test` also runs inherited V1 checks. Some depend on private research inputs absent from this worktree; missing-input failures are not a reason to invent fixtures or restore private backups. Relevant V2 tests cover shared venues, evidence gating, list-only clubs, coordinates, source links and absence of V1 fallback. Browser UAT and independent data QA evidence are saved under `output/` and documented in the current implementation result.
 
 Map background tiles require internet access. The pilot is incomplete and source availability can change. This is a local implementation; no Cloudflare project, publish, commit or push is performed. Scope and workflow: [AGENTS.md](AGENTS.md), [V2 Scope](docs/V2-SCOPE.md), [.codex/WORKFLOW.md](.codex/WORKFLOW.md). V1 history is retained for reference and is not the V2 acceptance standard.
+
+Source coverage improvement: bounded depth-2 link discovery includes official HTML, PDFs, posters and attributable Facebook links. Full registry/statuses stay private. PyMuPDF processes text PDFs; optional macOS Vision OCR processes images. Mixed programs require source-hash-bound visual review to confirm team training. No login or personal browser session is used.
+
+Current coverage results and limits: [Discovery coverage result](docs/TRAINING-DISCOVERY-COVERAGE-RESULT.md). Current-season PDF/poster team relationships were confirmed by actual visual inspection, stored as private source-hash-bound facts; OCR alone does not confirm mixed programs. Minimal attestations are versioned in data/v2/evidence/training-attestations.json for this Private repository. Source bytes, club identity and official parent linkage must match; mismatches or unavailable sources require review. Raw media and caches remain ignored. Run .venv/bin/python scripts/v2/verify_attestations.py to independently refetch only these official sources into a fresh isolated cache.

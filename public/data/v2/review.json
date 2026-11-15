@@ -27,10 +27,28 @@
     "reason": "Location awaiting verification"
   },
   {
+    "id": "review-080591a6438c73e0",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-741a80f439e18d1d",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
     "id": "review-0cb5c71dd06d64b1",
     "clubId": "club-735a3cf4a1a90684",
     "venueId": "venue-fd51c00fd22806a2",
     "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Location awaiting verification"
+  },
+  {
+    "id": "review-100469a71ed81219",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-4d5f0f1001e063fd",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "status": "unresolved",
     "reason": "Location awaiting verification"
@@ -45,12 +63,48 @@
     "reason": "Current regular training requires verification"
   },
   {
-    "id": "review-233bcf39b900cd0f",
-    "clubId": "club-1d7fc48713f3b32c",
+    "id": "review-11811bffd7b690c6",
+    "clubId": "club-1558b9149e28871f",
     "venueId": null,
-    "sourceUrl": "https://dunkstar.com.au/pages/2026-term3-training",
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6c944a.pdf",
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
+    "id": "review-194ad1116c2b7ada",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": null,
+    "sourceUrl": "https://www.facebook.com/profile.php?id=61553293346459",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
+    "id": "review-216551028ca4a18e",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": null,
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_589f21.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-216a20f063547e2d",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": null,
+    "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-26fea54114bb2aa6",
+    "clubId": "club-738946751486ae10",
+    "venueId": "venue-62406adbf51afb65",
+    "sourceUrl": "https://www.cannonsbasketball.com/training-information",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
     "reason": "Current regular training requires verification"
   },
   {
@@ -63,6 +117,15 @@
     "reason": "Historical training information"
   },
   {
+    "id": "review-2d7187b91b330133",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-d96fded6daf0bc6b",
+    "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
     "id": "review-34ac80dbcef7d3e7",
     "clubId": "club-1d7fc48713f3b32c",
     "venueId": "venue-4d5f0f1001e063fd",
@@ -72,10 +135,55 @@
     "reason": "Current regular training requires verification"
   },
   {
-    "id": "review-4a54aa86fc443a24",
+    "id": "review-37a0f749863540ae",
     "clubId": "club-1d7fc48713f3b32c",
-    "venueId": "venue-668a6062295571cb",
-    "sourceUrl": "https://dunkstar.com.au/pages/contact",
+    "venueId": "venue-4d5f0f1001e063fd",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "historical",
+    "reason": "Historical training information"
+  },
+  {
+    "id": "review-40a6cfea8b28d03a",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-e185e4d7c037ef44",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "historical",
+    "reason": "Historical training information"
+  },
+  {
+    "id": "review-424fb0c21361fa6f",
+    "clubId": "club-ae06666c394909cc",
+    "venueId": null,
+    "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2025/03/2025_SchoolFees.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "historical",
+    "reason": "Historical training information"
+  },
+  {
+    "id": "review-4450ab556f3c3989",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-166a580ca7d505f3",
+    "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-47afa9004a803d24",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": "venue-166a580ca7d505f3",
+    "sourceUrl": "https://www.rivercityhornets.com.au/menu2.php?id=947170",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-50a9c4c6906350c9",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-62406adbf51afb65",
+    "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "status": "candidate",
     "reason": "Current regular training requires verification"
@@ -99,10 +207,136 @@
     "reason": "Location awaiting verification"
   },
   {
-    "id": "review-7340c0f28fea3486",
+    "id": "review-5798ea65f7ae92fd",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-741a80f439e18d1d",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "historical",
+    "reason": "Historical training information"
+  },
+  {
+    "id": "review-580a5bcb615ead06",
+    "clubId": "club-ae06666c394909cc",
+    "venueId": null,
+    "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2023/06/St-Philomena-School-Banner.webp",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "historical",
+    "reason": "Historical training information"
+  },
+  {
+    "id": "review-5c3d2ce2be5af28d",
+    "clubId": "club-735a3cf4a1a90684",
+    "venueId": null,
+    "sourceUrl": "http://www.webeehost.com/common/team_app.png",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
+    "id": "review-6179d8a868404f90",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": "venue-62406adbf51afb65",
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_c4746d.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-64c7cb103ab88bdd",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": "venue-4d10b61f5f39f829",
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_5da1f4.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-6797e55c723e0d14",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-741a80f439e18d1d",
+    "sourceUrl": "https://dunkstar.com.au/pages/contact",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-6da6599b1fd41f7d",
+    "clubId": "club-af34fe7e39854aaf",
+    "venueId": null,
+    "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu7.php?id=947106",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-729e7604b6d8bbbd",
     "clubId": "club-9aa679826dae07cb",
     "venueId": null,
-    "sourceUrl": "https://rochedaleshs.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/RAS/ras-prospectus.pdf",
+    "sourceUrl": "https://www.facebook.com/people/Rochedale-Wildcats-Basketball-Club-Inc/100075580674744/",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
+    "id": "review-75143c52b5a1f4a7",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": null,
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6c944a.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-78e17c116ed5d651",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": "venue-d96fded6daf0bc6b",
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_589f21.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-7cd4ca5e8f712e8f",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-668a6062295571cb",
+    "sourceUrl": "https://dunkstar.com.au/pages/introduction-of-how-to-join-club-team",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-84ce3218dfb8b1d7",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-e185e4d7c037ef44",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Location awaiting verification"
+  },
+  {
+    "id": "review-86d77bf816209cd4",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-741a80f439e18d1d",
+    "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-89496f155e7b73d6",
+    "clubId": "club-af34fe7e39854aaf",
+    "venueId": null,
+    "sourceUrl": "https://www.facebook.com/SunnybankHillsHurricanes/",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
+    "id": "review-8acf54f98096790d",
+    "clubId": "club-a905c6238fa75c01",
+    "venueId": null,
+    "sourceUrl": "https://www.mycommunitydirectory.com.au/Manage/TeamComments",
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "status": "unresolved",
     "reason": "Source unavailable or requires review"
@@ -117,6 +351,60 @@
     "reason": "Location awaiting verification"
   },
   {
+    "id": "review-92998f9dc642fa4c",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": null,
+    "sourceUrl": "https://dunkstar.com.au/pages/dunk-star-club-team-2026",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-931fe2e2f711c24f",
+    "clubId": "club-ae06666c394909cc",
+    "venueId": null,
+    "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2026/05/Calendar-2026-Final-.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "historical",
+    "reason": "Historical training information"
+  },
+  {
+    "id": "review-98444efa4f8ca42c",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": "venue-fd51c00fd22806a2",
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Location awaiting verification"
+  },
+  {
+    "id": "review-98aa5606c0738611",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-d96fded6daf0bc6b",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-9da81230f621a44d",
+    "clubId": "club-af34fe7e39854aaf",
+    "venueId": null,
+    "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu2.php?id=946396",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-a42c3dc2966cd24e",
+    "clubId": "club-735a3cf4a1a90684",
+    "venueId": null,
+    "sourceUrl": "https://www.facebook.com/runcornrocket/",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
     "id": "review-a4efd2256c65ef4b",
     "clubId": "club-a905c6238fa75c01",
     "venueId": null,
@@ -124,6 +412,33 @@
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "status": "unresolved",
     "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-a984259d5fc40da2",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-4d10b61f5f39f829",
+    "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-ab4f362d2be0c6ce",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-d96fded6daf0bc6b",
+    "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "historical",
+    "reason": "Historical training information"
+  },
+  {
+    "id": "review-aeae39cbb834a984",
+    "clubId": "club-9aa679826dae07cb",
+    "venueId": null,
+    "sourceUrl": "https://rochedaleshs.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/RAS/ras-prospectus.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
   },
   {
     "id": "review-b535f57d029bbe19",
@@ -135,6 +450,33 @@
     "reason": "Location awaiting verification"
   },
   {
+    "id": "review-b6dedb7791434faf",
+    "clubId": "club-738946751486ae10",
+    "venueId": null,
+    "sourceUrl": "https://www.cannonsbasketball.com/training-information",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-c5b5503674c26502",
+    "clubId": "club-ae06666c394909cc",
+    "venueId": null,
+    "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2025/04/Parents-Handbook-2025.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
+    "id": "review-c908a238dadb82fd",
+    "clubId": "club-ae06666c394909cc",
+    "venueId": null,
+    "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2018/06/Declaration-Information-Authority_AFA-Claim-Form.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "historical",
+    "reason": "Historical training information"
+  },
+  {
     "id": "review-d5fc9e25dfed6522",
     "clubId": "club-735a3cf4a1a90684",
     "venueId": "venue-6eddd3cb5691096f",
@@ -144,12 +486,30 @@
     "reason": "Location awaiting verification"
   },
   {
+    "id": "review-d65bd13903f6aacf",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": "venue-750b17fbc6fea96e",
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
     "id": "review-dad53499dd8c2fbb",
     "clubId": "club-9aa679826dae07cb",
     "venueId": null,
     "sourceUrl": "https://rochedaleshs.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/RAS/ras-prospectus.pdf",
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "status": "unresolved",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-e2ef96a12f649f32",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-e185e4d7c037ef44",
+    "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
     "reason": "Current regular training requires verification"
   },
   {
@@ -189,10 +549,73 @@
     "reason": "Current regular training requires verification"
   },
   {
+    "id": "review-ed770948b2b397e7",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": null,
+    "sourceUrl": "https://dunkstar.com.au/",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
+    "id": "review-f0bb4be758b0a195",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": null,
+    "sourceUrl": "https://dunkstar.com.au/pages/2026-term4-training",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-f133f92f15b0f38e",
+    "clubId": "club-af34fe7e39854aaf",
+    "venueId": "venue-8a096bd48a00fe53",
+    "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu2.php?id=946396",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
     "id": "review-f38868789e63a0fe",
     "clubId": "club-1d7fc48713f3b32c",
     "venueId": "venue-d96fded6daf0bc6b",
     "sourceUrl": "https://dunkstar.com.au/pages/contact",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-f4a9c016a605da2c",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": "venue-10379fb3d742ab75",
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-f7d4c17764b8440b",
+    "clubId": "club-1d7fc48713f3b32c",
+    "venueId": "venue-4d5f0f1001e063fd",
+    "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "candidate",
+    "reason": "Current regular training requires verification"
+  },
+  {
+    "id": "review-f94d4dc47ab22a05",
+    "clubId": "club-ae06666c394909cc",
+    "venueId": null,
+    "sourceUrl": "https://www.facebook.com/p/St-Philomena-School-100063194593011/",
+    "checkedAt": "2026-11-14T09:22:13+00:00",
+    "status": "unresolved",
+    "reason": "Source unavailable or requires review"
+  },
+  {
+    "id": "review-fcedbc5b99ad33fd",
+    "clubId": "club-1558b9149e28871f",
+    "venueId": "venue-741a80f439e18d1d",
+    "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "status": "candidate",
     "reason": "Current regular training requires verification"
