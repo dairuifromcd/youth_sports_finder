@@ -18,6 +18,16 @@
       "baselineCommit": "750b96153ca1875122c8efc8db721536070ed4d1",
       "provenancePath": "data/v2/inputs/northside-provenance.json",
       "provenanceSha256": "d4d1a7b2f88464dad358897d5da24d59cc0bb002794a3c55277cd385c96a0601"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "path": "data/v2/inputs/ipswich-basketball.json",
+      "sha256": "05e47280f2afe06e9fd4728d7d7f64f8e71845bedae4ee2feb2e815e339fe4c9",
+      "pipelineVersion": "ipswich-scalability-1",
+      "checkedAt": "2026-11-16T06:47:58+00:00",
+      "baselineCommit": "87c8ca2c830a6e0d6809079de1bf8a10c8c801d5",
+      "provenancePath": "data/v2/inputs/ipswich-provenance.json",
+      "provenanceSha256": "1700fb3aeca0f94743ebbcf01513d711780522b6b96c47b66fdfebcf69a4d1c0"
     }
   ],
   "venueMatches": []

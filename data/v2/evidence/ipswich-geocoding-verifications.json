@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "venues": [
+    {
+      "version": 1,
+      "venueId": "venue-c0d08a71af1fd6d1",
+      "venueName": "Bremer State High School",
+      "address": "133 - 153 Warwick Road, Ipswich QLD 4305",
+      "suburb": "Ipswich",
+      "state": "QLD",
+      "postcode": "4305",
+      "addressUrl": "https://bremershs.eq.edu.au/our-school/contact-us",
+      "addressSha256": "48cd03fa56c38e3e2203599ea79ff04cf07e8292e44b03999fa0a6bc060cc682",
+      "identityTerms": [
+        "Bremer State High School"
+      ],
+      "addressParts": [
+        "133 - 153 Warwick Road",
+        "Ipswich",
+        "QLD",
+        "4305"
+      ],
+      "acceptedRawAddresses": [
+        "Bremer State High School",
+        "Bremer High School"
+      ],
+      "resolutionReason": "Reviewed official school physical address and identity; Association full card name binds abbreviated body venue name. Exact government centre-code/name-bound campus point, not hall or entrance.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code+%3D+%272050%27&outFields=%2A&outSR=4326&f=pjson",
+      "coordinateSha256": "49579222b7d0e2ec5b609b239d04b74eb1871b5f22576ab6f7fed04839443188",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "2050",
+      "apiNames": [
+        "Bremer SHS"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-16T06:47:25+00:00"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-b59cc69bc2ae0b61",
+      "venueName": "Woodcrest State College",
+      "address": "38 Nev Smith Drive, Springfield QLD 4300",
+      "suburb": "Springfield",
+      "state": "QLD",
+      "postcode": "4300",
+      "addressUrl": "https://woodcrestsc.eq.edu.au/our-college/contact-us",
+      "addressSha256": "9d60bfdbbee9d7761a3ba46f70d6706ed3ab6ce8f30a2ffdbb8bc19a102a21a0",
+      "identityTerms": [
+        "Woodcrest State College"
+      ],
+      "addressParts": [
+        "38 Nev Smith Drive",
+        "Springfield",
+        "QLD",
+        "4300"
+      ],
+      "acceptedRawAddresses": [
+        "Woodcrest State College",
+        "Woodcrest College"
+      ],
+      "resolutionReason": "Reviewed official school physical address and identity; Association full card name binds abbreviated body venue name. Exact government centre-code/name-bound campus point, not hall or entrance.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code+%3D+%270456%27&outFields=%2A&outSR=4326&f=pjson",
+      "coordinateSha256": "1b04c4d9fe1c4eb68389ec137cd5ce9e76ffcd1c473379f6e8a14161edf54eca",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "0456",
+      "apiNames": [
+        "Woodcrest State College"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-16T06:47:58+00:00"
+    }
+  ]
+}

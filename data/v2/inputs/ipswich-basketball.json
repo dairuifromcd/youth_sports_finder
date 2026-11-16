@@ -1,0 +1,758 @@
+{
+  "associations": [
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "id": "association-ipswich-basketball",
+      "name": "Ipswich Basketball Association",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs"
+    }
+  ],
+  "clubVenues": [
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-0d5e9ad1b74c1a5b",
+      "evidenceId": "evidence-b7fb995fe7cca545",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-cc6645283289deba",
+      "sourceDate": null,
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "venueId": "venue-c0d08a71af1fd6d1"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-81fb033dd68f9b73",
+      "evidenceId": "evidence-e5f0941520515863",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-98223ed0c44b9edf",
+      "sourceDate": null,
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "venueId": "venue-d6eff62f49f2a1f9"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-116ecc4bddfb5ade",
+      "evidenceId": "evidence-2298f33f5e7bfe7f",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-8971cd69a61b084d",
+      "sourceDate": null,
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "venueId": "venue-b59cc69bc2ae0b61"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-15e657747905c57e",
+      "evidenceId": "evidence-09b37fdf5d9c5d00",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-1dfa7b4cf38aaeca",
+      "sourceDate": null,
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "venueId": "venue-40abaa53d27f3898"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-61e708e2ccb75fc1",
+      "evidenceId": "evidence-1a418e009988112b",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-0216420699397eb3",
+      "sourceDate": null,
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "venueId": "venue-c67c0fcf90739a6f"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "evidenceId": "evidence-9ee8d03043c3c9e7",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-7e576d6d3c045503",
+      "sourceDate": null,
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "venueId": "venue-e431bdd9daaf34c1"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "evidenceId": "evidence-39e3be6bd18599b5",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-bad854bfe5084d61",
+      "sourceDate": null,
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "venueId": "venue-d6eff62f49f2a1f9"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-abdc03d5a345e151",
+      "evidenceId": "evidence-83d5e27686964fba",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-09b276873bcb2f99",
+      "sourceDate": null,
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "venueId": "venue-b7b18748a505accd"
+    }
+  ],
+  "clubs": [
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Official directory explicitly supports junior participation; enquire with the Club.",
+      "id": "club-0d5e9ad1b74c1a5b",
+      "name": "Brothers Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "trainingInvestigationStatus": "investigated",
+      "website": "https://www.facebook.com/BrothersBasketballClubIpswich"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Official directory explicitly supports junior participation; enquire with the Club.",
+      "id": "club-81fb033dd68f9b73",
+      "name": "Swifts Comets Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "trainingInvestigationStatus": "investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Official directory explicitly supports junior participation; enquire with the Club.",
+      "id": "club-116ecc4bddfb5ade",
+      "name": "Springfield Brumbies Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "trainingInvestigationStatus": "investigated",
+      "website": "https://www.springfieldbrumbies.com.au/home/"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Association-listed Club; junior eligibility is unresolved in the approved directory source.",
+      "id": "club-15e657747905c57e",
+      "name": "Ripley Valley Thunder Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "trainingInvestigationStatus": "unresolved",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Official directory explicitly supports junior participation; enquire with the Club.",
+      "id": "club-61e708e2ccb75fc1",
+      "name": "Easts Basketball",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "trainingInvestigationStatus": "not_investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Association-listed Club; junior eligibility is unresolved in the approved directory source.",
+      "id": "club-22ba73cff78eb9b0",
+      "name": "Mount Crosby Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "trainingInvestigationStatus": "unresolved",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Ipswich Grammar School students only; junior IBA participation.",
+      "id": "club-8a772294361fdb36",
+      "name": "Ipswich Grammar School",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "trainingInvestigationStatus": "not_investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Association-listed Club; junior eligibility is unresolved in the approved directory source.",
+      "id": "club-abdc03d5a345e151",
+      "name": "Central Bulldogs",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "trainingInvestigationStatus": "unresolved",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    }
+  ],
+  "directoryEntries": [
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Official directory explicitly supports junior participation; enquire with the Club.",
+      "entityType": "club",
+      "id": "club-0d5e9ad1b74c1a5b",
+      "name": "Brothers Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "investigated",
+      "website": "https://www.facebook.com/BrothersBasketballClubIpswich"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Official directory explicitly supports junior participation; enquire with the Club.",
+      "entityType": "club",
+      "id": "club-81fb033dd68f9b73",
+      "name": "Swifts Comets Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Official directory explicitly supports junior participation; enquire with the Club.",
+      "entityType": "club",
+      "id": "club-116ecc4bddfb5ade",
+      "name": "Springfield Brumbies Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "investigated",
+      "website": "https://www.springfieldbrumbies.com.au/home/"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Association-listed Club; junior eligibility is unresolved in the approved directory source.",
+      "entityType": "ambiguous_eligibility",
+      "id": "club-15e657747905c57e",
+      "name": "Ripley Valley Thunder Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Official directory explicitly supports junior participation; enquire with the Club.",
+      "entityType": "club",
+      "id": "club-61e708e2ccb75fc1",
+      "name": "Easts Basketball",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Association-listed Club; junior eligibility is unresolved in the approved directory source.",
+      "entityType": "ambiguous_eligibility",
+      "id": "club-22ba73cff78eb9b0",
+      "name": "Mount Crosby Basketball Club",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Ipswich Grammar School students only; junior IBA participation.",
+      "entityType": "club",
+      "id": "club-8a772294361fdb36",
+      "name": "Ipswich Grammar School",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "eligibilityNote": "Association-listed Club; junior eligibility is unresolved in the approved directory source.",
+      "entityType": "ambiguous_eligibility",
+      "id": "club-abdc03d5a345e151",
+      "name": "Central Bulldogs",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "website": "https://ipswichbasketball.com.au/our-clubs"
+    }
+  ],
+  "evidence": [
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-0d5e9ad1b74c1a5b",
+      "id": "evidence-d2e18644314f4ec1",
+      "kind": "affiliation",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-0d5e9ad1b74c1a5b",
+      "id": "evidence-64bd16dc42612122",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-0d5e9ad1b74c1a5b",
+      "id": "evidence-b7fb995fe7cca545",
+      "kind": "training",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed_regular",
+      "venueId": "venue-c0d08a71af1fd6d1"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-81fb033dd68f9b73",
+      "id": "evidence-a16be020bd6604f1",
+      "kind": "affiliation",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-81fb033dd68f9b73",
+      "id": "evidence-269c5c79046aff86",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-81fb033dd68f9b73",
+      "id": "evidence-e5f0941520515863",
+      "kind": "training",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed_regular",
+      "venueId": "venue-d6eff62f49f2a1f9"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-116ecc4bddfb5ade",
+      "id": "evidence-14f6660848d60d0f",
+      "kind": "affiliation",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-116ecc4bddfb5ade",
+      "id": "evidence-82fb7631b453340c",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-116ecc4bddfb5ade",
+      "id": "evidence-2298f33f5e7bfe7f",
+      "kind": "training",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed_regular",
+      "venueId": "venue-b59cc69bc2ae0b61"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-15e657747905c57e",
+      "id": "evidence-979fc32ad6f4939b",
+      "kind": "affiliation",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-15e657747905c57e",
+      "id": "evidence-8691153a0f77e25b",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-15e657747905c57e",
+      "id": "evidence-09b37fdf5d9c5d00",
+      "kind": "training",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "candidate",
+      "venueId": "venue-40abaa53d27f3898"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-61e708e2ccb75fc1",
+      "id": "evidence-1a0fb9cba6fdd7f1",
+      "kind": "affiliation",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-61e708e2ccb75fc1",
+      "id": "evidence-fd1afc6a99250426",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-61e708e2ccb75fc1",
+      "id": "evidence-1a418e009988112b",
+      "kind": "training",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed_regular",
+      "venueId": "venue-c67c0fcf90739a6f"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "id": "evidence-8cc1b646e44557a8",
+      "kind": "affiliation",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "id": "evidence-c904197cb4025810",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "id": "evidence-9ee8d03043c3c9e7",
+      "kind": "training",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "candidate",
+      "venueId": "venue-e431bdd9daaf34c1"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "id": "evidence-39e3be6bd18599b5",
+      "kind": "training",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "candidate",
+      "venueId": "venue-d6eff62f49f2a1f9"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-8a772294361fdb36",
+      "id": "evidence-fe4e0109d2dedf08",
+      "kind": "affiliation",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-8a772294361fdb36",
+      "id": "evidence-35a2e89266bd1b3e",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-abdc03d5a345e151",
+      "id": "evidence-6ac203b684408ecb",
+      "kind": "affiliation",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-abdc03d5a345e151",
+      "id": "evidence-ad667d0c9975b423",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-abdc03d5a345e151",
+      "id": "evidence-83d5e27686964fba",
+      "kind": "training",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "candidate",
+      "venueId": "venue-b7b18748a505accd"
+    },
+    {
+      "checkedAt": "2026-11-16T06:47:25+00:00",
+      "id": "evidence-015150a1a484961b",
+      "kind": "address_resolution",
+      "sourceUrl": "https://bremershs.eq.edu.au/our-school/contact-us",
+      "venueId": "venue-c0d08a71af1fd6d1"
+    },
+    {
+      "checkedAt": "2026-11-16T06:47:58+00:00",
+      "id": "evidence-9896c9b12793d3da",
+      "kind": "address_resolution",
+      "sourceUrl": "https://woodcrestsc.eq.edu.au/our-college/contact-us",
+      "venueId": "venue-b59cc69bc2ae0b61"
+    }
+  ],
+  "reviewItems": [
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-116ecc4bddfb5ade",
+      "id": "review-21745555e3bb1153",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-15e657747905c57e",
+      "id": "review-2a25225f6d1a7e62",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-15e657747905c57e",
+      "id": "review-47e9ce2d989e7593",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-15e657747905c57e",
+      "id": "review-93c5d184d89a9e44",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "candidate",
+      "venueId": "venue-40abaa53d27f3898"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-61e708e2ccb75fc1",
+      "id": "review-948cdeb1fd04f66b",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-61e708e2ccb75fc1",
+      "id": "review-4cd3ada9e13cb295",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "id": "review-aa6ef34a1b1c65dc",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "id": "review-fb700fca5681ef7a",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "id": "review-ac1496c44d09634e",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "candidate",
+      "venueId": "venue-e431bdd9daaf34c1"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-22ba73cff78eb9b0",
+      "id": "review-617cb9bc8b25be17",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "candidate",
+      "venueId": "venue-d6eff62f49f2a1f9"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-8a772294361fdb36",
+      "id": "review-0acde79448bd4d7d",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-8a772294361fdb36",
+      "id": "review-33cbaf019b806649",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-abdc03d5a345e151",
+      "id": "review-e091bd5d9f392ab3",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-abdc03d5a345e151",
+      "id": "review-904edfc05db80510",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "not_investigated",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-abdc03d5a345e151",
+      "id": "review-c138e36ef1dd8dd5",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "candidate",
+      "venueId": "venue-b7b18748a505accd"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-81fb033dd68f9b73",
+      "id": "review-1c50f8331effb73a",
+      "reason": "Location awaiting verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved",
+      "venueId": "venue-d6eff62f49f2a1f9"
+    },
+    {
+      "checkedAt": "2026-11-16T06:41:26+00:00",
+      "clubId": "club-61e708e2ccb75fc1",
+      "id": "review-6e961e0e21c65328",
+      "reason": "Location awaiting verification",
+      "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+      "status": "unresolved",
+      "venueId": "venue-c67c0fcf90739a6f"
+    }
+  ],
+  "summary": {
+    "associationCount": 1,
+    "candidateRelationships": 4,
+    "checkedAt": "2026-11-16T06:47:58+00:00",
+    "clubCount": 8,
+    "clubsAttempted": 3,
+    "clubsWithConfirmedTraining": 4,
+    "confirmedRelationships": 4,
+    "directoryEntryCount": 8,
+    "evaluationDate": "2026-11-16",
+    "gnafStatus": "Not Verified — no usable real G-NAF match",
+    "historicalRelationships": 0,
+    "inputVersion": "f8041c2fc1238f8a5927274ab93117e35313d925d667cde6369e0b2d4ae8539b",
+    "limitations": [
+      "Undated official Club training fields do not independently confirm the current season.",
+      "Campus points do not identify hall entrances.",
+      "Three Clubs have unresolved junior eligibility; their venue fields remain candidates."
+    ],
+    "mappedVenues": 2,
+    "pipelineVersion": "ipswich-scalability-1",
+    "reviewQueueItems": 17,
+    "uniqueTrainingVenues": 4
+  },
+  "venues": [
+    {
+      "address": "133 - 153 Warwick Road, Ipswich QLD 4305",
+      "addressSourceUrl": "https://bremershs.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "centreCode": "2050",
+        "checkedAt": "2026-11-16T06:47:10+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.633346422539393,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 152.75533804874632,
+        "matchedAddress": "133 - 153 Warwick Road, Ipswich QLD 4305",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code+%3D+%272050%27&outFields=%2A&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched",
+      "id": "venue-c0d08a71af1fd6d1",
+      "name": "Bremer State High School",
+      "suburb": "Ipswich"
+    },
+    {
+      "address": "",
+      "coordinates": null,
+      "geocodingStatus": "address_unresolved",
+      "id": "venue-d6eff62f49f2a1f9",
+      "name": "Jbs Arena (Iba)",
+      "suburb": ""
+    },
+    {
+      "address": "38 Nev Smith Drive, Springfield QLD 4300",
+      "addressSourceUrl": "https://woodcrestsc.eq.edu.au/our-college/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "centreCode": "0456",
+        "checkedAt": "2026-11-16T06:47:11+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.65727042998398,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 152.91847901906377,
+        "matchedAddress": "38 Nev Smith Drive, Springfield QLD 4300",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code+%3D+%270456%27&outFields=%2A&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched",
+      "id": "venue-b59cc69bc2ae0b61",
+      "name": "Woodcrest State College",
+      "suburb": "Springfield"
+    },
+    {
+      "address": "",
+      "coordinates": null,
+      "geocodingStatus": "address_unresolved",
+      "id": "venue-40abaa53d27f3898",
+      "name": "Ripley Valley State Secondary College",
+      "suburb": ""
+    },
+    {
+      "address": "",
+      "coordinates": null,
+      "geocodingStatus": "address_unresolved",
+      "id": "venue-c67c0fcf90739a6f",
+      "name": "Bundamba State Secondary College",
+      "suburb": ""
+    },
+    {
+      "address": "",
+      "coordinates": null,
+      "geocodingStatus": "address_unresolved",
+      "id": "venue-e431bdd9daaf34c1",
+      "name": "Mt Crosby State School",
+      "suburb": ""
+    },
+    {
+      "address": "",
+      "coordinates": null,
+      "geocodingStatus": "address_unresolved",
+      "id": "venue-b7b18748a505accd",
+      "name": "Springfield Central Ymca",
+      "suburb": ""
+    }
+  ]
+}

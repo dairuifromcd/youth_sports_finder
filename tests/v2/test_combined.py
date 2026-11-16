@@ -17,7 +17,18 @@ ROOT = combine.ROOT
 class CombinedTests(unittest.TestCase):
     def setUp(self):
         (ROOT / 'output').mkdir(exist_ok=True)
-        self.config, self.pilots = combine.load_inputs()
+        self.config, self.all_pilots = combine.load_inputs()
+        self.pilots = self.all_pilots[:2]  # Keep original two-input regression unchanged.
+
+    def test_three_association_integrity(self):
+        output = combine.combine(self.all_pilots)
+        s = output['summary.json']
+        self.assertEqual((s['associationCount'],s['clubCount'],s['confirmedRelationships'],s['mappedVenues']), (3,24,21,16))
+        combine.validate(output['pilot.json'])
+        for source in self.all_pilots:
+            for group in combine.GROUPS:
+                for row in source.get(group, []):
+                    self.assertIn(row, output['pilot.json'][group])
 
     def test_real_counts_references_and_sources_preserved(self):
         output = combine.combine(self.pilots)
@@ -135,7 +146,7 @@ class CombinedTests(unittest.TestCase):
             with patch.object(combine, 'ROOT', checkout):
                 combine.generate(config, checkout / 'combined')
             actual = {p.name: p.read_bytes() for p in (checkout / 'combined').iterdir()}
-            expected = {name: combine.encoded(value) for name, value in combine.combine(self.pilots).items()}
+            expected = {name: combine.encoded(value) for name, value in combine.combine(self.all_pilots).items()}
             self.assertEqual(actual, expected)
 
     def test_unrelated_output_directory_rejected(self):

@@ -36,6 +36,15 @@
     "venueId": null
   },
   {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-8a772294361fdb36",
+    "id": "review-0acde79448bd4d7d",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-ae06666c394909cc",
     "id": "review-10193b37b96ae127",
@@ -63,6 +72,15 @@
     "venueId": null
   },
   {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-81fb033dd68f9b73",
+    "id": "review-1c50f8331effb73a",
+    "reason": "Location awaiting verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "unresolved",
+    "venueId": "venue-d6eff62f49f2a1f9"
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1558b9149e28871f",
     "id": "review-216551028ca4a18e",
@@ -78,6 +96,15 @@
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php",
     "status": "candidate",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-116ecc4bddfb5ade",
+    "id": "review-21745555e3bb1153",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "unresolved",
     "venueId": null
   },
   {
@@ -99,6 +126,15 @@
     "venueId": null
   },
   {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-15e657747905c57e",
+    "id": "review-2a25225f6d1a7e62",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1d7fc48713f3b32c",
     "id": "review-2c8bd42f9d784e0f",
@@ -115,6 +151,15 @@
     "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
     "status": "candidate",
     "venueId": "venue-d96fded6daf0bc6b"
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-8a772294361fdb36",
+    "id": "review-33cbaf019b806649",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "not_investigated",
+    "venueId": null
   },
   {
     "checkedAt": "2026-11-14T09:22:13+00:00",
@@ -171,6 +216,24 @@
     "venueId": "venue-166a580ca7d505f3"
   },
   {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-15e657747905c57e",
+    "id": "review-47e9ce2d989e7593",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "not_investigated",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-61e708e2ccb75fc1",
+    "id": "review-4cd3ada9e13cb295",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "not_investigated",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1d7fc48713f3b32c",
     "id": "review-50a9c4c6906350c9",
@@ -225,6 +288,15 @@
     "venueId": "venue-62406adbf51afb65"
   },
   {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-22ba73cff78eb9b0",
+    "id": "review-617cb9bc8b25be17",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "candidate",
+    "venueId": "venue-d6eff62f49f2a1f9"
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1558b9149e28871f",
     "id": "review-64c7cb103ab88bdd",
@@ -250,6 +322,15 @@
     "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu7.php?id=947106",
     "status": "candidate",
     "venueId": null
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-61e708e2ccb75fc1",
+    "id": "review-6e961e0e21c65328",
+    "reason": "Location awaiting verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "unresolved",
+    "venueId": "venue-c67c0fcf90739a6f"
   },
   {
     "checkedAt": "2026-11-14T09:22:13+00:00",
@@ -324,6 +405,15 @@
     "venueId": null
   },
   {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-abdc03d5a345e151",
+    "id": "review-904edfc05db80510",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "not_investigated",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-16T04:34:52+00:00",
     "clubId": "club-f23e0a9ae08734ce",
     "id": "review-924683f2c15b5b98",
@@ -348,6 +438,24 @@
     "reason": "Historical training information",
     "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2026/05/Calendar-2026-Final-.pdf",
     "status": "historical",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-15e657747905c57e",
+    "id": "review-93c5d184d89a9e44",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "candidate",
+    "venueId": "venue-40abaa53d27f3898"
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-61e708e2ccb75fc1",
+    "id": "review-948cdeb1fd04f66b",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "unresolved",
     "venueId": null
   },
   {
@@ -405,6 +513,15 @@
     "venueId": "venue-4d10b61f5f39f829"
   },
   {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-22ba73cff78eb9b0",
+    "id": "review-aa6ef34a1b1c65dc",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1d7fc48713f3b32c",
     "id": "review-ab4f362d2be0c6ce",
@@ -412,6 +529,15 @@
     "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
     "status": "historical",
     "venueId": "venue-d96fded6daf0bc6b"
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-22ba73cff78eb9b0",
+    "id": "review-ac1496c44d09634e",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "candidate",
+    "venueId": "venue-e431bdd9daaf34c1"
   },
   {
     "checkedAt": "2026-11-14T09:22:13+00:00",
@@ -439,6 +565,15 @@
     "sourceUrl": "https://www.cannonsbasketball.com/training-information",
     "status": "candidate",
     "venueId": null
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-abdc03d5a345e151",
+    "id": "review-c138e36ef1dd8dd5",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "candidate",
+    "venueId": "venue-b7b18748a505accd"
   },
   {
     "checkedAt": "2026-11-14T09:22:13+00:00",
@@ -491,6 +626,15 @@
     "id": "review-dad53499dd8c2fbb",
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://rochedaleshs.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/RAS/ras-prospectus.pdf",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-abdc03d5a345e151",
+    "id": "review-e091bd5d9f392ab3",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
     "status": "unresolved",
     "venueId": null
   },
@@ -591,6 +735,15 @@
     "reason": "Source unavailable or requires review",
     "sourceUrl": "https://www.facebook.com/p/St-Philomena-School-100063194593011/",
     "status": "unresolved",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-11-16T06:41:26+00:00",
+    "clubId": "club-22ba73cff78eb9b0",
+    "id": "review-fb700fca5681ef7a",
+    "reason": "Current regular training requires verification",
+    "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
+    "status": "not_investigated",
     "venueId": null
   },
   {

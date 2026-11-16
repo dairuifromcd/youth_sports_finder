@@ -213,3 +213,44 @@ stable entity IDs, source URLs, checked dates, eligibility/investigation status,
 and full coordinate attribution. Run generation and QA before accepting it.
 No merge-algorithm or React change is needed. This task does not authorize a
 third Association's investigation or ingestion, publication or deployment.
+
+## Ipswich third-Association validation
+
+The separately authorised Ipswich adapter reads actual visible directory cards
+and detailed Club bodies. Hidden GoDaddy layout labels and arbitrary image links
+are excluded. Card anchors are not trusted as Club identity: mismatches are
+reviewed against the unique body identity and actual text. Easts/Tigers remains
+an official-page naming mismatch, without claiming a legal alias. Ipswich Grammar
+School is students-only. Three directory-listed Clubs lack explicit junior
+eligibility in the approved body and remain searchable with unresolved eligibility;
+their training fields are candidates, never active markers.
+
+An explicit `TRAINING VENUE` field within this ordinary Club directory supports
+a single-official-source relationship, subject to historical/discontinued/activity
+conflict guards. This does not independently confirm the current season.
+Brothers and Brumbies physical identity/address reviews bind their full card
+school names to the abbreviated narrative names and official school contact
+pages. Government centre-code/name-bound points carry campus precision and
+licence attribution. Other supported training relationships remain list-only
+until their physical addresses and coordinates are reviewed. No timetable fields
+are collected or exported.
+
+```sh
+.venv/bin/python scripts/v2/run_pipeline.py --association ipswich-basketball \
+  --offline --evaluation-date 2026-11-16 \
+  --cache data/v2/private/ipswich-scalability/cache \
+  --output output/ipswich-scalability/rebuild
+npm run data:combined
+npm run test:v2
+```
+
+The acquisition rebuild needs private captured responses; the ordinary combined
+rebuild needs only versioned approved inputs. Ipswich acquisition rejects public
+output paths. `inputs/ipswich-basketball.json` and its checksum-bound provenance
+follow the existing Northside snapshot convention. Existing SWM/Northside input
+bytes and the shared combiner/UI remain unchanged. This is bounded directory
+coverage, not complete junior eligibility or training/geocoding investigation of
+all Ipswich Clubs. Club-specific Swifts external discovery remained unverified
+when a source batch approval was interrupted; its actual Association training
+field is independent evidence. Further expansion/publication requires separate
+authorisation. See the Ipswich task report for actual counts and verification.

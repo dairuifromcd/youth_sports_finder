@@ -92,23 +92,23 @@ test('public payload excludes contacts, raw evidence and internal operational de
   for (const point of geo.features) assert.match(point.properties.attribution, /CC BY 4\.0/)
 })
 
-test('combined real directory filters both associations and composes search without dropping list-only clubs', () => {
+test('combined real directory filters three associations and composes search without dropping list-only clubs', () => {
   const pilot = parsePilot(JSON.parse(readFileSync(new URL('../public/data/v2/combined/pilot.json', import.meta.url), 'utf8')))
-  assert.equal(pilot.associations.length, 2)
-  assert.equal(pilot.clubs.length, 16)
-  assert.equal(trainingLocations(pilot).length, 14)
+  assert.equal(pilot.associations.length, 3)
+  assert.equal(pilot.clubs.length, 24)
+  assert.equal(trainingLocations(pilot).length, 16)
   for (const association of pilot.associations) {
     const clubs = searchPilot(pilot, '', association.id)
     assert.equal(clubs.length, 8)
     assert.ok(clubs.every(club => club.associationId === association.id))
     const isNorthside = association.id === 'association-northside-wizards'
-    assert.equal(trainingLocations(pilot, clubs).length, isNorthside ? 4 : 10)
+    assert.equal(trainingLocations(pilot, clubs).length, isNorthside ? 4 : association.id === 'association-ipswich-basketball' ? 2 : 10)
     assert.equal(searchPilot(pilot, 'Nudgee', association.id).length, isNorthside ? 1 : 0)
     assert.equal(searchPilot(pilot, 'Aspley', association.id).length, isNorthside ? 1 : 0)
     assert.equal(searchPilot(pilot, 'Chermside West', association.id).length, isNorthside ? 1 : 0)
   }
   const uninvestigated = pilot.clubs.filter(club => club.trainingInvestigationStatus === 'not_investigated')
-  assert.equal(uninvestigated.length, 5)
+  assert.equal(uninvestigated.length, 7)
   for (const club of uninvestigated) {
     assert.ok(searchPilot(pilot, club.name, club.associationId).some(result => result.id === club.id))
   }

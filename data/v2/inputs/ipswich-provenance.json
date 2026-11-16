@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "87c8ca2c830a6e0d6809079de1bf8a10c8c801d5",
+  "snapshot": "ipswich-basketball.json",
+  "snapshotSha256": "05e47280f2afe06e9fd4728d7d7f64f8e71845bedae4ee2feb2e815e339fe4c9",
+  "origin": "Bounded actual Ipswich official directory acquisition and reviewed government campus fallback; private cache needed only for re-acquisition, not combined rebuild.",
+  "pipelineVersion": "ipswich-scalability-1",
+  "sourceInputVersion": "f8041c2fc1238f8a5927274ab93117e35313d925d667cde6369e0b2d4ae8539b",
+  "checkedAt": "2026-11-16T06:47:58+00:00",
+  "implementation": {
+    "scripts/v2/ipswich.py": "df245f623bf7bca3549e016e2f48c590864538db249b27e9907ebc1201cfd7fb",
+    "scripts/v2/discovery.py": "2294d4f57b82f5a370344c64d3b437f54a7c9240ae3745e24986f39744885593",
+    "scripts/v2/run_pipeline.py": "463307ea124183921d015c7f761a38d762979e559385f5a16c8e06bc55abe0ef",
+    "scripts/v2/geocoding.py": "ad0e35720f01c406cff5fa905d2cc27a818649329b0bc1909a4c7345cb5278ec",
+    "data/v2/evidence/ipswich-geocoding-verifications.json": "297afa7214ba6f5d4713fa9c83c90e549ccd137e5464f3b3df79d0548aa0bd92"
+  },
+  "publicProjection": "Allowlisted facts/source links only; no raw bodies, personal contacts, schedules or source caches."
+}

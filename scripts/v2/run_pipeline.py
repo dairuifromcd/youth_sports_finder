@@ -578,7 +578,7 @@ def validate(pilot):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--association', choices=['swm-pirates', 'northside-wizards'], default='swm-pirates')
+    parser.add_argument('--association', choices=['swm-pirates', 'northside-wizards', 'ipswich-basketball'], default='swm-pirates')
     parser.add_argument('--evaluation-date', default=datetime.now(timezone(timedelta(hours=10))).date().isoformat(), help='Evidence evaluation date in Brisbane (YYYY-MM-DD)')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--offline', action='store_true')
@@ -594,7 +594,10 @@ def main():
         if p and not p.resolve().is_relative_to(ROOT):
             parser.error('All inputs and outputs must remain inside this V2 worktree')
     try:
-        if args.association == 'northside-wizards':
+        if args.association == 'ipswich-basketball':
+            from ipswich import run as run_ipswich
+            result = run_ipswich(args)
+        elif args.association == 'northside-wizards':
             from northside import run as run_northside
             result = run_northside(args)
         else:

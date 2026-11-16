@@ -238,6 +238,58 @@
     {
       "geometry": {
         "coordinates": [
+          152.91847901906377,
+          -27.65727042998398
+        ],
+        "type": "Point"
+      },
+      "id": "venue-b59cc69bc2ae0b61",
+      "properties": {
+        "address": "38 Nev Smith Drive, Springfield QLD 4300",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "clubIds": [
+          "club-116ecc4bddfb5ade"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "name": "Woodcrest State College",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code+%3D+%270456%27&outFields=%2A&outSR=4326&f=pjson",
+        "venueId": "venue-b59cc69bc2ae0b61"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.75533804874632,
+          -27.633346422539393
+        ],
+        "type": "Point"
+      },
+      "id": "venue-c0d08a71af1fd6d1",
+      "properties": {
+        "address": "133 - 153 Warwick Road, Ipswich QLD 4305",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "clubIds": [
+          "club-0d5e9ad1b74c1a5b"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "name": "Bremer State High School",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code+%3D+%272050%27&outFields=%2A&outSR=4326&f=pjson",
+        "venueId": "venue-c0d08a71af1fd6d1"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           153.01725904589657,
           -27.383776446722607
         ],
