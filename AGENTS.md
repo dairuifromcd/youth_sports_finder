@@ -10,6 +10,13 @@
 - 只读取与当前任务有关的历史实现，不重新审查整个 V1 研究历史。
 - 不擅自修改验收标准、扩大范围或启动下一任务。
 
+### 必须遵守的产品范围
+
+- 在作出 V2 产品、数据或 UI 决策前，必须阅读 [docs/V2-SCOPE.md](docs/V2-SCOPE.md)，以其为权威产品范围依据。
+- 产品是 Community Basketball Club & Training Venue Locator；未经 Owner 明确批准，不添加训练时间表功能或超出 Scope 的证据门槛。
+- 一条明确、可信的官方 Association 或 Club 来源可支持普通球队训练场地关系；不自动要求第二来源、Club 再确认或当前赛季证明。无日期不等于无效，也不等于当前赛季已独立确认。
+- 旧任务文档与现行 Scope 冲突时，报告冲突并按现行已批准 Scope 处理，不静默沿用旧要求；范围变更仍需 Owner 批准。
+
 ## 2. Association-first Discovery
 
 核心 Pipeline：
