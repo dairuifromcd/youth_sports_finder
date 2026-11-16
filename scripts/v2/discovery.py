@@ -308,3 +308,44 @@ def venue_candidates(text):
     # Extract names from evidence, never from club names or a result seed list.
     pattern=r'(?<!\w)([A-Z][A-Za-z’\x27.-]*(?:[ \t]+[A-Z][A-Za-z’\x27.-]*){0,5}[ \t]+(?i:State High School|State School|State College Primary|School Gymnasium|Community College|Sports Complex|Stadium|Arena))\b'
     return list(dict.fromkeys(re.sub(r'\s+',' ',m) for m in re.findall(pattern,re.sub(r'[ \t]{2,}', '\n', text))))
+
+def main_content(html):
+    """Fail closed when a page has no unique semantic content boundary.
+
+    Shared-host adapters must classify this body, not global menus/footers.
+    """
+    bodies = re.findall(r'<main\b[^>]*>(.*?)</main\s*>', html, re.I | re.S)
+    if len(bodies) != 1:
+        raise ValueError('A unique main-content boundary is required')
+    return re.sub(r'<(nav|footer|aside)\b[^>]*>.*?</\1\s*>', '', bodies[0], flags=re.I | re.S)
+
+
+def within_club(url, root):
+    """A shared Association host does not confer another club's identity."""
+    try:
+        target, parent = urllib.parse.urlsplit(clean_url(url)), urllib.parse.urlsplit(clean_url(root))
+    except ValueError:
+        return False
+    boundary = parent.path.rstrip('/') + '/'
+    return (target.scheme == parent.scheme and target.netloc == parent.netloc and
+            (target.path.rstrip('/') == parent.path.rstrip('/') or target.path.startswith(boundary)))
+
+
+def regular_training_status(text, today):
+    """One explicit official recurring listing suffices; unknown date is allowed.
+
+    Callers establish official Club attribution and isolate the training context.
+    No timetable is returned by this internal evidence decision.
+    """
+    if re.search(r"no longer|discontinued|ceased|not (?:used|training|train\b)|(?:don.t|doesn.t|isn.t|aren.t)\s+train|formerly|previously trained", text, re.I):
+        return 'historical'
+    seasons = re.findall(r'\bWinter\s+(20\d{2})\b', text, re.I)
+    if seasons and any(int(y) < today.year or (int(y) == today.year and today.month > 9) for y in seasons):
+        return 'historical'
+    if period_status(text, today) == 'historical':
+        return 'historical'
+    training = re.search(r'\btrain(?:ing)?\b', text, re.I)
+    recurring = re.search(r'weekly|each week|once a week|teams?\s+train|training\s+(?:schedule|allocations)|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b', text, re.I)
+    if training and recurring and not re.search(r'\bcamp\b|holiday program|representative\s+(?:team\s+)?training|skills program|one.off', text, re.I):
+        return 'confirmed_regular'
+    return 'candidate'

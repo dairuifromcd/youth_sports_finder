@@ -1,6 +1,6 @@
 # V2 Second Association Selection & Validation Plan
 
-**Status: Research complete; proposed implementation awaits Owner approval.**
+**Status: Owner approved bounded Stages 0–4 implementation on 2026-11-16; execution result recorded below.**
 Research date: 2026-11-15, Australia/Brisbane. Recommendation: **Northside Basketball Inc. (Northside Wizards)**. This document is a plan, not evidence that the second pipeline has run.
 
 **Policy revision — 2026-11-16:** the permanent Owner-approved [V2 Scope](../V2-SCOPE.md) governs this plan. The product locates community clubs and regular training venues; it does not provide training schedules. This revision removes the earlier mandatory current-season corroboration gate for clear official recurring-training listings. Research observations below remain dated 2026-11-15; no sources were re-fetched, records reclassified in datasets, or implementation/tests run for this revision.
@@ -180,3 +180,114 @@ Suggested next task title: **“Implement bounded Northside Wizards portability 
 **Completed:** repository/baseline inspection, three-association official-source comparison, recommendation and executable bounded validation/handoff plan. **Not Verified at the original research date:** raw Collector/robots feasibility, independent current-season validity of the undated training leads, new address/coordinate matches, cold-cache portability, second-association execution and implementation tests. Independent current-season validity is not a required listing gate under the later approved policy. The original research created only this document; no implementation began.
 
 **2026-11-16 documentation result:** updated this plan, `AGENTS.md` and `docs/V2-SCOPE.md` to persist the approved permanent product decision. Existing untracked plan content/research was preserved except for the authorized policy alignment. No application/test/dataset changes or Northside implementation. Follow-up: revise the existing `current_summer_source()` and media current-period promotion gates, separate `period_status()` unknown-date results from relationship eligibility, and add positive single-Association/undated-source tests alongside historical/discontinued rejection tests. Inspect UI/export wording and official contact links against the Scope. These are identified future changes, not implemented or tested results.
+
+## 7. Implementation Result — 2026-11-16
+
+Owner authorization: bounded Northside Wizards Stages 0–4, no publication. Evaluation date: **2026-11-16 Australia/Brisbane**. The original research sections above are retained as dated history; their “awaiting approval” and future-tense instructions are superseded by this authorization/result. The latest V2 Scope permits a single explicit official Association source and undated recurring-training listings; the pilot implements that policy without claiming current-season confirmation or exporting timetables.
+
+### Baseline and access (Stage 0)
+
+Verified `basketball-v2`, HEAD `967269168592da1c0d13a2b6d84f8fbc3abc05e2`, initially clean working tree. No checkout/reset or destructive operation. Baseline counts: 1 Association, 8 Clubs, 12 confirmed relationships across 4 Clubs, 10 confirmed/mapped venues; full payload contains 15 venue records, 27 relationships and 59 review items.
+
+| SWM public file | Baseline SHA-256 |
+| --- | --- |
+| `public/data/v2/pilot.json` | `9f168c3ed65620e756cc13cb5705c85b6571245c38560750c8f8345e158f6c44` |
+| `public/data/v2/review.json` | `7bab5e4c2f18d4dbabde83b23fcb1c7a867176d959cc5537c6920325ef0b0e68` |
+| `public/data/v2/summary.json` | `cd0427a1a4d297a80005d2f1fceca09959db305aedbbe5be91db01093232ccdd` |
+| `public/data/v2/venues.geojson` | `8d710f4230eddd7130c3bd0293cd9deb8f78d0529bc85ee8dc182fc462118847` |
+
+Existing Collector cold-cache acquisition of the [directory](https://northsidewizards.com/players/junior-club/junior-club-contacts/), [Aspley](https://northsidewizards.com/players/junior-club/aspley-devils/), [Chermside FAQ](https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/) and [Petrie training](https://northsidewizards.com/players/junior-club/petrie-pythons/training/) succeeded fresh at 04:34:52–04:34:59 UTC on 2026-11-16. Restricted-sandbox `robots_unavailable` attempts were followed by approved network retries with the same Collector. No alternate client, credentials or bypass. Successful reads establish Collector robots preflight completed; an independent raw robots response snapshot was not retained. See ignored `output/northside-pilot/{baseline,access,sandbox-access-attempt}.json`; raw HTML remains under ignored `data/v2/private/northside-pilot/cache/`.
+
+### Actual discovery and training results (Stages 1–2)
+
+All nine actual body entries accounted for, separate from repeated global navigation:
+
+| Entry | Pilot outcome |
+| --- | --- |
+| Aspley Devils Basketball Club | Investigated; 2 source-backed regular-training relationships |
+| Brendale Bobcats Basketball Club | Affiliated junior Club; not investigated in this pilot |
+| Chermside Redbacks Basketball Club | Investigated; 3 source-backed regular-training relationships |
+| North Lakes Hawks Basketball Club | Affiliated junior Club; not investigated in this pilot |
+| Everton Timberwolves | Affiliated junior Club; not investigated in this pilot |
+| Petrie Pythons Basketball Club | Investigated; 1 historical relationship |
+| Panthers Basketball Club (Bracken Ridge) | Directory identity preserved via its official linked subtree; not investigated |
+| Tigers Basketball Club (Clontarf) | Directory identity preserved via its official linked subtree; not investigated |
+| Northside Girls Basketball League (NGBL) | Competition/league excluded from ordinary Clubs; review record retained |
+
+No other Club received a training investigation. Club IDs include Association and official subtree identity, so the same Club name in another Association cannot silently collide. Directory links, junior context and original collection metadata are retained. Official Club pages are enquiry links; personal contact details are excluded from public projections.
+
+| Club | Venue | Relationship | Location outcome |
+| --- | --- | --- | --- |
+| Aspley Devils | Aspley State High School | Accepted, undated explicit recurring listing | Verified campus point |
+| Aspley Devils | Boondall State School | Accepted, undated explicit recurring listing | Verified campus point |
+| Chermside Redbacks | Craigslea State School | Accepted, undated explicit recurring listing | Verified campus point |
+| Chermside Redbacks | Wavell State High School | Accepted, undated explicit recurring listing | Verified campus point |
+| Chermside Redbacks | Nudgee College | Accepted, undated explicit recurring listing | Address/coordinates unresolved |
+| Petrie Pythons | UniSC Petrie | Historical Winter 2026; not current training | No Marker; no historical-only geocoding investigation |
+
+Training totals: **5 accepted relationships across 2 Clubs, 1 historical, 0 candidate, 0 unresolved training relationships**. Location uncertainty is separate: Nudgee remains one unresolved location. No shared venue was manufactured; real shared-venue coverage is Not Verified. Review queue has 8 items: 5 not investigated, 1 excluded league, 1 historical, 1 unresolved location. Actual sources were read; these counts are not synthetic fixture results.
+
+### Address, coordinates and isolated export (Stage 3)
+
+| Venue | Independently corroborated official address | Government centre / layer | Precision |
+| --- | --- | --- | --- |
+| Aspley State High School | 651 Zillmere Road, Aspley QLD 4034 | 2076 / 5 | `school_campus` |
+| Boondall State School | 2210 Sandgate Road, Boondall QLD 4034 | 1603 / 4 | `school_campus` |
+| Craigslea State School | 685 Hamilton Road, Chermside West QLD 4032 | 0060 / 4 | `school_campus` |
+| Wavell State High School | 70 Telopia Avenue, Wavell Heights QLD 4012 | 2048 / 5 | `school_campus` |
+
+Official school contact pages and Queensland Department of Education ArcGIS WGS84 point responses were freshly collected at 05:11:34–05:11:51 UTC. Source hashes, exact centre/name selectors, address components and licence/attribution reside in `data/v2/evidence/northside-geocoding-verifications.json`; this file contains **no coordinate literals**. Shared `geocoding.resolve()` revalidates these facts at rebuild. Points represent school campuses, not halls/entrances. No invented street numbers, third-party geocoder or G-NAF download. Real G-NAF matching remains **Not Verified**. No new PLS or sports-property match was necessary.
+
+`https://www.nudgee.com/contact` returned actual HTTP 404; no substitute address or coordinate was promoted. See ignored `output/northside-pilot/location-access.json`. The five accepted venues yield four mapped points (4/5); incomplete coverage does not invalidate the fifth training relationship.
+
+Isolated minimized exports: `output/northside-pilot/run1/{pilot.json,summary.json,review.json,venues.geojson}`. Full private run provenance is written by the existing `private_output_path()` mechanism. These files are local review artifacts, not publication. Public projection excludes raw source HTML/media, raw source hashes/full manifests, personal contacts, children and schedule details. Training evidence URLs and official Club pages remain available. All four Northside public artifacts are deterministic for a fixed input/evaluation date; raw source bodies are deliberately not versioned.
+
+### Changes, portability and limitations
+
+- Shared: three additive helpers in `discovery.py` for unique main-body extraction, Club subtree boundaries and Scope-compliant regular-training classification. Existing SWM crawler/default evidence behavior is preserved. `run_pipeline.py` adds Northside dispatch and an explicit Brisbane evaluation date; shared transport/cache, hashing, validation, public projection, offline G-NAF and government geocoding are reused.
+- Northside-specific: `northside.py` parses actual directory paragraphs and selected Club body evidence, namespaced Club identities, reviewed physical venue identities, classified review items and isolated exports; four reviewed address/campus-selector records. No cloned SWM pipeline, new dependency, backend, combined UI or architecture redesign.
+- Offline reproduction uses captured source cache plus versioned reviewed facts. A fresh checkout without private captured responses cannot reproduce acquisition offline; rerun approved acquisition first. Source hash changes fail closed and require evidence review.
+- Each output file is replaced via a temporary file, but the four-file snapshot is **not transactionally atomic**. Controlled publication is Not Verified and not authorized. The adapter rejects the default SWM output directory; all execution here used separate Northside directories.
+- Existing SWM season-specific branches and historical “current” wording were not globally migrated: changing their accepted results would conflict with this pilot's explicit unchanged-SWM regression boundary. This limitation is documented rather than claiming a complete policy migration of legacy SWM behavior.
+
+Rebuild command (project root):
+
+```sh
+.venv/bin/python scripts/v2/run_pipeline.py --association northside-wizards \
+  --offline --evaluation-date 2026-11-16 \
+  --cache data/v2/private/northside-pilot/cache \
+  --output output/northside-pilot/run1
+```
+
+### Stage 4 verification and acceptance assessment
+
+**Overall implementation: Pass for the bounded Stages 0–4 pilot. Architectural portability: Pass. Real-data validation threshold: Pass** (5 real accepted relationships across 2 sampled Clubs; 4 correctly geocoded venues). This is not a claim of complete Association coverage, G-NAF verification or production publication. Source/address gaps remain explicitly classified.
+
+Loaded Developer implemented; loaded independent QA verified source correctness and final behavior. QA permissions inherit the parent session; the non-editing constraint is procedural, not technical read-only isolation. QA final **Pass** is in ignored `output/northside-pilot/qa/{REPORT.md,result.json}`. One bounded repair round corrected four synthetic safety cases: another Club explicitly named inside a Club body, negated training, representative-team training, and nested navigation contamination. Independent rechecks pass; no acceptance criterion was lowered.
+
+| Verification | Actual result / evidence |
+| --- | --- |
+| Real source attribution and physical locations | Pass: 9 directory entries, 5 accepted + 1 historical relationship, 4 campus identities/addresses independently checked; `qa/source-review.json` and QA report |
+| Synthetic adapter behavior | Pass: 14 new unit tests; duplicate navigation, league exclusion, Club boundaries/redirects, body identity, undated single official source, historical/discontinued/competition/representative/negation rejection, identity/site distinction and output protection |
+| Fault isolation | Pass: independent directory missing/403 retains existing four outputs; individual Club missing or cross-Club redirect preserves other valid Clubs; changed address/coordinate hash drops affected Marker while retaining relationships; `qa/fault-results.json` |
+| Offline reproduction | Pass: two independent isolated QA rebuilds at fixed 2026-11-16 date, all four files byte-identical with no ignored operational fields; `qa/offline-comparison.json`; Developer independently repeated in `developer-repeatability.json` |
+| Existing frontend data model | Pass: real Northside `parsePilot`, `trainingLocations`, `searchPilot` consume 8 Clubs / 4 Markers; historical UniSC not searchable as confirmed venue or mapped; `qa/frontend-model.json`. No UI change/browser session was needed |
+| `npm run test:v2` | Pass: 89 Python tests and 6 Node pilot tests |
+| `npm run check`, `npm run lint`, `npm run build` | Pass, all exit 0 |
+| `git diff --check` | Pass, exit 0 |
+| SWM final same-input offline regression | Pass: all Association/Club/Venue/relationship/evidence/review groups exactly identical to committed baseline; counts remain 8 Clubs / 4 confirmed Clubs / 10 confirmed venues / 12 confirmed relationships / 10 Markers; `swm-final-comparison.json` |
+| SWM public / V1 preservation | Pass: four baseline public hashes, HEAD and all Git refs unchanged; no V1 tracked changes; `preservation.json` |
+
+Commands and exit codes: `output/northside-pilot/final-checks.json`; logs `final-{test-v2,check,lint,build,diff-check,swm-final}.log`. Independent QA tested pipeline implementation fingerprint `c2ae5c7e52d6eeda7b5cd549ef806e01983b626ad2154469ff76b9bfaebea38a`, recorded in the private run envelope. Source acquisition evidence is separate from synthetic tests and offline success. No full V1 private-input suite was claimed or required; required V2 suite passed without suppressing inherited failures.
+
+### Remaining issues, changed files and handoff
+
+Remaining **Not Verified**: Nudgee physical address/coordinate, real G-NAF matching, real shared-venue coverage, production publication and transactional four-file snapshot. Five non-sampled Clubs deliberately remain not investigated. Recommendation: Owner accept this bounded pilot; a separately approved follow-up may resolve Nudgee, migrate remaining SWM Scope wording/gates or expand coverage. No next task has started.
+
+Final Git state: branch and HEAD unchanged; **4 modified tracked files + 3 new untracked files**, no commit/push/merge/deployment:
+
+- Modified: `scripts/v2/discovery.py`, `scripts/v2/run_pipeline.py`, `data/v2/README.md`, this task document.
+- New: `scripts/v2/northside.py`, `tests/v2/test_northside.py`, `data/v2/evidence/northside-geocoding-verifications.json`.
+- Ignored local execution evidence/cache/output remains under the paths above. No raw captured source media or private inputs were added to tracked public files.
+
+Stages 0–4 are complete. Stop for Owner acceptance.

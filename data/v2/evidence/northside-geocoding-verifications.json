@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "venues": [
+    {
+      "version": 1,
+      "venueId": "venue-962d4e622822891f",
+      "venueName": "Aspley State High School",
+      "address": "651 Zillmere Road, Aspley QLD 4034",
+      "suburb": "Aspley",
+      "state": "QLD",
+      "postcode": "4034",
+      "addressUrl": "https://aspleyshs.eq.edu.au/our-school/contact-us",
+      "addressSha256": "f6da508eb5cd0d54a04e7abb68163730b26e50e4f70e0d64bac508fe8a353982",
+      "identityTerms": [
+        "Aspley State High School"
+      ],
+      "addressParts": [
+        "651 Zillmere Road",
+        "Aspley",
+        "QLD",
+        "4034"
+      ],
+      "acceptedRawAddresses": [
+        "Aspley State High School"
+      ],
+      "resolutionReason": "Reviewed exact named school and official contact physical address, separate from training relationship; government centre-code-bound campus point, not a hall or entrance.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_name+like+%27Aspley%25%27&outFields=%2A&outSR=4326&f=pjson",
+      "coordinateSha256": "e2860c6fd78c4075e7c90fd1b10a931b46ca05aa68fe2d07fdf2b734dca4f03f",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "2076",
+      "apiNames": [
+        "Aspley SHS",
+        "Aspley State High School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-16T05:11:34+00:00"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-138e15b3aa2bc735",
+      "venueName": "Boondall State School",
+      "address": "2210 Sandgate Road, Boondall QLD 4034",
+      "suburb": "Boondall",
+      "state": "QLD",
+      "postcode": "4034",
+      "addressUrl": "https://boondallss.eq.edu.au/our-school/contact-us",
+      "addressSha256": "b447ddc9beaa3df5fa747cf685470be658a90a1dc90455a801c517bed2d642b9",
+      "identityTerms": [
+        "Boondall State School"
+      ],
+      "addressParts": [
+        "2210 Sandgate Road",
+        "Boondall",
+        "QLD",
+        "4034"
+      ],
+      "acceptedRawAddresses": [
+        "Boondall State School"
+      ],
+      "resolutionReason": "Reviewed exact named school and official contact physical address, separate from training relationship; government centre-code-bound campus point, not a hall or entrance.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_name+like+%27Boondall%25%27&outFields=%2A&outSR=4326&f=pjson",
+      "coordinateSha256": "805721b2fec91fd42e2bc907890df6e1d0930a3a82f6f306295dddf53d5b0852",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "1603",
+      "apiNames": [
+        "Boondall SS",
+        "Boondall State School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-16T05:11:38+00:00"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-ccb0e65f7ad91809",
+      "venueName": "Craigslea State School",
+      "address": "685 Hamilton Road, Chermside West QLD 4032",
+      "suburb": "Chermside West",
+      "state": "QLD",
+      "postcode": "4032",
+      "addressUrl": "https://craigsleass.eq.edu.au/our-school/contact-us",
+      "addressSha256": "8928b7f5e6d0cf608875b82fe5e9e2537cf57f177ba3a66745925e00a23da94a",
+      "identityTerms": [
+        "Craigslea State School"
+      ],
+      "addressParts": [
+        "685 Hamilton Road",
+        "Chermside West",
+        "QLD",
+        "4032"
+      ],
+      "acceptedRawAddresses": [
+        "Craigslea State School"
+      ],
+      "resolutionReason": "Reviewed exact named school and official contact physical address, separate from training relationship; government centre-code-bound campus point, not a hall or entrance.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_name+like+%27Craigslea%25%27&outFields=%2A&outSR=4326&f=pjson",
+      "coordinateSha256": "29216b64ca9fe6846779b94da9bafc01e617ee95f190f6b98247d332a7dcf85e",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "0060",
+      "apiNames": [
+        "Craigslea SS",
+        "Craigslea State School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-16T05:11:42+00:00"
+    },
+    {
+      "version": 1,
+      "venueId": "venue-3cab21077178c18c",
+      "venueName": "Wavell State High School",
+      "address": "70 Telopia Avenue, Wavell Heights QLD 4012",
+      "suburb": "Wavell Heights",
+      "state": "QLD",
+      "postcode": "4012",
+      "addressUrl": "https://wavellshs.eq.edu.au/our-school/contact-us",
+      "addressSha256": "aca39572e820453311b08195121ebba1a4b5da317ebf63e5d1aad9cae1d42111",
+      "identityTerms": [
+        "Wavell State High School"
+      ],
+      "addressParts": [
+        "70 Telopia Avenue",
+        "Wavell Heights",
+        "QLD",
+        "4012"
+      ],
+      "acceptedRawAddresses": [
+        "Wavell State High School"
+      ],
+      "resolutionReason": "Reviewed exact named school and official contact physical address, separate from training relationship; government centre-code-bound campus point, not a hall or entrance.",
+      "coordinateUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_name+like+%27Wavell%25%27&outFields=%2A&outSR=4326&f=pjson",
+      "coordinateSha256": "8b07855b984498e081e1b49f2b592ab4876ee713d5cb839e6482e862adfb15dc",
+      "sourceType": "official_school_campus",
+      "source": "Queensland Department of Education school location (campus fallback)",
+      "precision": "school_campus",
+      "centreCode": "2048",
+      "apiNames": [
+        "Wavell SHS",
+        "Wavell State High School"
+      ],
+      "attribution": "\u00a9 State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+      "reviewedAt": "2026-11-16T05:11:47+00:00"
+    }
+  ]
+}

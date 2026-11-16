@@ -104,3 +104,44 @@ school point data is reused under its stated CC BY 4.0 licence with attribution.
 Source discovery uses `scripts/v2/discovery.py`, depth 2 and at most 18 registry entries per club. All seed sources are reserved before child links; relevant HTML/PDF and Facebook precede posters, with at most 5 images per club and 3 per page. Registry includes unreadable sources and their precise failure statuses. `private/visual-reviews.json` binds actual visual inspection to source URL and raw SHA-256; changed bytes invalidate that approval. Generic PDF/OCR venue extraction remains candidate-only; source identity and row-specific visual evidence are required for new media confirmations. Full media and OCR stay private.
 
 Private repository policy: minimal internal attestations are versioned under evidence/. The pipeline defaults to those records, not private/visual-reviews.json. Source URL, SHA-256, trusted parent, club identity, version and verification status must agree. Private Git metadata is not website data: public/data/v2 retains its existing minimization, and raw images/PDFs/caches/indices remain ignored.
+
+## Isolated Northside Wizards portability pilot
+
+The approved pilot parses the official junior directory and investigates only
+Aspley Devils, Chermside Redbacks and Petrie Pythons. Northside requires an
+explicit isolated output; the default SWM public directory is rejected.
+
+```sh
+.venv/bin/python scripts/v2/run_pipeline.py \
+  --association northside-wizards --offline --evaluation-date 2026-11-16 \
+  --cache data/v2/private/northside-pilot/cache \
+  --output output/northside-pilot/rebuild
+```
+
+Run without `--offline` to acquire absent sources using the existing Collector;
+`--refresh` rechecks captured inputs through the same robots/domain guards.
+Network access remains subject to the current task authorization and sandbox
+approval. Do not substitute search/indexed results for failed collection.
+Raw captured inputs remain ignored/private. Rebuilds need those captured inputs;
+versioned `evidence/northside-geocoding-verifications.json` contains reviewed
+address/identity facts and hashes, never embedded coordinates. Changed address or
+coordinate source hashes fail closed into review. Evaluation dates assess explicit
+historical evidence internally; no training timetable is exported.
+
+Shared components: Collector/cache/robots, source/evidence model, ID hashing,
+validation, minimized public projection, offline G-NAF and government campus
+resolver. The small `northside.py` adapter isolates body content and Club URL
+subtrees; it does not traverse global menus. Five non-sampled clubs stay visible
+as `not_investigated`. The directory ledger separately preserves excluded league
+entries. Club IDs include the Association and official subtree; verified venue
+IDs include the reviewed physical address, not coordinates. Unknown locations
+retain provisional identities and never create markers. Public Club information
+links support enquiries about actual arrangements.
+
+The four output files retain the existing per-file temporary/replace write
+approach; a process crash between replacements is not a transactional snapshot.
+The private run envelope records source hashes, original collection times,
+implementation/input versions, full evidence decisions and failures. Public
+projections exclude raw bodies, personal contacts, internal excerpts and times.
+The default SWM adapter/exports and its historical season-promotion behavior are
+unchanged by this bounded pilot.

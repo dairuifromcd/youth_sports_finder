@@ -578,7 +578,8 @@ def validate(pilot):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--association', choices=['swm-pirates'], default='swm-pirates')
+    parser.add_argument('--association', choices=['swm-pirates', 'northside-wizards'], default='swm-pirates')
+    parser.add_argument('--evaluation-date', default=datetime.now(timezone(timedelta(hours=10))).date().isoformat(), help='Evidence evaluation date in Brisbane (YYYY-MM-DD)')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--offline', action='store_true')
     mode.add_argument('--refresh', action='store_true')
@@ -593,7 +594,12 @@ def main():
         if p and not p.resolve().is_relative_to(ROOT):
             parser.error('All inputs and outputs must remain inside this V2 worktree')
     try:
-        print(json.dumps(run(args), indent=2))
+        if args.association == 'northside-wizards':
+            from northside import run as run_northside
+            result = run_northside(args)
+        else:
+            result = run(args)
+        print(json.dumps(result, indent=2))
     except Exception as exc:
         print('Pipeline failed; previous approved output retained: ' + str(exc), file=sys.stderr)
         sys.exit(1)
