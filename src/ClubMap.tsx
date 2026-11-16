@@ -31,33 +31,36 @@ function providerPopup(group: TrainingLocation, onSelect: (id: string) => void):
     link.rel = 'noopener noreferrer'
     content.append(link)
   }
+  if (group.venues.length > 1) addText('p', 'Co-located approximate points; these are distinct venue records.')
   for (const venue of group.venues) {
     addText('h2', venue.name)
     addText('p', venue.address)
     addText('p', `${venue.coordinates?.precision.replaceAll('_', ' ')} · ${venue.coordinates?.source}. Approximate location; not a hall entrance.`)
-    if (venue.coordinates) addLink('Coordinate source', venue.coordinates.sourceUrl)
-    if (venue.addressSourceUrl) addLink('Verified address source', venue.addressSourceUrl)
-  }
-  addText('p', 'Confirmed regular training for:')
-  const list = document.createElement('ul')
-  for (const club of group.clubs) {
-    const entry = document.createElement('li')
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.textContent = club.name
-    button.addEventListener('click', () => onSelect(club.id))
-    entry.append(button)
-    if (club.eligibilityNote) {
-      const note = document.createElement('p')
-      note.textContent = club.eligibilityNote
-      entry.append(note)
+    if (venue.coordinates) {
+      addLink('Coordinate source', venue.coordinates.sourceUrl)
+      if (venue.coordinates.attribution) addText('p', venue.coordinates.attribution)
+      if (venue.coordinates.licenceUrl) addLink(venue.coordinates.licence ?? 'Data licence', venue.coordinates.licenceUrl)
     }
-    list.append(entry)
-  }
-  content.append(list)
-  for (const relation of group.relationships) addLink('Training source', relation.sourceUrl)
-  for (const venue of group.venues) {
-    if (venue.coordinates?.licenceUrl) addLink(venue.coordinates.licence ?? 'Data licence', venue.coordinates.licenceUrl)
+    if (venue.addressSourceUrl) addLink('Verified address source', venue.addressSourceUrl)
+    addText('p', 'Confirmed regular training for:')
+    const list = document.createElement('ul')
+    const relations = group.relationships.filter(relation => relation.venueId === venue.id)
+    for (const club of group.clubs.filter(club => relations.some(relation => relation.clubId === club.id))) {
+      const entry = document.createElement('li')
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = club.name
+      button.addEventListener('click', () => onSelect(club.id))
+      entry.append(button)
+      if (club.eligibilityNote) {
+        const note = document.createElement('p')
+        note.textContent = club.eligibilityNote
+        entry.append(note)
+      }
+      list.append(entry)
+    }
+    content.append(list)
+    for (const relation of relations) addLink('Training source', relation.sourceUrl)
   }
   return content
 }
@@ -66,15 +69,21 @@ interface ClubMapProps {
   /** Initial center only; subsequent renders preserve the user's viewport. */
   center: [number, number]
   groups: TrainingLocation[]
+  extentLocations: TrainingLocation[]
   onViewportChange?: (bounds: ViewportBounds) => void
   onSelectClub: (id: string) => void
   focusRequest?: { venueId: string }
 }
 
-export default function ClubMap({ center, groups, onViewportChange, onSelectClub, focusRequest }: ClubMapProps) {
+export default function ClubMap({ center, groups, extentLocations, onViewportChange, onSelectClub, focusRequest }: ClubMapProps) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<Map | null>(null)
   const initialCenter = useRef(center)
+  const extentBounds: [[number, number], [number, number]] = extentLocations.length ? [
+    [Math.min(...extentLocations.map(point => point.longitude)), Math.min(...extentLocations.map(point => point.latitude))],
+    [Math.max(...extentLocations.map(point => point.longitude)), Math.max(...extentLocations.map(point => point.latitude))],
+  ] : pilotBounds
+  const initialBounds = useRef(extentBounds)
   const viewportCallback = useRef(onViewportChange)
   const selectionCallback = useRef(onSelectClub)
   const providerMarkers = useRef<globalThis.Map<string, Marker>>(new globalThis.Map())
@@ -98,6 +107,7 @@ export default function ClubMap({ center, groups, onViewportChange, onSelectClub
       return
     }
     mapRef.current = map
+    map.fitBounds(initialBounds.current, { padding: 45, maxZoom: 13, duration: 0 })
     map.addControl(new NavigationControl(), 'top-right')
     map.on('load', () => setStatus(''))
     map.on('error', () => setStatus('Some map content could not load. Check your connection and reload.'))
@@ -180,9 +190,9 @@ export default function ClubMap({ center, groups, onViewportChange, onSelectClub
   }, [focusRequest])
 
   return (
-    <section className="map-area" aria-label="SWM regular training venue map">
+    <section className="map-area" aria-label="Regular training venue map">
       <div className="map-toolbar">
-        <button type="button" className="pilot-area-button" onClick={() => mapRef.current?.fitBounds(pilotBounds, { padding: 35 })}>View SWM pilot area</button>
+        <button type="button" className="pilot-area-button" onClick={() => mapRef.current?.fitBounds(extentBounds, { padding: 45, maxZoom: 13 })}>View all training locations</button>
       </div>
       <div className="map-surface">
         <div className="map" ref={container} />

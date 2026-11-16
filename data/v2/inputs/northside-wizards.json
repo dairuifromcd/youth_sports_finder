@@ -1,0 +1,689 @@
+{
+  "associations": [
+    {
+      "id": "association-northside-wizards",
+      "name": "Northside Basketball Inc. (Northside Wizards)",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00"
+    }
+  ],
+  "clubs": [
+    {
+      "id": "club-f8354b6722935b9f",
+      "name": "Aspley Devils Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/aspley-devils/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "id": "club-f23e0a9ae08734ce",
+      "name": "Brendale Bobcats Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/brendale-bobcats/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
+      "trainingInvestigationStatus": "not_investigated"
+    },
+    {
+      "id": "club-f07c1463af36fd97",
+      "name": "Chermside Redbacks Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/chermside-redbacks/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "id": "club-01804ec0fd98e7d9",
+      "name": "North Lakes Hawks Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/northlakes-hawks/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
+      "trainingInvestigationStatus": "not_investigated"
+    },
+    {
+      "id": "club-5156cd640fc14172",
+      "name": "Everton Timberwolves",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/everton-timberwolves/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
+      "trainingInvestigationStatus": "not_investigated"
+    },
+    {
+      "id": "club-1910f65997fd523d",
+      "name": "Petrie Pythons Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/petrie-pythons/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "id": "club-41b21cd42312e54f",
+      "name": "Panthers Basketball Club (Bracken Ridge)",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
+      "trainingInvestigationStatus": "not_investigated"
+    },
+    {
+      "id": "club-adcdda86990a4784",
+      "name": "Tigers Basketball Club (Clontarf)",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/tigers/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
+      "trainingInvestigationStatus": "not_investigated"
+    }
+  ],
+  "venues": [
+    {
+      "id": "venue-138e15b3aa2bc735",
+      "name": "Boondall State School",
+      "address": "2210 Sandgate Road, Boondall QLD 4034",
+      "suburb": "Boondall",
+      "coordinates": {
+        "longitude": 153.05931804486184,
+        "latitude": -27.348406445667212,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_name+like+%27Boondall%25%27&outFields=%2A&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "2210 Sandgate Road, Boondall QLD 4034",
+        "centreCode": "1603",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-16T05:11:41+00:00"
+      },
+      "addressSourceUrl": "https://boondallss.eq.edu.au/our-school/contact-us",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
+    },
+    {
+      "id": "venue-3cab21077178c18c",
+      "name": "Wavell State High School",
+      "address": "70 Telopia Avenue, Wavell Heights QLD 4012",
+      "suburb": "Wavell Heights",
+      "coordinates": {
+        "longitude": 153.03785503690642,
+        "latitude": -27.397968440902304,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_name+like+%27Wavell%25%27&outFields=%2A&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "70 Telopia Avenue, Wavell Heights QLD 4012",
+        "centreCode": "2048",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-16T05:11:51+00:00"
+      },
+      "addressSourceUrl": "https://wavellshs.eq.edu.au/our-school/contact-us",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
+    },
+    {
+      "id": "venue-962d4e622822891f",
+      "name": "Aspley State High School",
+      "address": "651 Zillmere Road, Aspley QLD 4034",
+      "suburb": "Aspley",
+      "coordinates": {
+        "longitude": 153.02421905250503,
+        "latitude": -27.35715644421087,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_name+like+%27Aspley%25%27&outFields=%2A&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "651 Zillmere Road, Aspley QLD 4034",
+        "centreCode": "2076",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-16T05:11:38+00:00"
+      },
+      "addressSourceUrl": "https://aspleyshs.eq.edu.au/our-school/contact-us",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
+    },
+    {
+      "id": "venue-a4290c8808931ea1",
+      "name": "Nudgee College",
+      "address": "",
+      "suburb": "",
+      "coordinates": null,
+      "geocodingStatus": "address_unresolved"
+    },
+    {
+      "id": "venue-ccb0e65f7ad91809",
+      "name": "Craigslea State School",
+      "address": "685 Hamilton Road, Chermside West QLD 4032",
+      "suburb": "Chermside West",
+      "coordinates": {
+        "longitude": 153.01725904589657,
+        "latitude": -27.383776446722607,
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_name+like+%27Craigslea%25%27&outFields=%2A&outSR=4326&f=pjson",
+        "sourceType": "official_school_campus",
+        "precision": "school_campus",
+        "matchedAddress": "685 Hamilton Road, Chermside West QLD 4032",
+        "centreCode": "0060",
+        "dataCurrency": "22/07/2026",
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "verificationStatus": "verified",
+        "checkedAt": "2026-11-16T05:11:46+00:00"
+      },
+      "addressSourceUrl": "https://craigsleass.eq.edu.au/our-school/contact-us",
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched"
+    },
+    {
+      "id": "venue-f26c8deba6385b08",
+      "name": "UniSC Petrie",
+      "address": "",
+      "suburb": "",
+      "coordinates": null,
+      "geocodingStatus": "address_unresolved"
+    }
+  ],
+  "clubVenues": [
+    {
+      "id": "club-venue-5587f6cfcea68527",
+      "clubId": "club-f8354b6722935b9f",
+      "venueId": "venue-138e15b3aa2bc735",
+      "activityType": "regular_team_training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/aspley-devils/",
+      "sourceDate": null,
+      "checkedAt": "2026-11-16T04:34:54+00:00",
+      "evidenceStatus": "confirmed_regular",
+      "evidenceId": "evidence-20a449aff25ba412"
+    },
+    {
+      "id": "club-venue-7770ba35d44e3e15",
+      "clubId": "club-f8354b6722935b9f",
+      "venueId": "venue-962d4e622822891f",
+      "activityType": "regular_team_training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/aspley-devils/",
+      "sourceDate": null,
+      "checkedAt": "2026-11-16T04:34:54+00:00",
+      "evidenceStatus": "confirmed_regular",
+      "evidenceId": "evidence-7af3a62d4e2bb20e"
+    },
+    {
+      "id": "club-venue-ba2aefd0a24cadcb",
+      "clubId": "club-f07c1463af36fd97",
+      "venueId": "venue-3cab21077178c18c",
+      "activityType": "regular_team_training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
+      "sourceDate": null,
+      "checkedAt": "2026-11-16T04:34:57+00:00",
+      "evidenceStatus": "confirmed_regular",
+      "evidenceId": "evidence-6c396e0a4eef2e73"
+    },
+    {
+      "id": "club-venue-be74469b04f24ccf",
+      "clubId": "club-1910f65997fd523d",
+      "venueId": "venue-f26c8deba6385b08",
+      "activityType": "regular_team_training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/petrie-pythons/training/",
+      "sourceDate": null,
+      "checkedAt": "2026-11-16T04:34:59+00:00",
+      "evidenceStatus": "historical",
+      "evidenceId": "evidence-bf14f4c8a060fa9c"
+    },
+    {
+      "id": "club-venue-e70b73c8b83852c2",
+      "clubId": "club-f07c1463af36fd97",
+      "venueId": "venue-ccb0e65f7ad91809",
+      "activityType": "regular_team_training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
+      "sourceDate": null,
+      "checkedAt": "2026-11-16T04:34:57+00:00",
+      "evidenceStatus": "confirmed_regular",
+      "evidenceId": "evidence-59ca10007f04ad19"
+    },
+    {
+      "id": "club-venue-fff761639fa95f8f",
+      "clubId": "club-f07c1463af36fd97",
+      "venueId": "venue-a4290c8808931ea1",
+      "activityType": "regular_team_training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
+      "sourceDate": null,
+      "checkedAt": "2026-11-16T04:34:57+00:00",
+      "evidenceStatus": "confirmed_regular",
+      "evidenceId": "evidence-3360d06f1f353d82"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence-1d65350757aae6b2",
+      "kind": "affiliation",
+      "clubId": "club-f23e0a9ae08734ce",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-20a449aff25ba412",
+      "kind": "training",
+      "clubId": "club-f8354b6722935b9f",
+      "venueId": "venue-138e15b3aa2bc735",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/aspley-devils/",
+      "checkedAt": "2026-11-16T04:34:54+00:00",
+      "status": "confirmed_regular"
+    },
+    {
+      "id": "evidence-220297bcc069c4e4",
+      "kind": "junior_eligibility",
+      "clubId": "club-f8354b6722935b9f",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-2f27438762593e3c",
+      "kind": "junior_eligibility",
+      "clubId": "club-f07c1463af36fd97",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-30b8283f48b4fe1c",
+      "kind": "affiliation",
+      "clubId": "club-f8354b6722935b9f",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-3360d06f1f353d82",
+      "kind": "training",
+      "clubId": "club-f07c1463af36fd97",
+      "venueId": "venue-a4290c8808931ea1",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
+      "checkedAt": "2026-11-16T04:34:57+00:00",
+      "status": "confirmed_regular"
+    },
+    {
+      "id": "evidence-4e02cff38315dfef",
+      "kind": "junior_eligibility",
+      "clubId": "club-1910f65997fd523d",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-59ca10007f04ad19",
+      "kind": "training",
+      "clubId": "club-f07c1463af36fd97",
+      "venueId": "venue-ccb0e65f7ad91809",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
+      "checkedAt": "2026-11-16T04:34:57+00:00",
+      "status": "confirmed_regular"
+    },
+    {
+      "id": "evidence-645e3a135c99c2c4",
+      "kind": "address_resolution",
+      "venueId": "venue-962d4e622822891f",
+      "sourceUrl": "https://aspleyshs.eq.edu.au/our-school/contact-us",
+      "checkedAt": "2026-11-16T05:11:34+00:00"
+    },
+    {
+      "id": "evidence-6838a63f624a6230",
+      "kind": "junior_eligibility",
+      "clubId": "club-41b21cd42312e54f",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-6c396e0a4eef2e73",
+      "kind": "training",
+      "clubId": "club-f07c1463af36fd97",
+      "venueId": "venue-3cab21077178c18c",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
+      "checkedAt": "2026-11-16T04:34:57+00:00",
+      "status": "confirmed_regular"
+    },
+    {
+      "id": "evidence-75e88091c0714ca1",
+      "kind": "affiliation",
+      "clubId": "club-01804ec0fd98e7d9",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-7af3a62d4e2bb20e",
+      "kind": "training",
+      "clubId": "club-f8354b6722935b9f",
+      "venueId": "venue-962d4e622822891f",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/aspley-devils/",
+      "checkedAt": "2026-11-16T04:34:54+00:00",
+      "status": "confirmed_regular"
+    },
+    {
+      "id": "evidence-7d67fe0226aa0a01",
+      "kind": "affiliation",
+      "clubId": "club-5156cd640fc14172",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-97ab653a94c48616",
+      "kind": "junior_eligibility",
+      "clubId": "club-f23e0a9ae08734ce",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-9afa2143fc8b2156",
+      "kind": "junior_eligibility",
+      "clubId": "club-adcdda86990a4784",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-9b7c7d8f40726e85",
+      "kind": "junior_eligibility",
+      "clubId": "club-5156cd640fc14172",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-a47184c4bb62c933",
+      "kind": "junior_eligibility",
+      "clubId": "club-01804ec0fd98e7d9",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-bc827112aa220d9b",
+      "kind": "affiliation",
+      "clubId": "club-f07c1463af36fd97",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-be07f25908d0272f",
+      "kind": "address_resolution",
+      "venueId": "venue-138e15b3aa2bc735",
+      "sourceUrl": "https://boondallss.eq.edu.au/our-school/contact-us",
+      "checkedAt": "2026-11-16T05:11:38+00:00"
+    },
+    {
+      "id": "evidence-bf14f4c8a060fa9c",
+      "kind": "training",
+      "clubId": "club-1910f65997fd523d",
+      "venueId": "venue-f26c8deba6385b08",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/petrie-pythons/training/",
+      "checkedAt": "2026-11-16T04:34:59+00:00",
+      "status": "historical"
+    },
+    {
+      "id": "evidence-cbacf405eb1a87e3",
+      "kind": "affiliation",
+      "clubId": "club-1910f65997fd523d",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-cdfad546aeb7c3ee",
+      "kind": "address_resolution",
+      "venueId": "venue-3cab21077178c18c",
+      "sourceUrl": "https://wavellshs.eq.edu.au/our-school/contact-us",
+      "checkedAt": "2026-11-16T05:11:47+00:00"
+    },
+    {
+      "id": "evidence-cfa3727403b7e6c8",
+      "kind": "affiliation",
+      "clubId": "club-41b21cd42312e54f",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-e042cfc4ab198a17",
+      "kind": "affiliation",
+      "clubId": "club-adcdda86990a4784",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evidence-e439de5df3f02f39",
+      "kind": "address_resolution",
+      "venueId": "venue-ccb0e65f7ad91809",
+      "sourceUrl": "https://craigsleass.eq.edu.au/our-school/contact-us",
+      "checkedAt": "2026-11-16T05:11:42+00:00"
+    }
+  ],
+  "reviewItems": [
+    {
+      "id": "review-097b10d0a8658885",
+      "clubId": "club-41b21cd42312e54f",
+      "venueId": null,
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "not_investigated",
+      "reason": "Not investigated in the approved three-club pilot"
+    },
+    {
+      "id": "review-2825fb6186a04da7",
+      "venueId": null,
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/northside-girls-basketball-league/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "excluded_non_club",
+      "reason": "Directory league/competition entry excluded from ordinary clubs",
+      "directoryEntryId": "directory-entry-0be4999f4a355cb7"
+    },
+    {
+      "id": "review-79ca9a5e3fcf0dc3",
+      "clubId": "club-5156cd640fc14172",
+      "venueId": null,
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/everton-timberwolves/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "not_investigated",
+      "reason": "Not investigated in the approved three-club pilot"
+    },
+    {
+      "id": "review-924683f2c15b5b98",
+      "clubId": "club-f23e0a9ae08734ce",
+      "venueId": null,
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/brendale-bobcats/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "not_investigated",
+      "reason": "Not investigated in the approved three-club pilot"
+    },
+    {
+      "id": "review-9a949268fcbb978c",
+      "clubId": "club-f07c1463af36fd97",
+      "venueId": "venue-a4290c8808931ea1",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "unresolved",
+      "reason": "Location awaiting verification"
+    },
+    {
+      "id": "review-b1b4f50ef0cf7f8e",
+      "clubId": "club-adcdda86990a4784",
+      "venueId": null,
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/tigers/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "not_investigated",
+      "reason": "Not investigated in the approved three-club pilot"
+    },
+    {
+      "id": "review-d20094f3e12a5f22",
+      "clubId": "club-1910f65997fd523d",
+      "venueId": "venue-f26c8deba6385b08",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/petrie-pythons/training/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "historical",
+      "reason": "Historical training information"
+    },
+    {
+      "id": "review-d99315116e722574",
+      "clubId": "club-01804ec0fd98e7d9",
+      "venueId": null,
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/northlakes-hawks/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "status": "not_investigated",
+      "reason": "Not investigated in the approved three-club pilot"
+    }
+  ],
+  "summary": {
+    "checkedAt": "2026-11-16T05:11:51+00:00",
+    "evaluationDate": "2026-11-16",
+    "pipelineVersion": "northside-portability-1",
+    "associationCount": 1,
+    "directoryEntryCount": 9,
+    "inputVersion": "e7f25814ea916f88a76dd65a2e66f8fda2c145eab610b37c3661bd9360e04110",
+    "clubCount": 8,
+    "excludedEntries": 1,
+    "clubsAttempted": 3,
+    "clubsWithConfirmedTraining": 2,
+    "confirmedRelationships": 5,
+    "historicalRelationships": 1,
+    "candidateRelationships": 0,
+    "uniqueTrainingVenues": 5,
+    "mappedVenues": 4,
+    "reviewQueueItems": 8,
+    "gnafStatus": "Not Verified — no usable real G-NAF match",
+    "limitations": [
+      "Source-backed regular training; undated sources do not independently confirm the current season.",
+      "Campus points do not identify hall entrances.",
+      "Actual arrangements may vary by team or age group; enquire using official Club links."
+    ]
+  },
+  "directoryEntries": [
+    {
+      "id": "directory-entry-0be4999f4a355cb7",
+      "name": "Northside Girls Basketball League (NGBL)",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/northside-girls-basketball-league/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "competition",
+      "status": "excluded_non_club",
+      "eligibilityNote": "Official junior club directory: girls. Confirm eligibility with the club."
+    },
+    {
+      "id": "club-f8354b6722935b9f",
+      "name": "Aspley Devils Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/aspley-devils/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "club",
+      "status": "investigated",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club."
+    },
+    {
+      "id": "club-f23e0a9ae08734ce",
+      "name": "Brendale Bobcats Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/brendale-bobcats/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "club",
+      "status": "not_investigated",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club."
+    },
+    {
+      "id": "club-f07c1463af36fd97",
+      "name": "Chermside Redbacks Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/chermside-redbacks/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "club",
+      "status": "investigated",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club."
+    },
+    {
+      "id": "club-01804ec0fd98e7d9",
+      "name": "North Lakes Hawks Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/northlakes-hawks/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "club",
+      "status": "not_investigated",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club."
+    },
+    {
+      "id": "club-5156cd640fc14172",
+      "name": "Everton Timberwolves",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/everton-timberwolves/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "club",
+      "status": "not_investigated",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club."
+    },
+    {
+      "id": "club-1910f65997fd523d",
+      "name": "Petrie Pythons Basketball Club",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/petrie-pythons/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "club",
+      "status": "investigated",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club."
+    },
+    {
+      "id": "club-41b21cd42312e54f",
+      "name": "Panthers Basketball Club (Bracken Ridge)",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "club",
+      "status": "not_investigated",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club."
+    },
+    {
+      "id": "club-adcdda86990a4784",
+      "name": "Tigers Basketball Club (Clontarf)",
+      "associationId": "association-northside-wizards",
+      "website": "https://northsidewizards.com/players/junior-club/tigers/",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
+      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "entityType": "club",
+      "status": "not_investigated",
+      "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club."
+    }
+  ]
+}

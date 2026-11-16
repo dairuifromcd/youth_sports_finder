@@ -17,7 +17,8 @@
     "prepare:training-venues": "node --experimental-strip-types scripts/prepare-training-venues.mjs",
     "preview": "vite preview",
     "pipeline:swm": ".venv/bin/python scripts/v2/run_pipeline.py --association swm-pirates",
-    "test:v2": ".venv/bin/python -m unittest discover -s tests/v2 -v && node --experimental-strip-types --test tests/pilot.test.mjs"
+    "test:v2": ".venv/bin/python -m unittest discover -s tests/v2 -v && node --experimental-strip-types --test tests/pilot.test.mjs",
+    "data:combined": "python3 scripts/v2/combine.py"
   },
   "dependencies": {
     "maplibre-gl": "^6.9.0",

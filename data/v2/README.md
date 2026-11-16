@@ -145,3 +145,71 @@ implementation/input versions, full evidence decisions and failures. Public
 projections exclude raw bodies, personal contacts, internal excerpts and times.
 The default SWM adapter/exports and its historical season-promotion behavior are
 unchanged by this bounded pilot.
+
+## Offline multi-Association integration
+
+The frontend consumes `public/data/v2/combined/pilot.json`. Existing SWM exports
+in `public/data/v2/` remain unchanged. Rebuild with:
+
+```sh
+python3 scripts/v2/combine.py
+npm run data:combined
+npm run test:v2
+npm run dev -- --host 127.0.0.1
+```
+
+`inputs/associations.json` explicitly enumerates approved single-Association
+public projections, SHA-256 checksums, expected Association IDs, pipeline versions,
+checked dates and baseline commits. SWM uses its committed public projection;
+`inputs/northside-wizards.json` preserves the approved Northside public projection.
+It was regenerated offline using the versioned adapter and reviewed address facts
+at evaluation date 2026-11-16, then all four artifacts were byte-compared with the
+original validated pilot. `inputs/northside-provenance.json` records snapshot,
+implementation and source-input identities; its checksum is also pinned in the
+configuration. This provenance ledger is input review metadata, not a website
+asset. It contains no raw source bodies, personal contacts or schedules.
+
+Ordinary integration and frontend builds need no private source cache, G-NAF,
+network request or collection dependency. Python's standard library is sufficient
+for integration. Existing acquisition commands remain separate; do not change
+snapshot checksums automatically when acquisition results change. Review and
+validate new source facts first, then deliberately update the sanitized snapshot
+and its provenance/checksum. Checked dates remain original source-check dates;
+rebuilding does not make the evidence newer.
+
+The generator validates input schemas, IDs, references, classification and
+coordinate attribution before generating a complete deterministic four-file
+snapshot. All files are encoded and reread in a project-local staging directory
+before the output directory is replaced. An ordinary replacement error restores
+the prior directory. A process/system crash between directory renames can leave
+`combined.previous`: integration then stops for review rather than silently
+falling back. Recover the reviewed previous directory before retrying. This is a
+bounded local generation mechanism, not an external publication service. Output
+paths containing unrelated files or symlinks are rejected.
+
+Club identities are never name-merged. Venue names and equal approximate
+coordinates never establish shared physical identity. Potential cross-Association
+same-name/address identities remain separate with a review item. Explicit
+`venueMatches` may name `canonicalVenueId`, `aliasVenueId`, `sourceUrl` and
+`checkedAt`; matching requires agreeing physical names/addresses, independently
+sourced addresses and identical coordinate provenance. Ambiguous/conflicting
+matches and chained aliases fail closed. The summary retains both full original
+allowlisted venue records for every approved match so no alias evidence is lost.
+No real cross-Association match was required for these two inputs.
+
+Counts distinguish all source venue records (including candidate/historical
+records), retained venue entities, accepted regular-training venue identities,
+mapped venue entities, and coordinate-grouped map markers. These are record and
+identity counts, not a claim that all candidate records are proven physically
+distinct. Current totals are 21 venue records/entities, 15 accepted training venue
+identities, 14 mapped entities and 14 displayed coordinate groups. Seventeen
+accepted relationships remain supported; historical Petrie is excluded from
+active mapping, and accepted Nudgee remains list-visible without coordinates.
+
+After separate Owner authorization, a future validated Association can be added
+by placing its minimized current-schema projection under `inputs/` and appending
+its reviewed identity/provenance/checksum entry to `associations.json`. Preserve
+stable entity IDs, source URLs, checked dates, eligibility/investigation status,
+and full coordinate attribution. Run generation and QA before accepting it.
+No merge-algorithm or React change is needed. This task does not authorize a
+third Association's investigation or ingestion, publication or deployment.

@@ -48,7 +48,7 @@ test('missing, invalid and untraceable coordinates stay list-only', () => {
 test('V2 app and map have no V1 provider data fallback', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
   const map = readFileSync(new URL('../src/ClubMap.tsx', import.meta.url), 'utf8')
-  assert.match(app, /data\/v2\/pilot.json/)
+  assert.match(app, /data\/v2\/combined\/pilot.json/)
   assert.doesNotMatch(app + map, /import.*(?:playOn|playOnProviders|ProviderList)/)
   assert.doesNotMatch(app + map, /Play On providers|View provider address/)
 })
@@ -90,4 +90,45 @@ test('public payload excludes contacts, raw evidence and internal operational de
   assert.doesNotMatch(text, /mailto:|<html|\/Users\/|Traceback|urlopen error/)
   const geo = JSON.parse(readFileSync(new URL('../public/data/v2/venues.geojson', import.meta.url), 'utf8'))
   for (const point of geo.features) assert.match(point.properties.attribution, /CC BY 4\.0/)
+})
+
+test('combined real directory filters both associations and composes search without dropping list-only clubs', () => {
+  const pilot = parsePilot(JSON.parse(readFileSync(new URL('../public/data/v2/combined/pilot.json', import.meta.url), 'utf8')))
+  assert.equal(pilot.associations.length, 2)
+  assert.equal(pilot.clubs.length, 16)
+  assert.equal(trainingLocations(pilot).length, 14)
+  for (const association of pilot.associations) {
+    const clubs = searchPilot(pilot, '', association.id)
+    assert.equal(clubs.length, 8)
+    assert.ok(clubs.every(club => club.associationId === association.id))
+    const isNorthside = association.id === 'association-northside-wizards'
+    assert.equal(trainingLocations(pilot, clubs).length, isNorthside ? 4 : 10)
+    assert.equal(searchPilot(pilot, 'Nudgee', association.id).length, isNorthside ? 1 : 0)
+    assert.equal(searchPilot(pilot, 'Aspley', association.id).length, isNorthside ? 1 : 0)
+    assert.equal(searchPilot(pilot, 'Chermside West', association.id).length, isNorthside ? 1 : 0)
+  }
+  const uninvestigated = pilot.clubs.filter(club => club.trainingInvestigationStatus === 'not_investigated')
+  assert.equal(uninvestigated.length, 5)
+  for (const club of uninvestigated) {
+    assert.ok(searchPilot(pilot, club.name, club.associationId).some(result => result.id === club.id))
+  }
+  const nudgee = pilot.venues.find(venue => /Nudgee/.test(venue.name))
+  assert.ok(nudgee)
+  assert.ok(!nudgee.coordinates)
+  assert.ok(!trainingLocations(pilot).some(group => group.venues.some(venue => venue.id === nudgee.id)))
+  assert.equal(searchPilot(pilot, 'UniSC').length, 0)
+})
+
+test('co-located approximate points retain separate venue identities and relationship ownership', () => {
+  const pilot = fixture()
+  pilot.venues.push({ ...pilot.venues[0], id: 'different-hall', name: 'Another Hall' })
+  pilot.clubVenues[1].venueId = 'different-hall'
+  const [location] = trainingLocations(pilot)
+  assert.equal(location.venues.length, 2)
+  assert.equal(location.clubs.length, 2)
+  assert.equal(location.relationships.filter(relation => relation.venueId === 'school')[0].clubId, 'a')
+  assert.equal(location.relationships.filter(relation => relation.venueId === 'different-hall')[0].clubId, 'b')
+  const filtered = trainingLocations(pilot, [pilot.clubs[0]])
+  assert.equal(filtered[0].venues.length, 1)
+  assert.equal(filtered[0].clubs.length, 1)
 })

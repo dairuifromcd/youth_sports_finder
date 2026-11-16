@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "750b96153ca1875122c8efc8db721536070ed4d1",
+  "snapshot": "northside-wizards.json",
+  "snapshotSha256": "e0c11c108eb1baa6f0bd6a773ae78e4db36ec3838e3fdcc712057ffe86f8d767",
+  "origin": "Approved Northside portability pilot; independently regenerated offline at evaluation date 2026-11-16 and byte-compared with all four original artifacts.",
+  "pipelineVersion": "northside-portability-1",
+  "sourceInputVersion": "e7f25814ea916f88a76dd65a2e66f8fda2c145eab610b37c3661bd9360e04110",
+  "checkedAt": "2026-11-16T05:11:51+00:00",
+  "implementation": {
+    "scripts/v2/northside.py": "a228bf740d3b6e2a718bba07fc36d44949f9cf7b6a62c9f6409ae1bdbcf7595a",
+    "scripts/v2/discovery.py": "2294d4f57b82f5a370344c64d3b437f54a7c9240ae3745e24986f39744885593",
+    "scripts/v2/run_pipeline.py": "3433dc245c6a971cf0418af61bd482faa829fa93f8890e6ae434dc306af2bfae",
+    "scripts/v2/geocoding.py": "ad0e35720f01c406cff5fa905d2cc27a818649329b0bc1909a4c7345cb5278ec",
+    "data/v2/evidence/northside-geocoding-verifications.json": "72f02db8bfbe9a804e055609e5fde4ccb69572521afb083595354085ebe9c652"
+  },
+  "publicProjection": "Original allowlisted pilot projection only. No raw bodies, personal contacts, schedules, caches or operational manifests."
+}

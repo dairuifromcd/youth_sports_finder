@@ -6,7 +6,7 @@ export const fallbackLocation = {
 }
 
 export const initialZoom = 11
-// A view of the SWM pilot area, not an Association boundary.
-export const pilotBounds: [[number, number], [number, number]] = [[152.77, -27.84], [153.29, -27.38]]
-// Basemap tiles only; SWM club and venue records are generated locally.
+// Brisbane fallback when no verified training locations are available.
+export const pilotBounds: [[number, number], [number, number]] = [[152.77, -27.84], [153.29, -27.25]]
+// Basemap tiles only; Club and venue records are generated locally.
 export const mapStyle = 'https://tiles.openfreemap.org/styles/bright'

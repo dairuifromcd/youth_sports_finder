@@ -5,6 +5,7 @@ export interface PilotClub {
   website?: string | null
   sourceUrl: string
   checkedAt: string
+  trainingInvestigationStatus?: string
   eligibilityNote?: string | null
 }
 export interface PilotVenue {
@@ -87,9 +88,9 @@ export function trainingLocations(pilot: Pilot, clubs = pilot.clubs): TrainingLo
   }
   return [...groups.values()]
 }
-export function searchPilot(pilot: Pilot, query: string): PilotClub[] {
+export function searchPilot(pilot: Pilot, query: string, associationId = ''): PilotClub[] {
   const text = query.trim().toLocaleLowerCase()
-  return pilot.clubs.filter(club => [club.name, ...confirmedVenues(pilot, club.id)
+  return pilot.clubs.filter(club => (!associationId || club.associationId === associationId) && [club.name, ...confirmedVenues(pilot, club.id)
     .flatMap(venue => [venue.name, venue.address, venue.suburb ?? ''])]
     .some(value => value.toLocaleLowerCase().includes(text)))
 }
@@ -99,7 +100,7 @@ export function parsePilot(value: unknown): Pilot {
     !Array.isArray(pilot.venues) || !Array.isArray(pilot.clubVenues) || !pilot.summary?.checkedAt ||
     pilot.clubs.some(club => !club.id || !club.name || !club.sourceUrl) ||
     pilot.venues.some(venue => !venue.id || !venue.name || typeof venue.address !== 'string')) {
-    throw new Error('The SWM pilot data could not be read. Rebuild it with the local pipeline.')
+    throw new Error('The club data could not be read. Run npm run data:combined to rebuild it.')
   }
   return pilot
 }

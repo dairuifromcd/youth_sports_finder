@@ -1,0 +1,39 @@
+{
+  "associationCount": 2,
+  "checkedAt": "2026-11-16T05:11:51+00:00",
+  "clubCount": 16,
+  "clubsWithConfirmedTraining": 6,
+  "confirmedRelationships": 17,
+  "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+  "gnafStatus": "Not Verified — no usable real G-NAF match",
+  "historicalRelationships": 1,
+  "identityConflicts": [],
+  "limitations": [
+    "Only source-backed regular team training is mapped; undated sources do not independently confirm the current season.",
+    "Campus/property coordinates are approximate, not hall entrances.",
+    "Training locations may vary by team and age group. Contact the club for current arrangements."
+  ],
+  "mapMarkerCount": 14,
+  "mappedVenues": 14,
+  "perAssociation": [
+    {
+      "associationId": "association-swm-pirates",
+      "clubCount": 8,
+      "confirmedRelationships": 12,
+      "mappedVenues": 10
+    },
+    {
+      "associationId": "association-northside-wizards",
+      "clubCount": 8,
+      "confirmedRelationships": 5,
+      "mappedVenues": 4
+    }
+  ],
+  "pipelineVersion": "combined-v1",
+  "relationshipCount": 33,
+  "reviewQueueItems": 67,
+  "uniqueTrainingVenues": 15,
+  "venueEntities": 21,
+  "venueMatches": [],
+  "venueRecords": 21
+}

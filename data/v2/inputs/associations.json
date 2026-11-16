@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "inputs": [
+    {
+      "associationId": "association-swm-pirates",
+      "path": "public/data/v2/pilot.json",
+      "sha256": "9f168c3ed65620e756cc13cb5705c85b6571245c38560750c8f8345e158f6c44",
+      "pipelineVersion": "swm-v2-pls-1",
+      "checkedAt": "2026-11-15T12:30:02+00:00",
+      "baselineCommit": "750b96153ca1875122c8efc8db721536070ed4d1"
+    },
+    {
+      "associationId": "association-northside-wizards",
+      "path": "data/v2/inputs/northside-wizards.json",
+      "sha256": "e0c11c108eb1baa6f0bd6a773ae78e4db36ec3838e3fdcc712057ffe86f8d767",
+      "pipelineVersion": "northside-portability-1",
+      "checkedAt": "2026-11-16T05:11:51+00:00",
+      "baselineCommit": "750b96153ca1875122c8efc8db721536070ed4d1",
+      "provenancePath": "data/v2/inputs/northside-provenance.json",
+      "provenanceSha256": "d4d1a7b2f88464dad358897d5da24d59cc0bb002794a3c55277cd385c96a0601"
+    }
+  ],
+  "venueMatches": []
+}
