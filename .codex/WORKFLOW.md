@@ -8,17 +8,29 @@ V1 任务历史仅作参考，不自动成为 V2 验收要求。
 
 | 任务类型 | 流程 | 必要证据 |
 | --- | --- | --- |
-| Simple Task | Main → Implementation → Relevant Tests | 范围核对、相关检查与结果 |
+| Simple Task | Lead → Implementation → Relevant Tests | 范围核对、相关检查与结果 |
 | Data Pipeline | Implementation → Real Data Sample → Basic Data QA | 真实样本来源、运行摘要、坐标精度、异常输出与重复运行结果 |
-| High-Risk Data Change | Developer → Independent QA | 独立检查身份/训练关系、匹配规则、批量影响与回归风险 |
+| High-Risk Data Change | Implementation → Independent QA | 独立检查身份/训练关系、匹配规则、批量影响与回归风险 |
 | UI Task | Implementation → Tests → Browser UAT（需要时） | 相关测试；需要 UAT 时保留真实交互与视觉证据 |
 | Publication | Public Data Check → Owner Authorization → Authorized Publication | 来源许可、隐私、秘密/原始数据排除、拟发布产物及明确授权 |
 
-Main 先确认当前批准任务、风险、验收标准、允许文件和权限，再选流程。
-仅在需要时调用 Subagents，不强制每项任务经过 Developer、QA、UAT。
+Codex Lead（既有角色文档中的 Main）先确认批准任务、风险、基线、验收标准和授权边界，再选流程。默认采用 GPT-6.2 Sol Medium，负责技术决策、产品证据准入、安全与敏感数据判断、独立 QA 和最终验收。
+范围清晰且可独立验证的实现、单元测试、自检和普通修复优先委派 DeepSeek Worker（DeepSeek Flash Low）。委派成本超过实现成本时由 Lead 直接完成。复杂任务按自然模块边界拆分，Developer、QA 和 UAT 角色按风险和任务需要启用。
 高风险包括身份合并、训练关系推断、坐标规则放宽或大批量公开数据替换。
 独立 QA 不由实现者自测替代；发现缺陷只做相关修复与复验，默认最多三轮。
 权限阻塞或三轮后仍失败则报告，不降低验收标准或擅自启动后续任务。
+
+## 双 Agent 开发与任务交接
+
+Owner Requirement → Lead Planning → Worker Implementation → Independent QA → Worker Repair if Needed → Final Acceptance → Authorized Integration → Next Task
+
+1. Lead 根据 [Worker Handoff](WORKER-HANDOFF.md) 提供简洁的任务合同。Worker 可在授权范围内自主阅读相关源码、文档和测试，实施并实际运行要求的检查。
+2. Lead 核对 Runner JSON、Worker 进程退出和实际文件差异，独立验证业务结果；高风险数据、真实数据样本和必要的浏览器 UAT 继续按上表执行。
+3. 普通缺陷优先交 Worker 修复，重复使用同一 Task ID 和有效的 `--repair-from`。保留每轮原始 Runner JSON。任务可设置低于三轮的修复上限。执行失败或触发安全门禁时停止该轮，核查阻塞和工作区后再决定是否具备授权的恢复路径。
+4. 通过 QA 后保全交付、测试、实际差异、被测版本和必要证据。正式交付以可追溯的 Git 提交或经授权的差异交接；集成前核对 Lead 的未提交文件及冲突，保护 Discovery Pilot 和其他已有成果。若依赖批准 HEAD 外的源码，先明确并授权基线或上下文交接。
+5. 开始下一项获批任务前，确认上项任务已验收且进程已退出，成果与证据已保全，必要提交和集成已获 Owner 授权。按批准的产品基线准备 Worker 工作区，用现有 Runner 的预检验证新 Task ID 及初始状态，再启动任务。
+
+同一任务的实现、QA 和修复优先留在同一会话。新任务或阶段可从项目规则及简洁交接记录恢复上下文。每项实际开发任务记录执行模式、Worker 调用次数、Token Usage、耗时、首次 QA、修复轮次、Owner 审批和手动协调次数，以及可取得的 Codex 用量和 DeepSeek 实际费用。缺失指标记为 Not Available。优先使用 Runner JSON 和任务记录。
 
 ## 角色与真实结果
 
@@ -39,7 +51,8 @@ Main 先确认当前批准任务、风险、验收标准、允许文件和权限
 - 超出授权时，说明具体操作、资源、项目外影响、风险、恢复方法和安全替代方案，获批后才执行。
 - Owner 授权不替代工具运行时审批；审批拒绝时停止相关操作并保留实际错误。
 - 不关闭安全保护、不更改全局策略、不切换工具绕过拒绝，不自动安装缺失依赖。
-- 未明确授权不得 Commit、Push、Deploy、对外发布或使用付费服务。
+- 未明确授权不得 Commit、Merge、Push、Deploy、对外发布或使用付费服务。
+- Worker 的读取、修改、联网和外部 API 数据传输按任务授权；合同限于必要的非敏感上下文，修改范围由 Lead 按任务确定。默认关闭 Worker 搜索。需要强读取隔离、涉及敏感数据或特殊权限时，先制定并批准专门方案。
 
 ## 浏览器 UAT 与安全收尾
 

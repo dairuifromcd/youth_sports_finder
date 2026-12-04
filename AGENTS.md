@@ -82,10 +82,12 @@
 
 ## 7. 按风险验证
 
+- Codex Lead（项目默认 GPT-6.2 Sol Medium）负责需求、计划、技术决策、风险评估、独立 QA 和最终验收。范围清晰且可独立验证的实现、单元测试、自检和普通修复优先委派给 DeepSeek Worker（DeepSeek Flash Low）。
+- Lead 直接完成委派成本更高的简单任务，按自然模块拆分复杂任务，并主导产品证据准入、关键架构、安全与敏感数据判断。Worker 实施前须核对经批准的基线、合同和传输权限，详见 [Worker Handoff](.codex/WORKER-HANDOFF.md)。
 - 使用项目现有 npm scripts，选择与变更相关的测试与构建检查。
-- 简单任务：Main 实现并执行相关检查，无需强制 Subagents。
+- 简单任务：Lead 实现并执行相关检查，无需强制 Subagents。
 - Data Pipeline：真实数据样本运行、基本数据 QA 和重复运行检查。
-- 高风险数据变更：Developer 实现，再由 Independent QA 独立验证。
+- 高风险数据变更：由指定实现者实施，再由 Independent QA 独立验证。任何实现者自测均不能替代独立 QA。
 - UI 任务：相关测试，必要时执行真实浏览器 UAT。
 - Publication：公开数据检查和 Owner 明确授权。
 - 具体流程见 [.codex/WORKFLOW.md](.codex/WORKFLOW.md)。
@@ -110,7 +112,7 @@
 - 不采集儿童个人信息；只保留任务必要的公开组织/场地资料。
 - 密钥、环境文件、G-NAF 原始数据、本地索引、原始采集缓存和私有研究资料不进入公开产物。
 - `.gitignore` 不替代公开数据审查，也不会保护已跟踪文件。
-- 未经明确授权，不自动 Commit、Push、Deploy、对外发布或使用付费服务。
+- 未经明确授权，不自动 Commit、Merge、Push、Deploy、对外发布或使用付费服务。
 - 浏览器仅访问已授权目标；必须按工作流安全关闭本轮测试会话并保留实际证据。
 
 ## 9. 交付与停止
