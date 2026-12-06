@@ -15,6 +15,7 @@ import re
 import shutil
 import tempfile
 from urllib.parse import urlsplit
+from discovery import FB, facebook_entry_type
 from output_paths import CLAIM_GATE, COMBINED, INPUTS, PRIVATE_RUNS, PUBLIC, isolated_path, local_path, overlaps
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,7 +27,7 @@ APPROVED_CONFIG_SHA256 = '36f2ab0541c6ef440f62c46651f0008c6b2652b5d02fc28de74217
 GROUPS = ('associations', 'clubs', 'venues', 'clubVenues', 'evidence', 'reviewItems', 'directoryEntries')
 FIELDS = {
     'associations': 'id name sourceUrl checkedAt',
-    'clubs': 'id name associationId website sourceUrl checkedAt eligibilityNote trainingInvestigationStatus',
+    'clubs': 'id name associationId website sourceUrl checkedAt eligibilityNote trainingInvestigationStatus officialEntries',
     'venues': 'id name address suburb coordinates addressSourceUrl geocodingStatus gnafStatus',
     'clubVenues': 'id clubId venueId activityType sourceUrl sourceDate checkedAt evidenceStatus evidenceId',
     'evidence': 'id kind clubId venueId sourceUrl sourceDate checkedAt status',
@@ -92,6 +93,7 @@ SUMMARY_FIELDS = SUMMARY_COUNTS | SUMMARY_TEXT | SUMMARY_DATES | SUMMARY_LISTS |
 }
 MATCH_FIELDS = {'canonicalVenueId', 'aliasVenueId', 'sourceUrl', 'checkedAt'}
 NULLABLE_ROW_FIELDS = {'website', 'eligibilityNote', 'sourceDate', 'venueId'}
+OFFICIAL_ENTRY_TYPES = {'website', 'facebook_page', 'facebook_group', 'association_profile'}
 
 
 def check_coordinates(point):
@@ -134,6 +136,8 @@ def check_public_row(group, row):
     for key, value in row.items():
         if key == 'coordinates':
             check_coordinates(value)
+        elif key == 'officialEntries':
+            check_official_entries(value)
         elif value is None and key in NULLABLE_ROW_FIELDS:
             continue
         elif not isinstance(value, str):
@@ -142,6 +146,24 @@ def check_public_row(group, row):
             checked_date(value)
         elif key in ('sourceUrl', 'addressSourceUrl', 'website') and value:
             url(value)
+
+
+def check_official_entries(entries):
+    if not isinstance(entries, list):
+        raise ValueError('Unexpected Club entry list')
+    seen = set()
+    for entry in entries:
+        if (not isinstance(entry, dict) or entry.keys() != {'type', 'url'}
+                or not isinstance(entry['type'], str) or entry['type'] not in OFFICIAL_ENTRY_TYPES):
+            raise ValueError('Unexpected Club entry')
+        url(entry['url'])
+        kind = entry['type']
+        target = entry['url']
+        valid = (facebook_entry_type(target) == kind if kind.startswith('facebook_')
+                 else urlsplit(target).hostname not in FB)
+        if not valid or target in seen:
+            raise ValueError('Invalid or duplicated Club entry destination')
+        seen.add(target)
 
 
 def check_summary(summary, club_ids):

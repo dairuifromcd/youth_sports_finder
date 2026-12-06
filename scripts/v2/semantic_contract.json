@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:ysf:semantic-candidates:v1",
+  "$id": "urn:ysf:semantic-candidates:v2",
   "type": "object",
   "additionalProperties": false,
   "required": ["status", "claims"],
@@ -19,7 +19,7 @@
     "nonempty": {"type": "string", "minLength": 1, "maxLength": 500},
     "nullableText": {"type": ["string", "null"], "minLength": 1, "maxLength": 500},
     "age": {"type": ["integer", "null"], "minimum": 0, "maximum": 120},
-    "entryType": {"enum": ["website", "facebook_page", "facebook_group", "registration", "contact", "unknown"]},
+    "entryType": {"enum": ["website", "facebook_page", "facebook_group", "association_profile", "unknown"]},
     "identity": {
       "type": "object", "additionalProperties": false,
       "required": ["kind", "source", "quote", "name", "aliases", "affiliation"],

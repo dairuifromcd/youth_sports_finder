@@ -9,7 +9,7 @@ existing workflows.
 | Stage | Responsibility |
 | --- | --- |
 | Acquisition and context | Existing Python adapters collect authorised sources. Use a stable Club and Association ID, source URL, original capture/check date, actual access state and independently scoped fragments. The sidecar validates SHA-256, exact UTF-8 quotes and literal HTML hrefs against the supplied source bytes. |
-| Semantic analysis | DeepSeek Flash thinking proposes Club/alias/affiliation, official entry type and attribution, junior conditions, and training/contradiction claims. Use one request per unresolved Club context by default. |
+| Semantic analysis | DeepSeek Flash thinking proposes Club/alias/affiliation, scoped official entries, junior conditions, and training/contradiction claims. Official entries are Club websites, Facebook Pages / Groups and Association-hosted Club profiles. Registration and contact pages can supply internal research evidence. |
 | Evidence and policy | Python validates the versioned JSON contract per claim and resolves exact source citations, source and context hashes, link references, date and age consistency, dependent conflicts and duplicate destinations/relations. |
 | Review and decision | Independently verified structure supports directory entries and attributable official URLs. The operator reviews uncertain ownership and candidate meaning against source context. The existing P1 Claim Gate assesses new training cases against a separately curated manifest. |
 | Output | Stdout is private Shadow Mode output. Cache, API reservations and any explicitly written P1 decision ledger remain under ignored `output/p2b/private/`. |
@@ -142,3 +142,27 @@ HTML extraction and approved source adapters still matter. P3 can exercise a new
 Association without changing the semantic contract, but real webpage
 processing rights, adapter coverage, independent review effort and coordinate
 accuracy require separate verification.
+
+## Offline candidate preparation
+
+`python -B -m scripts.v2.pilot_onboard prepare-review` reads the approved Logan
+capture set with `scripts/v2/pilot_configs/logan.json` and writes a review packet
+under ignored `output/p3b/`. Its directory cards, scoped hrefs and training
+sections contain source URLs, capture times, hashes, byte spans and targeted review
+questions. Candidates carry no trusted findings. Review the underlying captures
+for eligibility, who owns each destination, and which venues support ordinary
+team training. A missing training section is a review outcome.
+
+A named Association directory card can confirm its matching Association-hosted
+profile. External Club sites and Facebook destinations require a separately
+reviewed Club, exact URL, entry type and capture version. A changed source hash
+or destination returns the link to review. A matching binding stays valid if the
+target body is unread. Use `python -B -m scripts.v2.pilot_evidence` to check the
+separately reviewed training reference through P1.
+
+The P3B scope uses the v2 response schema with P3's Flash thinking high settings
+(8,192 output tokens, a 90-second socket timeout and one configured retry).
+Historical P3 cache entries are bound to the original prompt, schema, and input
+set. Exact offline historical replay uses those versions. A v2 probe of the
+same captures may miss the cache. New live runs need a separate transfer
+manifest and execution authorization.

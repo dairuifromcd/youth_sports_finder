@@ -11,7 +11,7 @@ Youth Sports Finder 是 **Community Basketball Club & Training Venue Locator**�
 ## Required Product Data
 
 - Association 与 Club 身份及关联证据。
-- 官方 Club 网站或联系链接。
+- Club 官方网站、Facebook Page / Group，以及作为补充或替代入口的 Association 官方 Club 介绍页。入口需有可复核的 Club 归属依据。
 - Training Venue 身份与实体位置，以及 Club–Venue 关系。
 - 支持来源链接和核查日期；核查日期不等于训练活动日期。
 - 坐标来源、精度与必要许可署名。
@@ -29,7 +29,7 @@ Youth Sports Finder 是 **Community Basketball Club & Training Venue Locator**�
 ## User-facing Principles
 
 - Club 身份与 Association 关联已确认、青少年资格仍未知时，可列入可搜索目录，须明确标记“青少年资格尚未核实”，也不计为青少年资格已确认的 Club。Association 目录列名本身不足以接受训练关系或生成 Marker。青少年资格未解决的新训练候选保留在 Review Queue。
-- 展示 Club、训练场地、关系、来源/核查日期与坐标精度；提供官方信息及咨询链接。
+- 展示 Club、训练场地、关系、来源/核查日期与坐标精度。家长可通过 Club 官网、Facebook 或 Association 官方 Club 介绍页获取报名和咨询信息。
 - 提醒用户：实际训练安排可能随球队或年龄组而异，请通过官方链接向 Club 咨询。
 - 不承诺实时训练安排或当前赛季已独立确认；准确表达历史、未知、待定位等限制。
 
@@ -53,6 +53,7 @@ Youth Sports Finder 是 **Community Basketball Club & Training Venue Locator**�
 - 非 Association 关联 Clubs 的主动调查。
 - 精确球馆入口测绘。
 - 面向用户展示训练时间和星期，包括简单训练表。
+- 将报名链接或独立咨询页面作为产品入口单独发现、核实、维护或展示。报名页面仍可作为身份、青少年资格与训练关系的内部来源，已有历史证据继续保留。
 - 年龄组或球队专属时间表、Session 日历和训练预约。
 - 实时训练安排追踪及维护各球队当前训练时间表。
 - 用户账户。
@@ -70,7 +71,7 @@ Youth Sports Finder 是 **Community Basketball Club & Training Venue Locator**�
 
 - 能追溯 Association affiliation、青少年适用性、Club–Venue 关系与地址来源。
 - 明确普通球队训练关系的一条可信官方来源可被接受；无日期不是自动拒绝条件，历史/停用关系不得作为现行训练展示。
-- 提供官方 Club 信息/联系链接，提示实际安排可能因球队或年龄组而异；不以训练时间表覆盖率作为成功标准。
+- 提供有归属依据的官方 Club 信息入口，提示实际安排可能因球队或年龄组而异。入口覆盖核查限于官网、Facebook Page / Group 和 Association 官方 Club 介绍页。
 - 明确标记 Hall、School/Campus 或 Property 级精度，不声称入口级精确定位。
 - 支持重复运行、缓存复用和异常记录输出；冲突/缺失进入 Review Queue，不阻塞其他明确记录。
 - 无可靠训练关系或未解决定位的记录不作为已定位训练场地 Marker 展示。

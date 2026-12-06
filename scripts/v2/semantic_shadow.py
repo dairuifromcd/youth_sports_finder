@@ -11,9 +11,10 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 from . import claim_gate, decision_ledger, semantic_api as api
+from .discovery import FB, facebook_entry_type
 
 ACCESS = {"accessible", "blocked", "unavailable", "not_checked"}
-ENTRY_TYPES = {"website", "facebook_page", "facebook_group", "registration", "contact"}
+ENTRY_TYPES = {"website", "facebook_page", "facebook_group", "association_profile"}
 TRANSFER_BASES = {"synthetic", "organizational_facts", "approved_excerpt"}
 CONFIDENTIAL = re.compile(
     r"[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:mailto|tel):|\bsk-[\w-]{12,}|"
@@ -201,14 +202,9 @@ def decision(kind, result, reason, **fields):
 def official_entry_type(url, kind):
     if not isinstance(kind, str) or kind not in ENTRY_TYPES:
         return False
-    parsed = urlsplit(url)
-    facebook = parsed.hostname in {"facebook.com", "www.facebook.com", "m.facebook.com"}
-    group = parsed.path.casefold().startswith("/groups/") and len(parsed.path.strip("/").split("/")) >= 2
-    if kind == "facebook_group":
-        return facebook and group
-    if kind == "facebook_page":
-        return facebook and not group
-    return not facebook
+    if kind.startswith("facebook_"):
+        return facebook_entry_type(url) == kind
+    return urlsplit(url).hostname not in FB
 
 
 def url_identity(url):
@@ -333,6 +329,8 @@ def entries(observations, *, links, review, proposals, blocked):
             result, reason = "reject", "independent_wrong_entry"
         elif (blocked or contradictory or finding != "supported"
               or not official_entry_type(observation["url"], kind)
+              or (kind == "association_profile" and
+                  urlsplit(observation["url"]).hostname != urlsplit(observation["evidence"]["sourceUrl"]).hostname)
               or independent.get("basis") not in ("official_structure", "independent_review")
               or not isinstance(independent.get("note"), str) or not independent["note"].strip()):
             result, reason = "review", "entry_attribution_unconfirmed"

@@ -1,0 +1,55 @@
+{
+  "associationId": "logan-basketball",
+  "directoryUrl": "https://loganbasketball.com/clubs/",
+  "directoryHeading": "Juniors Clubs",
+  "profilePrefix": "/club/",
+  "contactHeadings": [
+    "Club Contact",
+    "Club Contacts"
+  ],
+  "evaluationDate": "2026-12-06",
+  "trainingHeadings": [
+    "Training",
+    "Weekly Training Days"
+  ],
+  "trainingSource": {
+    "id": "jpc-handbook",
+    "url": "https://www.jpc.qld.edu.au/handbooks/sport-and-activities?to=pageSection_6_7",
+    "contextTerms": [
+      "junior club competition",
+      "Logan Basketball",
+      "Teams train weekly on campus"
+    ],
+    "authority": "official_club",
+    "clubId": "john-paul-college"
+  },
+  "reviewedProfileEntries": {
+    "beenleigh-blitz": [
+      {
+        "url": "http://beenleighblitz.com.au/",
+        "type": "website",
+        "sourceSha256": "14ac4c5ec5c51c973b9fccf938a8c98e3f496f1b14b36c17669b3da708327342"
+      }
+    ],
+    "jazz-basketball": [
+      {
+        "url": "http://jazzbasketball.net/",
+        "type": "website",
+        "sourceSha256": "cbbceaac8700b19de217806cbcfe26192ccb8ac3517c51674f48db3b9170693f"
+      },
+      {
+        "url": "https://www.facebook.com/p/The-Jazz-Basketball-Club-100063501975661/",
+        "type": "facebook_page",
+        "sourceSha256": "cbbceaac8700b19de217806cbcfe26192ccb8ac3517c51674f48db3b9170693f"
+      }
+    ]
+  },
+  "researchOnlyHosts": [
+    "registration.basketballconnect.com",
+    "dreambigbasketball.formstack.com"
+  ],
+  "studentRestrictions": {
+    "john-paul-college": "Only John Paul College students are eligible.",
+    "marsden-makos": "Only Marsden State High School students are eligible."
+  }
+}

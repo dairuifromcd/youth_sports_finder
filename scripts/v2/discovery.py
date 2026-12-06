@@ -17,7 +17,33 @@ from pathlib import Path
 RELEVANT = re.compile(r'train|venue|schedule|timetable|team|term.?[1-4]|summer|winter|basketball|sport', re.I)
 PRIVATE = re.compile(r'player.?list|team.?list|team.?allocation|roster|checkout|cart|login|sign.?in|privacy|policy|code.of.conduct', re.I)
 FB = {'facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.com', 'www.fb.com', 'fb.me'}
+FACEBOOK_ENTRY_HOSTS = {'facebook.com', 'www.facebook.com', 'm.facebook.com'}
 MEDIA = {'cdn.shopify.com', 'www.webee.com.au', 'www.webeehost.com', 'static.wixstatic.com'}
+
+
+def facebook_entry_type(url):
+    """Recognize destination routes. Club ownership requires separate evidence."""
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.hostname not in FACEBOOK_ENTRY_HOSTS:
+        return None
+    route = parsed.path.casefold().strip('/').split('/')
+    root = route[0]
+    if root == 'groups':
+        return 'facebook_group' if len(route) == 2 and route[1] else None
+    if root == 'profile.php':
+        ids = urllib.parse.parse_qs(parsed.query).get('id', [])
+        return 'facebook_page' if len(route) == 1 and len(ids) == 1 and ids[0].isdigit() else None
+    if root in {'people', 'pages', 'p'}:
+        if (root == 'p' and len(route) == 2 and route[1]
+                or root != 'p' and len(route) == 3 and route[1] and route[2].isdigit()):
+            return 'facebook_page'
+        return None
+    if len(route) == 1 and root not in {
+        '', 'events', 'watch', 'videos', 'reel', 'reels', 'share', 'sharer', 'sharer.php',
+        'login', 'checkpoint', 'marketplace', 'help',
+    }:
+        return 'facebook_page'
+    return None
 
 def source_type(url):
     path = urllib.parse.urlsplit(url).path.lower()

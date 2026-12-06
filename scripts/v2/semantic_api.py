@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = ROOT / "output/p2b/private"
 PROMPT = Path(__file__).with_name("semantic_prompt.md")
 SCHEMA = Path(__file__).with_name("semantic_contract.json")
-PROMPT_VERSION = "p2b-1"
-SCHEMA_VERSION = "v1"
+PROMPT_VERSION = "p3b-1"
+SCHEMA_VERSION = "v2"
 MODELS = {
     "deepseek-flash": ("DeepSeek-V4.1-Flash-1017", (0.006, 0.30, 1.20)),
     "deepseek-v4-pro": ("DeepSeek-V4-Pro-0813", (0.044, 1.32, 3.96)),
@@ -58,14 +58,22 @@ class Settings:
     timeout: float = 35
     retries: int = 1
     provider_revision: str | None = None
+    profile: str = "p2b"
 
     def __post_init__(self):
         if (
             self.model not in MODELS or self.effort not in {"low", "high", "max"}
-            or not 1024 <= self.max_tokens <= 8192 or not 1 <= self.timeout <= 60
+            or self.profile not in {"p2b", "p3"}
+            or not 1024 <= self.max_tokens <= 8192
+            or not 1 <= self.timeout <= (90 if self.profile == "p3" else 60)
             or not 0 <= self.retries <= 1
         ):
             raise ValueError("api_settings_invalid")
+
+    def budget(self):
+        if self.profile == "p3":
+            return ROOT / "output/p3/private/api", 100, 1.00
+        return PRIVATE, REQUEST_LIMIT, USD_LIMIT
 
 
 def request_payload(context, source_hashes, settings, binding_hash=None):
@@ -136,9 +144,9 @@ def credential():
     return key
 
 
-def _safe_dir(path, create=False):
+def _safe_dir(path, create=False, *, private=None):
     path = Path(path)
-    relative = path.relative_to(PRIVATE)
+    relative = path.relative_to(PRIVATE if private is None else private)
     if ".." in relative.parts:
         raise ValueError("state_path_invalid")
     current = ROOT
@@ -180,9 +188,9 @@ def _write(path, event):
 
 
 @contextmanager
-def _budget_lock():
-    _safe_dir(PRIVATE, create=True)
-    fd = os.open(PRIVATE / "api.lock", os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_RDWR, 0o600)
+def _budget_lock(private):
+    _safe_dir(private, create=True, private=private)
+    fd = os.open(private / "api.lock", os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_RDWR, 0o600)
     try:
         info = os.fstat(fd)
         if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
@@ -245,23 +253,24 @@ def _parse(event, raw, settings):
         event["status"] = "invalid_json"
 
 
-def _attempts():
-    names = sorted(PRIVATE.glob("attempt-*.json"))
+def _attempts(private, usd_limit):
+    names = sorted(private.glob("attempt-*.json"))
     attempts = [_read(path) for path in names]
     if any(not isinstance(item, dict) or type(item.get("reserveNanoUSD")) is not int
-           or not 0 < item["reserveNanoUSD"] <= round(USD_LIMIT * 1e9) for item in attempts):
+           or not 0 < item["reserveNanoUSD"] <= round(usd_limit * 1e9) for item in attempts):
         raise ValueError("budget_state_invalid")
     return attempts
 
 
 def analyze(context, source_hashes, settings=Settings(), *, live=False, transfer_ok=False, binding_hash=None):
     payload, key = request_payload(context, source_hashes, settings, binding_hash)
-    cache = PRIVATE / "cache"
+    private, request_limit, usd_limit = settings.budget()
+    cache = private / "cache"
     stamp = fingerprint(key)
     path = cache / (stamp + ".json")
     metadata = {"cacheKey": stamp, "contextHash": key["context"], "model": settings.model,
                 "documentedModelVersion": MODELS[settings.model][0], "thinking": settings.thinking}
-    cached = _read(path) if _safe_dir(cache) else None
+    cached = _read(path) if _safe_dir(cache, private=private) else None
     if cached is not None:
         if not isinstance(cached, dict) or cached.get("key") != key or "answer" not in cached:
             return {**metadata, "status": "cache_invalid"}, None
@@ -275,24 +284,24 @@ def analyze(context, source_hashes, settings=Settings(), *, live=False, transfer
         return {**metadata, "status": "input_limit"}, None
     _, input_rate, output_rate = MODELS[settings.model][1]
     reserve = int(((size + 256) * input_rate + settings.max_tokens * output_rate) * 1000) + 1
-    with _budget_lock():
-        _safe_dir(cache, create=True)
+    with _budget_lock(private):
+        _safe_dir(cache, create=True, private=private)
         cached = _read(path)
         if cached is not None:
             if not isinstance(cached, dict) or cached.get("key") != key or "answer" not in cached:
                 return {**metadata, "status": "cache_invalid"}, None
             return {**metadata, "status": "cache_hit", "providerRevision": cached.get("providerRevision")}, cached["answer"]
-        attempts = _attempts()
+        attempts = _attempts(private, usd_limit)
         try:
             secret = credential()
         except (ValueError, OSError, subprocess.SubprocessError):
             return {**metadata, "status": "credential_unavailable"}, None
         events = []
         for index in range(settings.retries + 1):
-            if len(attempts) >= REQUEST_LIMIT or sum(row["reserveNanoUSD"] for row in attempts) + reserve > USD_LIMIT * 1e9:
+            if len(attempts) >= request_limit or sum(row["reserveNanoUSD"] for row in attempts) + reserve > usd_limit * 1e9:
                 return {**metadata, "status": "budget_limit", "attempts": events}, None
             event = {"key": key, "status": "started", "reserveNanoUSD": reserve}
-            slot = PRIVATE / f"attempt-{len(attempts) + 1:03}.json"
+            slot = private / f"attempt-{len(attempts) + 1:03}.json"
             if os.path.lexists(slot):
                 raise ValueError("budget_state_invalid")
             _write(slot, event)
