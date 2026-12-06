@@ -1,0 +1,144 @@
+{
+  "approval": "P3C Owner acceptance of the P3B candidate and explicit coordinate-only supplementation of four named venues.",
+  "approvedP3BCandidateSha256": "5e67bd9dada993dfa028bede60fc6997c0e4a6888f92ad8d58d711fc804d1f5d",
+  "approvedP3BReviewBundleSha256": "757bdca1d0c00105f6ad46710a3507904ea5a75bcd9388bb15932110ab27ffe1",
+  "associationId": "association-logan-basketball",
+  "baselineCommit": "74d43673148bd237e91e9976cf2ce652c32b2f6a",
+  "checkedAt": "2026-12-06",
+  "coordinateDecisions": {
+    "cornubia": {
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "checkedAt": "2026-12-06T12:45:53+00:00",
+        "coordinateMethod": "Published address point in EPSG:4326 checked within its named parcel.",
+        "featureId": "1705401",
+        "geocodeType": "PC",
+        "latitude": -27.66503502216825,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.18836915187114,
+        "lotPlan": "300SL11512",
+        "matchedAddress": "146-170 Bryants Road Shailer Park QLD",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "verificationStatus": "verified_property_address_range"
+      },
+      "evidence": {
+        "addressCapture": {
+          "checkedAt": "2026-12-06T12:45:53+00:00",
+          "responseSha256": "406ef26c2f7149478bd6b4ea4ba95a3c64b6b1881e9b903610955ebfca5420c0"
+        },
+        "addressLayer": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "addressPointId": 1705401,
+        "crs": "EPSG:4326",
+        "lotPlan": "300SL11512",
+        "openDatasetLicenceSource": "https://www.data.qld.gov.au/dataset/property-address-queensland-by-area-of-interest",
+        "parcelCapture": {
+          "checkedAt": "2026-12-06T12:50:01+00:00",
+          "responseSha256": "8aea659405fecf03a4d7de2f33023563c2069ab5f7719c315dcbec7d2323f6ce"
+        },
+        "parcelLayer": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/120",
+        "pointInsideParcel": true,
+        "venueAddressSource": "https://loganbasketball.com/contact/"
+      },
+      "reason": "The exact operator street number is the lower bound of the unique sports property address range.",
+      "verifiedVenueAddress": "146 Bryants Road, Shailer Park QLD 4128"
+    },
+    "jpc-campus": {
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "campus": "John Paul College campus",
+        "centreCode": "5590",
+        "checkedAt": "2026-12-06T12:50:32+00:00",
+        "coordinateMethod": "Department of Education school details point, checked by centre ID and campus address.",
+        "latitude": -27.633606,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.148456,
+        "matchedAddress": "John Paul Drive, Daisy Hill QLD 4127",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "evidence": {
+        "capture": {
+          "checkedAt": "2026-12-06T12:50:32+00:00",
+          "responseSha256": "4682837f0ef62819e8ab5390f9aab7b8575657555298b266fc2ee359a470d212"
+        },
+        "centreCode": "5590",
+        "coordinateBasis": "Licensed centre-directory longitude/latitude, cross-checked against the previous WGS84 campus point.",
+        "openDataResourceId": "5b39065c-df32-415c-994c-5ff12f8de997",
+        "openDatasetLicenceSource": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "separateCampusPointDifferenceMetres": 10.6
+      },
+      "reason": "Open school centre 5590 and the named campus street match the approved venue. The licensed Department of Education row agrees within 11 m of the independent WGS84 campus layer point.",
+      "verifiedVenueAddress": "John Paul Drive, Daisy Hill QLD 4127"
+    },
+    "logan-metro": {
+      "coordinates": null,
+      "evidence": {
+        "addressCapture": {
+          "checkedAt": "2026-12-06T12:47:45+00:00",
+          "responseSha256": "b4dcd8d8217b3dea21ae1fbc10a8084d235e0f9d76bee932ae98d925b274e8a6"
+        },
+        "addressLayer": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "historicalParcelSource": "https://www.logan.qld.gov.au/files/assets/public/v/1/about-council/local-laws/subordinate_local_law_no_71__regulated_parking__2003.pdf#page=15",
+        "parcelCapture": {
+          "checkedAt": "2026-12-06T12:50:01+00:00",
+          "responseSha256": "8aea659405fecf03a4d7de2f33023563c2069ab5f7719c315dcbec7d2323f6ce"
+        },
+        "unadmittedAddressPointId": 2716057,
+        "venueAddressSource": "https://www.loganmetro.com.au/"
+      },
+      "reason": "The operator publishes Crestmead. The live Heritage Park address names Bayliss Park on lot 1SP282762. The Council by-law identifies the Logan Metro indoor centre carpark at an older lot, 1SP235682, which the live query did not return. A reliable contemporary venue-to-parcel link could not be established.",
+      "verifiedVenueAddress": "357 Browns Plains Road, Crestmead QLD 4132"
+    },
+    "mt-warren": {
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "checkedAt": "2026-12-06T12:45:53+00:00",
+        "coordinateMethod": "Published address point in EPSG:4326 checked within its named parcel.",
+        "featureId": "2267395",
+        "geocodeType": "PC",
+        "latitude": -27.722364093403563,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.19613278371972,
+        "lotPlan": "1WD4139",
+        "matchedAddress": "2-36 Milne Street Mount Warren Park QLD",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "verificationStatus": "verified_property_address_range"
+      },
+      "evidence": {
+        "addressCapture": {
+          "checkedAt": "2026-12-06T12:45:53+00:00",
+          "responseSha256": "406ef26c2f7149478bd6b4ea4ba95a3c64b6b1881e9b903610955ebfca5420c0"
+        },
+        "addressLayer": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "addressPointId": 2267395,
+        "crs": "EPSG:4326",
+        "lotPlan": "1WD4139",
+        "openDatasetLicenceSource": "https://www.data.qld.gov.au/dataset/property-address-queensland-by-area-of-interest",
+        "parcelCapture": {
+          "checkedAt": "2026-12-06T12:50:01+00:00",
+          "responseSha256": "8aea659405fecf03a4d7de2f33023563c2069ab5f7719c315dcbec7d2323f6ce"
+        },
+        "parcelLayer": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/120",
+        "pointInsideParcel": true,
+        "venueAddressSource": "https://www.logan.qld.gov.au/community/venues-and-facilities/council-venues-for-hire/mount-warren-sports-and-fitness-centre"
+      },
+      "reason": "The operator address is the lower bound of the QSCF Beenleigh Arena property. Its Council venue reference also falls inside the same parcel.",
+      "verifiedVenueAddress": "2 Milne Street, Mount Warren Park QLD 4207"
+    }
+  },
+  "pipelineVersion": "logan-integration-candidate-1",
+  "preservationCommit": "5f997cce999522928f62c4e1779196a495556f24",
+  "snapshotSha256": "e4dbcd7e4b157aaa9be42edd27b3a5ab02e1c4e8fd5e45298372777c6c7e75e7"
+}

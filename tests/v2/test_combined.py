@@ -21,14 +21,36 @@ class CombinedTests(unittest.TestCase):
         self.pilots = self.all_pilots[:2]  # Keep original two-input regression unchanged.
 
     def test_three_association_integrity(self):
-        output = combine.combine(self.all_pilots)
+        config, legacy = combine.load_inputs(combine.LEGACY_CONFIG)
+        self.assertEqual(self.config['inputs'][:3], config['inputs'])
+        self.assertEqual(self.all_pilots[:3], legacy)
+        output = combine.combine(legacy)
         s = output['summary.json']
         self.assertEqual((s['associationCount'],s['clubCount'],s['confirmedRelationships'],s['mappedVenues']), (3,24,21,16))
         combine.validate(output['pilot.json'])
-        for source in self.all_pilots:
+        for source in legacy:
             for group in combine.GROUPS:
                 for row in source.get(group, []):
                     self.assertIn(row, output['pilot.json'][group])
+
+    def test_fourth_snapshot_preserves_legacy_rows_and_adds_only_licensed_points(self):
+        _, legacy = combine.load_inputs(combine.LEGACY_CONFIG)
+        original = combine.combine(legacy)
+        full = combine.combine(self.all_pilots)
+        logan = self.all_pilots[3]
+        self.assertEqual((len(logan['clubs']), len(logan['clubVenues']), len(logan['venues'])), (8, 12, 7))
+        self.assertEqual(sum(len(club['officialEntries']) for club in logan['clubs']), 16)
+        for group in combine.GROUPS:
+            for row in original['pilot.json'][group]:
+                self.assertIn(row, full['pilot.json'][group])
+        for feature in original['venues.geojson']['features']:
+            self.assertIn(feature, full['venues.geojson']['features'])
+        full_summary = full['summary.json']
+        self.assertEqual((full_summary['clubsWithConfirmedTraining'], full_summary['venueEntities']), (17, 35))
+        logan_points = sum(venue['coordinates'] is not None for venue in logan['venues'])
+        self.assertGreaterEqual(logan_points, 3)
+        self.assertLessEqual(logan_points, 7)
+        self.assertEqual(full_summary['mappedVenues'], 16 + logan_points)
 
     def test_real_counts_references_and_sources_preserved(self):
         output = combine.combine(self.pilots)
@@ -194,13 +216,19 @@ class CombinedTests(unittest.TestCase):
                 custom.write_bytes(combine.encoded(config))
                 with self.assertRaisesRegex(ValueError, 'Unapproved combined configuration'):
                     combine.generate(custom, output)
-                changed = self.config['inputs'][0]
+                changed = self.config['inputs'][3]
+                provenance = checkout / changed['provenancePath']
+                original_provenance = provenance.read_bytes()
+                provenance.write_bytes(original_provenance + b'\n')
+                with self.assertRaisesRegex(ValueError, 'Snapshot provenance mismatch'):
+                    combine.generate(approved, output)
+                provenance.write_bytes(original_provenance)
                 snapshot = checkout / changed['path']
                 snapshot.write_bytes(snapshot.read_bytes() + b'\n')
                 with self.assertRaisesRegex(ValueError, 'Input checksum mismatch'):
                     combine.generate(approved, output)
                 config = copy.deepcopy(self.config)
-                config['inputs'][0]['sha256'] = hashlib.sha256(snapshot.read_bytes()).hexdigest()
+                config['inputs'][3]['sha256'] = hashlib.sha256(snapshot.read_bytes()).hexdigest()
                 custom.write_bytes(combine.encoded(config))
                 with self.assertRaisesRegex(ValueError, 'Unapproved combined configuration'):
                     combine.generate(custom, output)
@@ -215,7 +243,8 @@ class CombinedTests(unittest.TestCase):
                     self.assertEqual((output / name).read_bytes(), (combine.OUTPUT / name).read_bytes())
                 keys = ('associationCount', 'clubCount', 'relationshipCount', 'confirmedRelationships',
                         'uniqueTrainingVenues', 'mappedVenues', 'mapMarkerCount')
-                self.assertEqual(tuple(summary[k] for k in keys), (3, 24, 41, 21, 19, 16, 16))
+                mapped = 16 + sum(venue['coordinates'] is not None for venue in self.all_pilots[3]['venues'])
+                self.assertEqual(tuple(summary[k] for k in keys), (4, 32, 53, 33, 26, mapped, mapped))
 
     def test_swap_failure_restores_previous_snapshot(self):
         with tempfile.TemporaryDirectory(dir=ROOT / 'output') as folder:

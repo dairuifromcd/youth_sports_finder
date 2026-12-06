@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { confirmedVenues, parsePilot, safeSourceUrl, searchPilot, trainingLocations } from '../src/pilot.ts'
+import { confirmedVenues, officialClubLinks, parsePilot, safeSourceUrl, searchPilot, trainingLocations } from '../src/pilot.ts'
 
 const fixture = () => ({
   associations: [{ id: 'swm', name: 'SWM Pirates', sourceUrl: 'https://example.org/directory' }],
@@ -92,17 +92,20 @@ test('public payload excludes contacts, raw evidence and internal operational de
   for (const point of geo.features) assert.match(point.properties.attribution, /CC BY 4\.0/)
 })
 
-test('combined real directory filters three associations and composes search without dropping list-only clubs', () => {
+test('combined real directory filters four associations and composes search without dropping list-only clubs', () => {
   const pilot = parsePilot(JSON.parse(readFileSync(new URL('../public/data/v2/combined/pilot.json', import.meta.url), 'utf8')))
-  assert.equal(pilot.associations.length, 3)
-  assert.equal(pilot.clubs.length, 24)
-  assert.equal(trainingLocations(pilot).length, 16)
+  assert.equal(pilot.associations.length, 4)
+  assert.equal(pilot.clubs.length, 32)
+  const loganLocations = pilot.venues.filter(venue => venue.id.startsWith('venue-logan-') && venue.coordinates).length
+  assert.equal(trainingLocations(pilot).length, 16 + loganLocations)
   for (const association of pilot.associations) {
     const clubs = searchPilot(pilot, '', association.id)
     assert.equal(clubs.length, 8)
     assert.ok(clubs.every(club => club.associationId === association.id))
     const isNorthside = association.id === 'association-northside-wizards'
-    assert.equal(trainingLocations(pilot, clubs).length, isNorthside ? 4 : association.id === 'association-ipswich-basketball' ? 2 : 10)
+    const expected = { 'association-northside-wizards': 4, 'association-ipswich-basketball': 2,
+      'association-swm-pirates': 10, 'association-logan-basketball': loganLocations }
+    assert.equal(trainingLocations(pilot, clubs).length, expected[association.id])
     assert.equal(searchPilot(pilot, 'Nudgee', association.id).length, isNorthside ? 1 : 0)
     assert.equal(searchPilot(pilot, 'Aspley', association.id).length, isNorthside ? 1 : 0)
     assert.equal(searchPilot(pilot, 'Chermside West', association.id).length, isNorthside ? 1 : 0)
@@ -117,6 +120,26 @@ test('combined real directory filters three associations and composes search wit
   assert.ok(!nudgee.coordinates)
   assert.ok(!trainingLocations(pilot).some(group => group.venues.some(venue => venue.id === nudgee.id)))
   assert.equal(searchPilot(pilot, 'UniSC').length, 0)
+})
+
+test('typed official links keep school and Association labels, deduplicate and omit legacy contact endpoints', () => {
+  const affiliation = 'https://example.org/clubs'
+  const club = {
+    sourceUrl: affiliation, website: 'https://schools.edu.au/legacy',
+    officialEntries: [
+      { type: 'website', url: 'https://schools.edu.au/' },
+      { type: 'website', url: 'https://schools.edu.au' },
+      { type: 'association_profile', url: affiliation },
+      { type: 'facebook_group', url: 'https://www.facebook.com/groups/123' },
+      { type: 'facebook_page', url: 'https://www.facebook.com/Club' },
+      { type: 'registration', url: 'https://example.org/register' },
+    ],
+  }
+  assert.deepEqual(officialClubLinks(club).map(link => link.label),
+    ['School website', 'Association club profile', 'Facebook Group', 'Facebook Page'])
+  assert.deepEqual(officialClubLinks({ sourceUrl: affiliation, website: 'https://dunkstar.com.au/pages/contact' }),
+    [{ url: affiliation, label: 'Association affiliation' }])
+  assert.equal(officialClubLinks({ sourceUrl: affiliation, website: 'https://www.example.net/' })[0].label, 'Club website')
 })
 
 test('co-located approximate points retain separate venue identities and relationship ownership', () => {

@@ -72,10 +72,11 @@ interface ClubMapProps {
   extentLocations: TrainingLocation[]
   onViewportChange?: (bounds: ViewportBounds) => void
   onSelectClub: (id: string) => void
-  focusRequest?: { venueId: string }
+  focusRequest?: { venueIds: string[] }
+  selectedClub?: string
 }
 
-export default function ClubMap({ center, groups, extentLocations, onViewportChange, onSelectClub, focusRequest }: ClubMapProps) {
+export default function ClubMap({ center, groups, extentLocations, onViewportChange, onSelectClub, focusRequest, selectedClub }: ClubMapProps) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<Map | null>(null)
   const initialCenter = useRef(center)
@@ -177,16 +178,38 @@ export default function ClubMap({ center, groups, extentLocations, onViewportCha
   }, [groups])
 
   useEffect(() => {
+    for (const group of groups) {
+      const marker = providerMarkers.current.get(group.venues[0].id)
+      marker?.getElement().classList.toggle('club-marker-selected', group.clubs.some(club => club.id === selectedClub))
+    }
+  }, [groups, selectedClub])
+
+  useEffect(() => {
     if (!focusRequest) return
     const map = mapRef.current
-    const marker = providerMarkers.current.get(focusRequest.venueId)
-    if (!map || !marker) return
-    const { lng, lat } = marker.getLngLat()
-    // Focus the nearest world copy if the user has panned across the dateline.
-    const longitude = lng + 360 * Math.round((map.getCenter().lng - lng) / 360)
+    if (!map) return
+    if (!focusRequest.venueIds.length) {
+      map.fitBounds(initialBounds.current, { padding: 45, maxZoom: 13 })
+      return
+    }
+    const markers = [...new Set(focusRequest.venueIds.flatMap(id => {
+      const marker = providerMarkers.current.get(id)
+      return marker ? [marker] : []
+    }))]
+    if (!markers.length) return
+    const points = markers.map(marker => marker.getLngLat())
+    const worldOffset = 360 * Math.round((map.getCenter().lng - points[0].lng) / 360)
     container.current?.closest('section')?.scrollIntoView({ block: 'nearest' })
-    map.easeTo({ center: [longitude, lat], zoom: Math.max(map.getZoom(), 13) })
-    marker.getPopup()?.setLngLat([longitude, lat]).addTo(map)
+    if (points.length === 1) {
+      const center: [number, number] = [points[0].lng + worldOffset, points[0].lat]
+      map.easeTo({ center, zoom: Math.max(map.getZoom(), 13) })
+      markers[0].getPopup()?.setLngLat(center).addTo(map)
+      return
+    }
+    map.fitBounds([
+      [Math.min(...points.map(point => point.lng)) + worldOffset, Math.min(...points.map(point => point.lat))],
+      [Math.max(...points.map(point => point.lng)) + worldOffset, Math.max(...points.map(point => point.lat))],
+    ], { padding: 45, maxZoom: 13 })
   }, [focusRequest])
 
   return (

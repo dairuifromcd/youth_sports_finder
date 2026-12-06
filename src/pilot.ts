@@ -3,6 +3,7 @@ export interface PilotClub {
   name: string
   associationId: string
   website?: string | null
+  officialEntries?: { type: 'website' | 'facebook_page' | 'facebook_group' | 'association_profile'; url: string }[]
   sourceUrl: string
   checkedAt: string
   trainingInvestigationStatus?: string
@@ -58,8 +59,48 @@ export function safeSourceUrl(value?: string | null): string | undefined {
   if (!value) return undefined
   try {
     const url = new URL(value)
-    return ['https:', 'http:'].includes(url.protocol) ? url.href : undefined
+    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : undefined
   } catch { return undefined }
+}
+export function officialClubLinks(club: PilotClub): { url: string; label: string }[] {
+  const labels = {
+    website: 'Club website', facebook_page: 'Facebook Page', facebook_group: 'Facebook Group',
+    association_profile: 'Association club profile',
+  }
+  const links: { url: string; label: string }[] = []
+  const seen = new Set<string>()
+  const add = (href: string | null | undefined, label: string) => {
+    const url = safeSourceUrl(href)
+    if (!url) return
+    const key = url.replace(/\/(?=[?#]|$)/, '')
+    if (seen.has(key)) return
+    seen.add(key)
+    links.push({ url, label })
+  }
+  for (const entry of club.officialEntries ?? []) {
+    if (!Object.prototype.hasOwnProperty.call(labels, entry.type)) continue
+    const href = safeSourceUrl(entry.url)
+    if (!href) continue
+    const isSchoolSite = entry.type === 'website' && new URL(href).hostname.endsWith('.edu.au')
+    add(href, isSchoolSite ? 'School website' : labels[entry.type])
+  }
+  if (!links.length) {
+    const href = safeSourceUrl(club.website)
+    if (href) {
+      const url = new URL(href)
+      const path = url.pathname.toLowerCase()
+      const facebook = ['www.facebook.com', 'facebook.com', 'm.facebook.com'].includes(url.hostname)
+      const legacyContactOrRegistration = /\/(contact(?:-us)?|register|registration|signup|userregistration)(?:\/|$)/.test(path)
+        || url.hostname.startsWith('registration.')
+      if (facebook) add(href, path.startsWith('/groups/') ? labels.facebook_group : labels.facebook_page)
+      else if (!legacyContactOrRegistration && href !== safeSourceUrl(club.sourceUrl)) {
+        add(href, url.hostname.endsWith('.edu.au') ? 'School website'
+          : url.hostname === new URL(safeSourceUrl(club.sourceUrl) ?? href).hostname ? 'Association club information' : labels.website)
+      }
+    }
+  }
+  add(club.sourceUrl, 'Association affiliation')
+  return links
 }
 export function confirmedVenues(pilot: Pilot, clubId: string): PilotVenue[] {
   const ids = new Set(pilot.clubVenues.filter(relation => relation.clubId === clubId &&

@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from .pilot_evidence import gate
 from .pilot_onboard import CONFIG, PILOT, REVIEW_OUTPUT, api, prepare, read, shadow, write
-from combine import APPROVED_CONFIG_SHA256, DEFAULT_CONFIG, combine, encoded, load_inputs, norm, validate
+from combine import APPROVED_CONFIG_SHA256, LEGACY_CONFIG, combine, encoded, load_inputs, norm, validate
 from output_paths import local_path, write_acquisition_files
 
 SHADOW_SHA256 = "cd686e311b2cbf4dda7796c47dd803721c71259d4916efe31fee0084b59030c6"
@@ -182,7 +182,7 @@ def main():
     training_reference = read(PILOT / "qa/training-reference.json")
     manifest, decisions, _ = gate(config, training_reference)
     logan = candidate(data, structure, manifest, decisions, config, training_reference)
-    legacy_config, approved = load_inputs()
+    legacy_config, approved = load_inputs(LEGACY_CONFIG)
     baseline = combine(approved, legacy_config.get("venueMatches", []))
     projected = combine([*approved, logan], legacy_config.get("venueMatches", []))
     target = local_path(api.ROOT, REVIEW_OUTPUT / "candidate")
@@ -191,7 +191,7 @@ def main():
     write(target / "logan-snapshot.json", logan)
     write(target / "integration-review.json", {
         "status": "owner_review_only", "approvedConfigSha256": APPROVED_CONFIG_SHA256,
-        "approvedConfigPath": str(DEFAULT_CONFIG.relative_to(api.ROOT)),
+        "approvedConfigPath": str(LEGACY_CONFIG.relative_to(api.ROOT)),
         "candidateSha256": api.digest((target / "logan-snapshot.json").read_bytes()),
         "previous": baseline["summary.json"], "projection": projected["summary.json"],
         "possibleDuplicateClubHints": possible_club_matches(baseline["pilot.json"]["clubs"], logan["clubs"]),

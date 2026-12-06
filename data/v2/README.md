@@ -159,7 +159,7 @@ npm run test:v2
 npm run dev -- --host 127.0.0.1
 ```
 
-`inputs/associations.json` explicitly enumerates approved single-Association
+`inputs/associations-v2.json` explicitly enumerates the four approved single-Association
 public projections, SHA-256 checksums, expected Association IDs, pipeline versions,
 checked dates and baseline commits. SWM uses its committed public projection;
 `inputs/northside-wizards.json` preserves the approved Northside public projection.
@@ -170,12 +170,18 @@ implementation and source-input identities; its checksum is also pinned in the
 configuration. This provenance ledger is input review metadata, not a website
 asset. It contains no raw source bodies, personal contacts or schedules.
 
+The second manifest preserves the original three input rows and adds the
+Owner-approved Logan snapshot and checksummed provenance. The legacy
+`inputs/associations.json` and its original SHA-256 remain approved for a
+reproducible rollback. To reconstruct the earlier version for comparison, use
+`python3 scripts/v2/combine.py --config data/v2/inputs/associations.json --output output/legacy-preview`.
+
 Ordinary integration and frontend builds need no private source cache, G-NAF,
 network request or collection dependency. Python's standard library is sufficient
 for integration. The reviewed manifest's SHA-256 is fixed in the combiner, so
 a changed checksum, pipeline version, or `venueMatches` cannot authorize a new
 input. For a byte check, rebuild to a project-local isolated directory with
-`--output`. The three approved snapshots retain their original evidence formats
+`--output`. The original three approved snapshots retain their evidence formats
 and checked dates.
 
 ### Offline shadow Claim Gate

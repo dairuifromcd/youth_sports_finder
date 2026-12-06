@@ -38,6 +38,7 @@ button:disabled { cursor: default; }
 .location-loading { flex: 1; display: grid; place-items: center; }
 .club-marker { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 2px solid white; border-radius: 50%; background: #155e91; color: white; cursor: pointer; box-shadow: 0 1px 4px #0005; }
 .club-marker:hover { background: #0a3b60; }
+.club-marker-selected { outline: 3px solid #0a3b60; outline-offset: 2px; }
 :focus-visible { outline: 3px solid #d97500; outline-offset: 3px; }
 .maplibregl-popup-content { padding: 18px; color: #172b3a; font: 14px/1.5 system-ui, sans-serif; }
 .maplibregl-popup-content h2 { margin: 0 12px 8px 0; font-size: 1rem; }
@@ -58,8 +59,7 @@ button:disabled { cursor: default; }
 }
 .eyebrow { margin: 0 0 5px; color: #526879; font-size: .65rem; font-weight: 750; letter-spacing: .12em; }
 .pilot-badge { padding: 7px 12px; border-radius: 20px; color: #56357e; background: #f0eaf8; font-size: .8rem; font-weight: 700; }
-.training-venue { margin: 12px 0; padding: 12px; background: #f4f7fa; border-radius: 6px; border-left: 3px solid #155e91; }
-.training-venue p:first-child { margin-top: 0; }
+.show-venue { margin-top: 6px; }
 .show-venue, .text-button { padding: 10px 12px; border: 1px solid #8193a1; border-radius: 4px; color: #173c58; background: white; }
 .eligibility-note { padding: 10px; background: #fff5dd; border-radius: 4px; color: #654a16; }
 .empty-state, .data-error { padding: 16px; background: #fff5dd; }

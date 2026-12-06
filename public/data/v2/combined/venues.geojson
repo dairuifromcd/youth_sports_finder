@@ -417,6 +417,166 @@
         "venueId": "venue-fd51c00fd22806a2"
       },
       "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.18836915187114,
+          -27.66503502216825
+        ],
+        "type": "Point"
+      },
+      "id": "venue-logan-cornubia",
+      "properties": {
+        "address": "146 Bryants Road, Shailer Park QLD 4128",
+        "attribution": "© State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "clubIds": [
+          "club-logan-cavs-basketball",
+          "club-logan-jazz-basketball",
+          "club-logan-phoenix-gems"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Cornubia Park Sports Centre",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "venueId": "venue-logan-cornubia"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.148456,
+          -27.633606
+        ],
+        "type": "Point"
+      },
+      "id": "venue-logan-jpc-campus",
+      "properties": {
+        "address": "John Paul Drive, Daisy Hill QLD 4127",
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "clubIds": [
+          "club-logan-john-paul-college"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "John Paul College campus",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "venueId": "venue-logan-jpc-campus"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.1114269956881,
+          -27.684741454561657
+        ],
+        "type": "Point"
+      },
+      "id": "venue-logan-marsden-shs",
+      "properties": {
+        "address": "106–130 Muchow Road, Waterford West QLD 4133",
+        "attribution": "© State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display.",
+        "clubIds": [
+          "club-logan-hornets-basketball",
+          "club-logan-royals-basketball"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Marsden State High School",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school locations",
+        "sourceType": "official_school_gis",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5",
+        "venueId": "venue-logan-marsden-shs"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.19613278371972,
+          -27.722364093403563
+        ],
+        "type": "Point"
+      },
+      "id": "venue-logan-mt-warren",
+      "properties": {
+        "address": "2 Milne Street, Mount Warren Park QLD 4207",
+        "attribution": "© State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "clubIds": [
+          "club-logan-beenleigh-blitz",
+          "club-logan-cavs-basketball"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Mount Warren Sports and Fitness Centre",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "venueId": "venue-logan-mt-warren"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.18672298542745,
+          -27.662066460978593
+        ],
+        "type": "Point"
+      },
+      "id": "venue-logan-shailer-park-shs",
+      "properties": {
+        "address": "3 Leaf Street, Shailer Park QLD 4128",
+        "attribution": "© State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display.",
+        "clubIds": [
+          "club-logan-jazz-basketball"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Shailer Park State High School",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school locations",
+        "sourceType": "official_school_gis",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5",
+        "venueId": "venue-logan-shailer-park-shs"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.12926600849195,
+          -27.608147458756438
+        ],
+        "type": "Point"
+      },
+      "id": "venue-logan-springwood-road-ss",
+      "properties": {
+        "address": "94–120 Springwood Road, Rochedale South QLD 4123",
+        "attribution": "© State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display.",
+        "clubIds": [
+          "club-logan-jazz-basketball"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Springwood Road State School",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school locations",
+        "sourceType": "official_school_gis",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4",
+        "venueId": "venue-logan-springwood-road-ss"
+      },
+      "type": "Feature"
     }
   ],
   "type": "FeatureCollection"

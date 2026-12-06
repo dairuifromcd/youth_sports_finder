@@ -7,6 +7,12 @@
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs"
     },
     {
+      "checkedAt": "2026-12-06",
+      "id": "association-logan-basketball",
+      "name": "Logan Basketball",
+      "sourceUrl": "https://loganbasketball.com/clubs/"
+    },
+    {
       "checkedAt": "2026-11-16T04:34:52+00:00",
       "id": "association-northside-wizards",
       "name": "Northside Basketball Inc. (Northside Wizards)",
@@ -470,6 +476,138 @@
       "sourceDate": null,
       "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
       "venueId": "venue-a4290c8808931ea1"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:25+00:00",
+      "clubId": "club-logan-beenleigh-blitz",
+      "evidenceId": "evidence-logan-beenleigh-blitz-mt-warren",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-beenleigh-blitz-mt-warren",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/beenleigh-blitz/",
+      "venueId": "venue-logan-mt-warren"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:22+00:00",
+      "clubId": "club-logan-cavs-basketball",
+      "evidenceId": "evidence-logan-cavs-basketball-cornubia",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-cavs-basketball-cornubia",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/cavs-basketball/",
+      "venueId": "venue-logan-cornubia"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:22+00:00",
+      "clubId": "club-logan-cavs-basketball",
+      "evidenceId": "evidence-logan-cavs-basketball-logan-metro",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-cavs-basketball-logan-metro",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/cavs-basketball/",
+      "venueId": "venue-logan-logan-metro"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:22+00:00",
+      "clubId": "club-logan-cavs-basketball",
+      "evidenceId": "evidence-logan-cavs-basketball-mt-warren",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-cavs-basketball-mt-warren",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/cavs-basketball/",
+      "venueId": "venue-logan-mt-warren"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:30+00:00",
+      "clubId": "club-logan-hornets-basketball",
+      "evidenceId": "evidence-logan-hornets-basketball-marsden-shs",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-hornets-basketball-marsden-shs",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/hornets-basketball/",
+      "venueId": "venue-logan-marsden-shs"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:21+00:00",
+      "clubId": "club-logan-jazz-basketball",
+      "evidenceId": "evidence-logan-jazz-basketball-cornubia",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-jazz-basketball-cornubia",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/jazz-basketball/",
+      "venueId": "venue-logan-cornubia"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:21+00:00",
+      "clubId": "club-logan-jazz-basketball",
+      "evidenceId": "evidence-logan-jazz-basketball-shailer-park-shs",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-jazz-basketball-shailer-park-shs",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/jazz-basketball/",
+      "venueId": "venue-logan-shailer-park-shs"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:21+00:00",
+      "clubId": "club-logan-jazz-basketball",
+      "evidenceId": "evidence-logan-jazz-basketball-springwood-road-ss",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-jazz-basketball-springwood-road-ss",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/jazz-basketball/",
+      "venueId": "venue-logan-springwood-road-ss"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:48:16+00:00",
+      "clubId": "club-logan-john-paul-college",
+      "evidenceId": "evidence-logan-john-paul-college-jpc-campus",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-john-paul-college-jpc-campus",
+      "sourceDate": null,
+      "sourceUrl": "https://www.jpc.qld.edu.au/handbooks/sport-and-activities?to=pageSection_6_7",
+      "venueId": "venue-logan-jpc-campus"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:26+00:00",
+      "clubId": "club-logan-phoenix-gems",
+      "evidenceId": "evidence-logan-phoenix-gems-cornubia",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-phoenix-gems-cornubia",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/phoenix-gems/",
+      "venueId": "venue-logan-cornubia"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:19+00:00",
+      "clubId": "club-logan-royals-basketball",
+      "evidenceId": "evidence-logan-royals-basketball-logan-metro",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-royals-basketball-logan-metro",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/royals-basketball/",
+      "venueId": "venue-logan-logan-metro"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-06T09:44:19+00:00",
+      "clubId": "club-logan-royals-basketball",
+      "evidenceId": "evidence-logan-royals-basketball-marsden-shs",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-logan-royals-basketball-marsden-shs",
+      "sourceDate": null,
+      "sourceUrl": "https://loganbasketball.com/club/royals-basketball/",
+      "venueId": "venue-logan-marsden-shs"
     }
   ],
   "clubs": [
@@ -704,6 +842,166 @@
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
       "trainingInvestigationStatus": "investigated",
       "website": "https://northsidewizards.com/players/junior-club/aspley-devils/"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "eligibilityNote": null,
+      "id": "club-logan-beenleigh-blitz",
+      "name": "Beenleigh Blitz",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://loganbasketball.com/club/beenleigh-blitz/"
+        },
+        {
+          "type": "website",
+          "url": "https://beenleighblitz.com.au/"
+        }
+      ],
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://beenleighblitz.com.au/"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "eligibilityNote": null,
+      "id": "club-logan-cavs-basketball",
+      "name": "Cavs Basketball",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://loganbasketball.com/club/cavs-basketball/"
+        },
+        {
+          "type": "website",
+          "url": "https://www.cavsbasketball.com.au/"
+        }
+      ],
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://www.cavsbasketball.com.au/"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "eligibilityNote": null,
+      "id": "club-logan-hornets-basketball",
+      "name": "Hornets Basketball",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://loganbasketball.com/club/hornets-basketball/"
+        }
+      ],
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://loganbasketball.com/club/hornets-basketball/"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "eligibilityNote": null,
+      "id": "club-logan-jazz-basketball",
+      "name": "Jazz Basketball",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://loganbasketball.com/club/jazz-basketball/"
+        },
+        {
+          "type": "website",
+          "url": "https://jazzbasketball.net/"
+        },
+        {
+          "type": "facebook_page",
+          "url": "https://www.facebook.com/p/The-Jazz-Basketball-Club-100063501975661/"
+        }
+      ],
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://jazzbasketball.net/"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "eligibilityNote": "Only John Paul College students are eligible.",
+      "id": "club-logan-john-paul-college",
+      "name": "John Paul College",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://loganbasketball.com/club/john-paul-college/"
+        },
+        {
+          "type": "website",
+          "url": "https://www.jpc.qld.edu.au/"
+        }
+      ],
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://www.jpc.qld.edu.au/"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "eligibilityNote": "Only Marsden State High School students are eligible.",
+      "id": "club-logan-marsden-makos",
+      "name": "Marsden Makos",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://loganbasketball.com/club/marsden-makos/"
+        },
+        {
+          "type": "website",
+          "url": "https://marsdenshs.eq.edu.au/"
+        }
+      ],
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "trainingInvestigationStatus": "unresolved",
+      "website": "https://marsdenshs.eq.edu.au/"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "eligibilityNote": null,
+      "id": "club-logan-phoenix-gems",
+      "name": "Phoenix Gems",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://loganbasketball.com/club/phoenix-gems/"
+        }
+      ],
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://loganbasketball.com/club/phoenix-gems/"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "eligibilityNote": null,
+      "id": "club-logan-royals-basketball",
+      "name": "Royals Basketball",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://loganbasketball.com/club/royals-basketball/"
+        },
+        {
+          "type": "website",
+          "url": "https://royalsbasketball.com.au/faqs"
+        },
+        {
+          "type": "facebook_page",
+          "url": "https://www.facebook.com/royalsbasketball.com.au"
+        }
+      ],
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://royalsbasketball.com.au/faqs"
     }
   ],
   "directoryEntries": [
@@ -1837,6 +2135,242 @@
       "kind": "affiliation",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
       "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-beenleigh-blitz",
+      "id": "evidence-logan-beenleigh-blitz-aff",
+      "kind": "affiliation",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-beenleigh-blitz",
+      "id": "evidence-logan-beenleigh-blitz-elig",
+      "kind": "eligibility",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:25+00:00",
+      "clubId": "club-logan-beenleigh-blitz",
+      "id": "evidence-logan-beenleigh-blitz-mt-warren",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/beenleigh-blitz/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-mt-warren"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-cavs-basketball",
+      "id": "evidence-logan-cavs-basketball-aff",
+      "kind": "affiliation",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:22+00:00",
+      "clubId": "club-logan-cavs-basketball",
+      "id": "evidence-logan-cavs-basketball-cornubia",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/cavs-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-cornubia"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-cavs-basketball",
+      "id": "evidence-logan-cavs-basketball-elig",
+      "kind": "eligibility",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:22+00:00",
+      "clubId": "club-logan-cavs-basketball",
+      "id": "evidence-logan-cavs-basketball-logan-metro",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/cavs-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-logan-metro"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:22+00:00",
+      "clubId": "club-logan-cavs-basketball",
+      "id": "evidence-logan-cavs-basketball-mt-warren",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/cavs-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-mt-warren"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-hornets-basketball",
+      "id": "evidence-logan-hornets-basketball-aff",
+      "kind": "affiliation",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-hornets-basketball",
+      "id": "evidence-logan-hornets-basketball-elig",
+      "kind": "eligibility",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:30+00:00",
+      "clubId": "club-logan-hornets-basketball",
+      "id": "evidence-logan-hornets-basketball-marsden-shs",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/hornets-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-marsden-shs"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-jazz-basketball",
+      "id": "evidence-logan-jazz-basketball-aff",
+      "kind": "affiliation",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:21+00:00",
+      "clubId": "club-logan-jazz-basketball",
+      "id": "evidence-logan-jazz-basketball-cornubia",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/jazz-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-cornubia"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-jazz-basketball",
+      "id": "evidence-logan-jazz-basketball-elig",
+      "kind": "eligibility",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:21+00:00",
+      "clubId": "club-logan-jazz-basketball",
+      "id": "evidence-logan-jazz-basketball-shailer-park-shs",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/jazz-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-shailer-park-shs"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:21+00:00",
+      "clubId": "club-logan-jazz-basketball",
+      "id": "evidence-logan-jazz-basketball-springwood-road-ss",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/jazz-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-springwood-road-ss"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-john-paul-college",
+      "id": "evidence-logan-john-paul-college-aff",
+      "kind": "affiliation",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:27+00:00",
+      "clubId": "club-logan-john-paul-college",
+      "id": "evidence-logan-john-paul-college-elig",
+      "kind": "eligibility",
+      "sourceUrl": "https://loganbasketball.com/club/john-paul-college/",
+      "status": "restricted"
+    },
+    {
+      "checkedAt": "2026-12-06T09:48:16+00:00",
+      "clubId": "club-logan-john-paul-college",
+      "id": "evidence-logan-john-paul-college-jpc-campus",
+      "kind": "training",
+      "sourceUrl": "https://www.jpc.qld.edu.au/handbooks/sport-and-activities?to=pageSection_6_7",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-jpc-campus"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-marsden-makos",
+      "id": "evidence-logan-marsden-makos-aff",
+      "kind": "affiliation",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:29+00:00",
+      "clubId": "club-logan-marsden-makos",
+      "id": "evidence-logan-marsden-makos-elig",
+      "kind": "eligibility",
+      "sourceUrl": "https://loganbasketball.com/club/marsden-makos/",
+      "status": "restricted"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-phoenix-gems",
+      "id": "evidence-logan-phoenix-gems-aff",
+      "kind": "affiliation",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:26+00:00",
+      "clubId": "club-logan-phoenix-gems",
+      "id": "evidence-logan-phoenix-gems-cornubia",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/phoenix-gems/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-cornubia"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-phoenix-gems",
+      "id": "evidence-logan-phoenix-gems-elig",
+      "kind": "eligibility",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-royals-basketball",
+      "id": "evidence-logan-royals-basketball-aff",
+      "kind": "affiliation",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:16+00:00",
+      "clubId": "club-logan-royals-basketball",
+      "id": "evidence-logan-royals-basketball-elig",
+      "kind": "eligibility",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:19+00:00",
+      "clubId": "club-logan-royals-basketball",
+      "id": "evidence-logan-royals-basketball-logan-metro",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/royals-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-logan-metro"
+    },
+    {
+      "checkedAt": "2026-12-06T09:44:19+00:00",
+      "clubId": "club-logan-royals-basketball",
+      "id": "evidence-logan-royals-basketball-marsden-shs",
+      "kind": "training",
+      "sourceUrl": "https://loganbasketball.com/club/royals-basketball/",
+      "status": "ordinary_training",
+      "venueId": "venue-logan-marsden-shs"
     }
   ],
   "reviewItems": [
@@ -2595,15 +3129,31 @@
       "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
       "status": "candidate",
       "venueId": "venue-741a80f439e18d1d"
+    },
+    {
+      "checkedAt": "2026-12-06",
+      "clubId": "club-logan-marsden-makos",
+      "id": "review-logan-marsden-makos",
+      "reason": "No source-backed ordinary team training venue established.",
+      "sourceUrl": "https://loganbasketball.com/clubs/",
+      "status": "unresolved"
+    },
+    {
+      "checkedAt": "2026-12-06",
+      "id": "review-logan-point-logan-metro",
+      "reason": "Physical address supported. Coordinate unresolved.",
+      "sourceUrl": "https://www.loganmetro.com.au/",
+      "status": "unresolved",
+      "venueId": "venue-logan-logan-metro"
     }
   ],
   "summary": {
-    "associationCount": 3,
-    "checkedAt": "2026-11-16T06:47:58+00:00",
-    "clubCount": 24,
-    "clubsWithConfirmedTraining": 10,
-    "confirmedRelationships": 21,
-    "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+    "associationCount": 4,
+    "checkedAt": "2026-12-06",
+    "clubCount": 32,
+    "clubsWithConfirmedTraining": 17,
+    "confirmedRelationships": 33,
+    "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
     "gnafStatus": "Not Verified — no usable real G-NAF match",
     "historicalRelationships": 1,
     "identityConflicts": [],
@@ -2612,8 +3162,8 @@
       "Campus/property coordinates are approximate, not hall entrances.",
       "Training locations may vary by team and age group. Contact the club for current arrangements."
     ],
-    "mapMarkerCount": 16,
-    "mappedVenues": 16,
+    "mapMarkerCount": 22,
+    "mappedVenues": 22,
     "perAssociation": [
       {
         "associationId": "association-swm-pirates",
@@ -2632,15 +3182,21 @@
         "clubCount": 8,
         "confirmedRelationships": 4,
         "mappedVenues": 2
+      },
+      {
+        "associationId": "association-logan-basketball",
+        "clubCount": 8,
+        "confirmedRelationships": 12,
+        "mappedVenues": 6
       }
     ],
     "pipelineVersion": "combined-v1",
-    "relationshipCount": 41,
-    "reviewQueueItems": 84,
-    "uniqueTrainingVenues": 19,
-    "venueEntities": 28,
+    "relationshipCount": 53,
+    "reviewQueueItems": 86,
+    "uniqueTrainingVenues": 26,
+    "venueEntities": 35,
     "venueMatches": [],
-    "venueRecords": 28
+    "venueRecords": 35
   },
   "venues": [
     {
@@ -3171,6 +3727,164 @@
       "id": "venue-fd51c00fd22806a2",
       "name": "Nissan Arena",
       "suburb": "Nathan"
+    },
+    {
+      "address": "146 Bryants Road, Shailer Park QLD 4128",
+      "addressSourceUrl": "https://loganbasketball.com/contact/",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "checkedAt": "2026-12-06T12:45:53+00:00",
+        "coordinateMethod": "Published address point in EPSG:4326 checked within its named parcel.",
+        "featureId": "1705401",
+        "geocodeType": "PC",
+        "latitude": -27.66503502216825,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.18836915187114,
+        "lotPlan": "300SL11512",
+        "matchedAddress": "146-170 Bryants Road Shailer Park QLD",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "verificationStatus": "verified_property_address_range"
+      },
+      "geocodingStatus": "verified_property",
+      "gnafStatus": "not_verified",
+      "id": "venue-logan-cornubia",
+      "name": "Cornubia Park Sports Centre"
+    },
+    {
+      "address": "John Paul Drive, Daisy Hill QLD 4127",
+      "addressSourceUrl": "https://www.jpc.qld.edu.au/about-jpc/Pages/Location---Getting-to-JPC.aspx",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "campus": "John Paul College campus",
+        "centreCode": "5590",
+        "checkedAt": "2026-12-06T12:50:32+00:00",
+        "coordinateMethod": "Department of Education school details point, checked by centre ID and campus address.",
+        "latitude": -27.633606,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.148456,
+        "matchedAddress": "John Paul Drive, Daisy Hill QLD 4127",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "geocodingStatus": "verified_campus",
+      "gnafStatus": "not_verified",
+      "id": "venue-logan-jpc-campus",
+      "name": "John Paul College campus"
+    },
+    {
+      "address": "357 Browns Plains Road, Crestmead QLD 4132",
+      "addressSourceUrl": "https://www.loganmetro.com.au/",
+      "coordinates": null,
+      "geocodingStatus": "unresolved",
+      "gnafStatus": "not_verified",
+      "id": "venue-logan-logan-metro",
+      "name": "Logan Metro Sports and Events Centre"
+    },
+    {
+      "address": "106–130 Muchow Road, Waterford West QLD 4133",
+      "addressSourceUrl": "https://marsdenshs.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display.",
+        "campus": "Marsden State High School",
+        "centreCode": "2176",
+        "checkedAt": "2026-12-06",
+        "latitude": -27.684741454561657,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.1114269956881,
+        "matchedAddress": "106–130 Muchow Road, Waterford West QLD 4133",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school locations",
+        "sourceType": "official_school_gis",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "geocodingStatus": "verified_campus",
+      "gnafStatus": "not_verified",
+      "id": "venue-logan-marsden-shs",
+      "name": "Marsden State High School"
+    },
+    {
+      "address": "2 Milne Street, Mount Warren Park QLD 4207",
+      "addressSourceUrl": "https://www.logan.qld.gov.au/community/venues-and-facilities/council-venues-for-hire/mount-warren-sports-and-fitness-centre",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "checkedAt": "2026-12-06T12:45:53+00:00",
+        "coordinateMethod": "Published address point in EPSG:4326 checked within its named parcel.",
+        "featureId": "2267395",
+        "geocodeType": "PC",
+        "latitude": -27.722364093403563,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.19613278371972,
+        "lotPlan": "1WD4139",
+        "matchedAddress": "2-36 Milne Street Mount Warren Park QLD",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "verificationStatus": "verified_property_address_range"
+      },
+      "geocodingStatus": "verified_property",
+      "gnafStatus": "not_verified",
+      "id": "venue-logan-mt-warren",
+      "name": "Mount Warren Sports and Fitness Centre"
+    },
+    {
+      "address": "3 Leaf Street, Shailer Park QLD 4128",
+      "addressSourceUrl": "https://shailerparkshs.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display.",
+        "campus": "Shailer Park State High School",
+        "centreCode": "2149",
+        "checkedAt": "2026-12-06",
+        "latitude": -27.662066460978593,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.18672298542745,
+        "matchedAddress": "3 Leaf Street, Shailer Park QLD 4128",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school locations",
+        "sourceType": "official_school_gis",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "geocodingStatus": "verified_campus",
+      "gnafStatus": "not_verified",
+      "id": "venue-logan-shailer-park-shs",
+      "name": "Shailer Park State High School"
+    },
+    {
+      "address": "94–120 Springwood Road, Rochedale South QLD 4123",
+      "addressSourceUrl": "https://schoolsdirectory.eq.edu.au/Details/0358",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display.",
+        "campus": "Springwood Road State School",
+        "centreCode": "0358",
+        "checkedAt": "2026-12-06",
+        "latitude": -27.608147458756438,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.12926600849195,
+        "matchedAddress": "94–120 Springwood Road, Rochedale South QLD 4123",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school locations",
+        "sourceType": "official_school_gis",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "geocodingStatus": "verified_campus",
+      "gnafStatus": "not_verified",
+      "id": "venue-logan-springwood-road-ss",
+      "name": "Springwood Road State School"
     }
   ]
 }

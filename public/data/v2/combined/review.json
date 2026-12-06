@@ -754,5 +754,21 @@
     "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
     "status": "candidate",
     "venueId": "venue-741a80f439e18d1d"
+  },
+  {
+    "checkedAt": "2026-12-06",
+    "clubId": "club-logan-marsden-makos",
+    "id": "review-logan-marsden-makos",
+    "reason": "No source-backed ordinary team training venue established.",
+    "sourceUrl": "https://loganbasketball.com/clubs/",
+    "status": "unresolved"
+  },
+  {
+    "checkedAt": "2026-12-06",
+    "id": "review-logan-point-logan-metro",
+    "reason": "Physical address supported. Coordinate unresolved.",
+    "sourceUrl": "https://www.loganmetro.com.au/",
+    "status": "unresolved",
+    "venueId": "venue-logan-logan-metro"
   }
 ]

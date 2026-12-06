@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { SourceLink } from './SourceLink'
 import ClubMap from './ClubMap'
-import { confirmedVenues, parsePilot, searchPilot, trainingLocations } from './pilot'
+import { confirmedVenues, officialClubLinks, parsePilot, searchPilot, trainingLocations } from './pilot'
 import type { Pilot } from './pilot'
 
 export default function App() {
@@ -10,7 +10,8 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [associationId, setAssociationId] = useState('')
   const [selectedClub, setSelectedClub] = useState<string>()
-  const [focusRequest, setFocusRequest] = useState<{ venueId: string }>()
+  const [clubFocus, setClubFocus] = useState<{ id: string }>()
+  const [focusRequest, setFocusRequest] = useState<{ venueIds: string[] }>()
   useEffect(() => {
     const controller = new AbortController()
     fetch(`${import.meta.env.BASE_URL}data/v2/combined/pilot.json`, { signal: controller.signal })
@@ -29,13 +30,17 @@ export default function App() {
   const allLocations = useMemo(() => pilot ? trainingLocations(pilot) : [], [pilot])
   const associationLocations = useMemo(() => pilot ? trainingLocations(pilot, pilot.clubs.filter(club => !associationId || club.associationId === associationId)) : [], [pilot, associationId])
   const groups = useMemo(() => associationLocations.filter(group => group.clubs.some(club => results.some(result => result.id === club.id))), [associationLocations, results])
-  const selectClub = useCallback((id: string) => { setQuery(''); setSelectedClub(id) }, [])
+  const selectClub = useCallback((id: string) => {
+    setQuery('')
+    setSelectedClub(id)
+    setClubFocus({ id })
+  }, [])
   useEffect(() => {
-    if (!selectedClub) return
-    const entry = document.getElementById(selectedClub)
+    if (!clubFocus) return
+    const entry = document.getElementById(clubFocus.id)
     entry?.scrollIntoView({ block: 'nearest' })
     entry?.focus({ preventScroll: true })
-  }, [selectedClub])
+  }, [clubFocus])
   const mappedClubs = new Set(allLocations.flatMap(group => group.clubs.map(club => club.id))).size
 
   return <main className="app">
@@ -48,7 +53,7 @@ export default function App() {
     </div>
     {error ? <p role="alert" className="data-error">{error}</p> : !pilot ? <p role="status" className="location-loading">Loading club directory…</p> :
       <div className="map-results">
-        <ClubMap center={[153.0251, -27.4698]} extentLocations={allLocations} groups={groups} onSelectClub={selectClub} focusRequest={focusRequest} />
+        <ClubMap center={[153.0251, -27.4698]} extentLocations={allLocations} groups={groups} onSelectClub={selectClub} focusRequest={focusRequest} selectedClub={selectedClub} />
         <section className="provider-panel" aria-label="Affiliated junior clubs">
           <h2>Affiliated junior clubs</h2>
           <p>{pilot.clubs.length} clubs · {allLocations.length} training locations · {pilot.clubs.length - mappedClubs} clubs awaiting verified locations</p>
@@ -60,30 +65,28 @@ export default function App() {
           <label htmlFor="club-search">Search club, venue or suburb</label>
           <input id="club-search" type="search" placeholder="Try Rockets or Runcorn" value={query} onChange={event => { setQuery(event.target.value); setSelectedClub(undefined) }} />
           <p role="status">{results.length} matching clubs</p>
-          {query && <button className="text-button" type="button" onClick={() => setQuery('')}>Clear search</button>}
+          {(query || associationId || selectedClub) && <button className="text-button" type="button" onClick={() => {
+            setQuery(''); setAssociationId(''); setSelectedClub(undefined); setFocusRequest({ venueIds: [] })
+          }}>Reset filters</button>}
           {!allLocations.length && <p className="empty-state">No reliably located training venues yet. The club directory remains available.</p>}
           {!results.length && <p>No clubs match. Clear search to see all affiliated clubs.</p>}
           <ul className="provider-list" aria-label="Junior clubs">
             {results.map(club => {
               const venues = confirmedVenues(pilot, club.id)
+              const mappedVenues = venues.filter(venue => venue.coordinates)
               return <li key={club.id} id={club.id} tabIndex={-1} className={`provider-entry${selectedClub === club.id ? ' selected' : ''}`}>
                 <h3>{club.name}</h3>
                 <p className="association-name">{pilot.associations.find(association => association.id === club.associationId)?.name}</p>
                 {club.eligibilityNote && <p className="eligibility-note">{club.eligibilityNote}</p>}
                 {!venues.length && <p className="mapping-state">{club.trainingInvestigationStatus === 'not_investigated' ? 'Training venues not investigated. Contact the club for current arrangements.' : 'Regular training venue not yet verified. Contact the club for current arrangements.'}</p>}
-                {venues.map(venue => {
-                  const mapped = allLocations.some(group => group.venues.some(item => item.id === venue.id))
-                  const relation = pilot.clubVenues.find(item => item.clubId === club.id && item.venueId === venue.id && item.evidenceStatus === 'confirmed_regular')
-                  return <div className="training-venue" key={venue.id}>
-                    <p><strong>{venue.name}</strong></p><p>{venue.address || 'Address awaiting verification'}</p>
-                    <p className="mapping-state">{mapped ? `${venue.coordinates?.precision.replaceAll('_', ' ')} · ${venue.coordinates?.source}` : 'Confirmed training · location awaiting verification'}</p>
-                    {mapped && <button className="show-venue" type="button" onClick={() => setFocusRequest({ venueId: venue.id })}>Show training venue on map</button>}
-                    <SourceLink url={relation?.sourceUrl}>Training source</SourceLink>
-                    {venue.coordinates && <SourceLink url={venue.coordinates.sourceUrl}>Coordinate source</SourceLink>}
-                    <SourceLink url={venue.addressSourceUrl}>Verified address source</SourceLink>
-                  </div>
-                })}
-                <div className="provider-links"><SourceLink url={club.website || club.sourceUrl}>{club.website ? 'Club information' : 'Club directory / enquiries'}</SourceLink><SourceLink url={club.sourceUrl}>Association affiliation</SourceLink></div>
+                {venues.length > 0 && !mappedVenues.length && <p className="mapping-state">Confirmed training · map location pending</p>}
+                <div className="provider-links">
+                  {officialClubLinks(club).map(link => <SourceLink key={link.url} url={link.url}>{link.label}</SourceLink>)}
+                </div>
+                {mappedVenues.length > 0 && <button className="show-venue" type="button" onClick={() => {
+                  setSelectedClub(club.id)
+                  setFocusRequest({ venueIds: mappedVenues.map(venue => venue.id) })
+                }}>Show club on map</button>}
               </li>
             })}
           </ul>
