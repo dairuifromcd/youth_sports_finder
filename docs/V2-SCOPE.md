@@ -4,9 +4,9 @@
 
 Youth Sports Finder 是 **Community Basketball Club & Training Venue Locator**。
 帮助澳大利亚家长找到附近有 Association 关联的青少年社区 Basketball Clubs、这些 Clubs 用于普通球队日常训练的实体场地，并通过官方链接咨询实际训练安排。
-采用 Fast Delivery + Repeatable Automation + Practical Data Quality，先打通真实数据流程，再扩展覆盖。
+采用 Fast Delivery + Repeatable Automation + Practical Data Quality + Cost-efficient Execution。
 
-本文件是 V2 权威、长期有效的产品范围依据。2026-11-16 Owner 批准的范围澄清适用于整个 V2，不限于 Northside 试点。旧任务文档与本范围冲突时须明确报告，按现行已批准范围处理；本文档不表示相关代码或测试已完成调整。
+本文件是 V2 权威、长期有效的产品范围依据。2026-11-16 Owner 批准的范围澄清适用于整个 V2，不限于 Northside 试点。旧任务文档与本范围冲突时须明确报告，按现行已批准范围处理。
 
 ## Required Product Data
 
@@ -34,17 +34,13 @@ Youth Sports Finder 是 **Community Basketball Club & Training Venue Locator**�
 - 提醒用户：实际训练安排可能随球队或年龄组而异，请通过官方链接向 Club 咨询。
 - 不承诺实时训练安排或当前赛季已独立确认；准确表达历史、未知、待定位等限制。
 
-## Core Pipeline
+## Data and Coverage
 
-`State Associations → Affiliated Clubs → Regular Training Venues → Training Addresses → G-NAF Coordinates → Static JSON/GeoJSON → Map`
+`State Associations → Affiliated Clubs → Regular Training Venues → Training Addresses → Offline Geocoding → Static JSON/GeoJSON → Map`
 
-## In Scope
-
-- 官方 Basketball Associations 与有明确关联证据的 Affiliated Clubs。
-- 有公开来源支持的青少年项目与 Regular Training Venues，及其 Training Addresses。
-- G-NAF Offline Geocoding，本地数据处理与可复用缓存/索引。
+- 默认采用 G-NAF 离线地址匹配。可使用有来源及许可的官方开放地址与场地数据，并独立标明实际坐标来源。本地处理支持可复用缓存及索引。
 - Basketball Hall、School/Campus-level、Property-level Coordinates，正确表达精度。
-- Static Search and Map，复用 React、TypeScript、Vite、MapLibre。
+- 地图驱动的静态搜索与目录，支持 Club、场地、共享 Marker 和列表联动。
 - 未来 Cloudflare Pages Free 静态部署，发布前另获 Owner 授权。
 - 批量处理、增量更新、重复运行和独立 Review Queue。
 
@@ -61,30 +57,11 @@ Youth Sports Finder 是 **Community Basketball Club & Training Venue Locator**�
 - 后端数据库。
 - 付费基础设施。
 
-比赛场地、假期 Camp、一次性活动或办公地址不能自动当成普通球队训练场地。
 不继承 V1 Queensland Geocoder PC/100 或多阶段地理编码审批要求。
 保留基本真实性、来源追踪、地址一致性、坐标精度及隐私/许可检查。
 
-## MVP Success Criteria
+## 验收与扩展
 
-从一个真实 Association 自动发现其 Clubs，提取有公开来源支持的常规训练地点，
-完成可接受的坐标匹配，生成静态 JSON/GeoJSON，并在现有地图上展示。
+以真实 Association 样本验证发现、证据准入、地址匹配、静态导出及地图展示。保留来源、原始名称与地址、转换与精度依据。核对必要字段、稳定 ID、重复记录、关联完整性和坐标范围。缺失或冲突进入 Review Queue，系统错误须报告并保护已有可用输出。
 
-- 能追溯 Association affiliation、青少年适用性、Club–Venue 关系与地址来源。
-- 明确普通球队训练关系的一条可信官方来源可被接受；无日期不是自动拒绝条件，历史/停用关系不得作为现行训练展示。
-- 提供有归属依据的官方 Club 信息入口，提示实际安排可能因球队或年龄组而异。入口覆盖核查限于官网、Facebook Page / Group 和 Association 官方 Club 介绍页。
-- 明确标记 Hall、School/Campus 或 Property 级精度，不声称入口级精确定位。
-- 支持重复运行、缓存复用和异常记录输出；冲突/缺失进入 Review Queue，不阻塞其他明确记录。
-- 无可靠训练关系或未解决定位的记录不作为已定位训练场地 Marker 展示。
-- 用真实样本和基本数据 QA 验证，不能以模拟数据声称 MVP 完成。
-
-扩展顺序：**一个 Association → Greater Brisbane → QLD → 逐州扩展全国**。
-
-## Implementation History and Policy Follow-up
-
-历史 MVP 记录：已在 Owner 批准的 SWM Pirates MVP 任务中实现首条 Association-first Pipeline，并接入现有 React/MapLibre。
-2026-11-14 实测发现 8 家 Clubs、3 家具有确认训练关系、8 个独立训练场地；2 个官方校园 fallback 点上图。
-该次交付为 Partial Pass，真实 G-NAF 为 Not Verified。以上是历史结果，不作为当前覆盖统计；后续已提交定位结果见 [QLD PLS Integration Result](QLD-PLS-INTEGRATION-RESULT.md)，当前基线以已提交实现和数据为准。
-详情亦见 [SWM MVP Result](SWM-PIRATES-MVP-RESULT.md)。本范围文档不授权后续 Association 扩展、数据下载或部署。
-
-本次仅持久化产品决策，未修改或运行实现。后续获批任务须检查 `scripts/v2/run_pipeline.py` 的 `current_summer_source()`、媒体确认的 current-period 条件及“Only confirmed current”文案，避免将缺少日期当作训练关系不成立。`scripts/v2/discovery.py` 的 `period_status()` 可继续返回日期未知，但不应独自决定训练关系有效性。`tests/v2/test_discovery.py` 的无日期期间判断、Pipeline 的季节门槛 fixtures 与 `confirmed_regular` 消费方应区分“来源支持普通训练”与“当前赛季已确认”，补充单一 Association 来源、无日期可接受、可靠停用/历史证据仍拒绝的行为验证。保留地址/坐标和误归属防护。UI/公开导出还需后续核对官方联系链接、安排差异提示和文案；不得把必要内部期间信息扩展成面向用户的训练时间表。
+扩展顺序为一个 Association → Greater Brisbane → QLD → 逐州扩展全国。当前状态见 [README](../README.md)，历史结果按需查阅。
