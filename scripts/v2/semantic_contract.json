@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ysf:semantic-candidates:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "claims"],
+  "properties": {
+    "status": {"enum": ["ok", "partial", "abstain", "no_facts"]},
+    "claims": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/claim"}}
+  },
+  "$defs": {
+    "claim": {
+      "oneOf": [
+        {"$ref": "#/$defs/identity"}, {"$ref": "#/$defs/entry"},
+        {"$ref": "#/$defs/eligibility"}, {"$ref": "#/$defs/training"},
+        {"$ref": "#/$defs/conflict"}
+      ]
+    },
+    "nonempty": {"type": "string", "minLength": 1, "maxLength": 500},
+    "nullableText": {"type": ["string", "null"], "minLength": 1, "maxLength": 500},
+    "age": {"type": ["integer", "null"], "minimum": 0, "maximum": 120},
+    "entryType": {"enum": ["website", "facebook_page", "facebook_group", "registration", "contact", "unknown"]},
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "source", "quote", "name", "aliases", "affiliation"],
+      "properties": {
+        "kind": {"const": "identity"}, "source": {"$ref": "#/$defs/nonempty"},
+        "quote": {"$ref": "#/$defs/nonempty"}, "name": {"$ref": "#/$defs/nonempty"},
+        "aliases": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/nonempty"}},
+        "affiliation": {"enum": ["affiliated", "unknown", "conflict"]}
+      }
+    },
+    "entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "link", "entryType", "attribution"],
+      "properties": {
+        "kind": {"const": "entry"}, "link": {"$ref": "#/$defs/nonempty"},
+        "entryType": {"$ref": "#/$defs/entryType"},
+        "attribution": {"enum": ["supported", "uncertain", "wrong_subject", "conflict"]}
+      }
+    },
+    "eligibility": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "source", "quote", "status", "scope", "minimumAge", "maximumAge", "studentsOnly", "restriction"],
+      "properties": {
+        "kind": {"const": "eligibility"}, "source": {"$ref": "#/$defs/nonempty"},
+        "quote": {"$ref": "#/$defs/nullableText"},
+        "status": {"enum": ["eligible", "ineligible", "unknown"]},
+        "scope": {"enum": ["club", "program", "unclear"]},
+        "minimumAge": {"$ref": "#/$defs/age"}, "maximumAge": {"$ref": "#/$defs/age"},
+        "studentsOnly": {"type": ["boolean", "null"]}, "restriction": {"$ref": "#/$defs/nullableText"}
+      }
+    },
+    "training": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "source", "quote", "venue", "address", "activity", "relationship", "subject", "endsOn"],
+      "properties": {
+        "kind": {"const": "training"}, "source": {"$ref": "#/$defs/nonempty"},
+        "quote": {"$ref": "#/$defs/nonempty"}, "venue": {"$ref": "#/$defs/nonempty"},
+        "address": {"$ref": "#/$defs/nullableText"}, "endsOn": {"$ref": "#/$defs/nullableText"},
+        "activity": {"enum": ["regular", "representative", "game", "camp", "skills", "unknown"]},
+        "relationship": {"enum": ["active", "historical", "discontinued", "unclear"]},
+        "subject": {"enum": ["target", "other", "unclear"]}
+      }
+    },
+    "conflict": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "source", "quote", "affects"],
+      "properties": {
+        "kind": {"const": "conflict"}, "source": {"$ref": "#/$defs/nonempty"},
+        "quote": {"$ref": "#/$defs/nonempty"},
+        "affects": {"enum": ["identity", "entry", "eligibility", "training"]}
+      }
+    }
+  }
+}

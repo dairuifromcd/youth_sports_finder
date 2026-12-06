@@ -208,6 +208,9 @@ as `evidenceVersion` and the associated decision. Reconstructing historical
 evidence requires the retained manifest and source bytes. P4 will address source
 versioning and historical traceability.
 
+The [Semantic Shadow Pipeline](../../docs/V2-SEMANTIC-SHADOW.md) can prepare
+source-bound candidates for the Claim Gate using the direct DeepSeek client.
+
 The generator validates input schemas, IDs, references, classification and
 coordinate attribution before generating a complete deterministic four-file
 snapshot. All files are encoded and reread in a project-local staging directory
