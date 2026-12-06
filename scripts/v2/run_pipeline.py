@@ -21,11 +21,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from combine import SUMMARY_FIELDS, check_public_projection
 from discovery import Collector, SourceError, crawl, association_links, period_status, activity_type, venue_candidates
 from geocoding import resolve as resolve_geocoding
+from output_paths import PRIVATE_RUNS, acquisition_directory, local_path, write_acquisition_files
 from pls import PLS
 
 ROOT = Path(__file__).resolve().parents[2]
+EXPORT_NAMES = ('pilot.json', 'summary.json', 'review.json', 'venues.geojson')
 DIRECTORY = 'https://www.piratesbasketball.net.au/juniorclub'
 ASSOCIATION = 'association-swm-pirates'
 BASELINE = ['Algester Hawks', 'Cannons Southside', 'River City Hornets',
@@ -288,6 +291,7 @@ def attestation_matches(review, source, club_id):
 
 
 def run(args):
+    output = acquisition_directory(ROOT, args, EXPORT_NAMES)
     fetch = Fetcher(args.cache, args.offline, args.refresh)
     verification_file = getattr(args, 'geocoding_verifications', None) or ROOT/'data/v2/evidence/geocoding-verifications.json'
     configuration = json.loads(verification_file.read_text())
@@ -521,33 +525,43 @@ def run(args):
              'sourceRegistry': source_registry, 'clubs': clubs, 'venues': sorted(venues.values(), key=lambda v:v['id']), 'clubVenues': sorted(relations.values(), key=lambda r:r['id']),
              'evidence': sorted(evidence.values(), key=lambda e:e['id']), 'reviewItems': sorted(review.values(), key=lambda r:r['id']), 'summary': summary}
     validate(pilot)
-    private_file = private_output_path(args.output)
-    private_file.parent.mkdir(parents=True, exist_ok=True)
-    private_file.write_text(json.dumps(pilot, ensure_ascii=False, indent=2) + '\n')
-    pilot = public_projection(pilot)
-    summary = pilot['summary']
-    args.output.mkdir(parents=True, exist_ok=True)
-    for name, obj in [('pilot.json', pilot), ('venues.geojson', {'type':'FeatureCollection','features':features}), ('review.json',pilot['reviewItems']), ('summary.json',summary)]:
-        temporary = args.output / (name + '.tmp')
-        temporary.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + '\n')
-        temporary.replace(args.output / name)
-    return summary
+    public = public_projection(pilot)
+    write_pilot_outputs(output, pilot, public, features)
+    return public['summary']
 
 def private_output_path(output):
-    return ROOT / 'data/v2/private/runs' / stable('output', str(output.resolve())) / 'pilot.json'
+    return ROOT / PRIVATE_RUNS / stable('output', str(output.resolve())) / 'pilot.json'
+
+
+def export_json(obj):
+    return (json.dumps(obj, ensure_ascii=False, indent=2) + '\n').encode()
+
+
+def write_pilot_outputs(output, private, public, features, encode=export_json):
+    check_public_projection(public)
+    private_file = local_path(ROOT, private_output_path(output))
+    files = {
+        'pilot.json': encode(public),
+        'summary.json': encode(public['summary']),
+        'review.json': encode(public['reviewItems']),
+        'venues.geojson': encode({'type': 'FeatureCollection', 'features': features}),
+    }
+    write_acquisition_files(private_file.parent, {private_file.name: encode(private)})
+    write_acquisition_files(output, files)
+
 
 def public_projection(pilot):
     """Allowlisted product facts; full operational evidence stays private."""
     def fields(obj, keys):
         return {k: obj[k] for k in keys.split() if k in obj}
     result = {
-        'associations': pilot['associations'],
+        'associations': [fields(a, 'id name sourceUrl checkedAt') for a in pilot['associations']],
         'clubs': [fields(c, 'id name associationId website sourceUrl checkedAt eligibilityNote') for c in pilot['clubs']],
         'venues': [fields(v, 'id name address suburb coordinates addressSourceUrl geocodingStatus gnafStatus') for v in pilot['venues']],
         'clubVenues': [fields(r, 'id clubId venueId activityType sourceUrl sourceDate checkedAt evidenceStatus evidenceId') for r in pilot['clubVenues']],
         'evidence': [fields(e, 'id kind clubId venueId sourceUrl sourceDate checkedAt status') for e in pilot['evidence']],
         'reviewItems': [],
-        'summary': {k: v for k, v in pilot['summary'].items() if k not in ('inputManifest', 'sourceFailures', 'pipelineSha256')},
+        'summary': {k: v for k, v in pilot['summary'].items() if k in SUMMARY_FIELDS},
     }
     for venue in result['venues']:
         if venue.get('coordinates'):
@@ -560,6 +574,7 @@ def public_projection(pilot):
                             'Historical training information' if item['status'] == 'historical' else
                             'Current regular training requires verification')
         result['reviewItems'].append(public)
+    check_public_projection(result)
     return result
 
 def validate(pilot):
@@ -584,12 +599,14 @@ def main():
     mode.add_argument('--offline', action='store_true')
     mode.add_argument('--refresh', action='store_true')
     parser.add_argument('--cache', type=Path, default=ROOT/'data/v2/private/cache')
-    parser.add_argument('--output', type=Path, default=ROOT/'public/data/v2')
+    parser.add_argument('--output', type=Path, help='Isolated acquisition output (default: project-private directory by Association)')
     parser.add_argument('--visual-reviews', type=Path, help='Project-private source-hash-bound verified visual extraction JSON')
     parser.add_argument('--gnaf-csv', type=Path)
     parser.add_argument('--gnaf-index', type=Path)
     parser.add_argument('--geocoding-verifications', type=Path, help='Versioned verified address/source records; no embedded coordinates')
     args = parser.parse_args()
+    if args.output is None:
+        args.output = ROOT / 'data/v2/private/acquisition' / args.association
     for p in [args.cache, args.output, args.gnaf_csv, args.gnaf_index, args.visual_reviews, args.geocoding_verifications]:
         if p and not p.resolve().is_relative_to(ROOT):
             parser.error('All inputs and outputs must remain inside this V2 worktree')

@@ -12,7 +12,8 @@ from urllib.parse import urljoin, urlsplit
 
 from discovery import Collector, SourceError, Links, main_content, within_club, regular_training_status, venue_candidates
 from geocoding import resolve
-from run_pipeline import ROOT, Page, stable, normalize, validate, public_projection, private_output_path, Geocoder
+from output_paths import acquisition_directory
+from run_pipeline import ROOT, EXPORT_NAMES, Page, stable, normalize, validate, public_projection, write_pilot_outputs, Geocoder
 
 DIRECTORY = 'https://northsidewizards.com/players/junior-club/junior-club-contacts/'
 ASSOCIATION = 'association-northside-wizards'
@@ -128,8 +129,7 @@ def venue_identity(name, record=None):
 
 
 def run(args):
-    if args.output.resolve() == (ROOT / 'public/data/v2').resolve():
-        raise ValueError('Northside requires an isolated --output; SWM exports are protected')
+    output = acquisition_directory(ROOT, args, EXPORT_NAMES)
     records = json.loads((args.geocoding_verifications or FACTS).read_text())['venues']
     if len({normalize(r['venueName']) for r in records}) != len(records):
         raise ValueError('Ambiguous reviewed physical venue identity')
@@ -235,9 +235,6 @@ def run(args):
              'directoryEntries': entries, 'sourceRegistry': registry, 'evidence': sorted(evidence.values(), key=lambda e: e['id']),
              'reviewItems': sorted(review.values(), key=lambda r: r['id']), 'summary': summary}
     validate(pilot)
-    private = private_output_path(args.output)
-    private.parent.mkdir(parents=True, exist_ok=True)
-    private.write_text(json.dumps(pilot, indent=2) + '\n')
     public = public_projection(pilot)
     public['directoryEntries'] = [{k: entry[k] for k in ('id', 'name', 'associationId', 'website', 'sourceUrl', 'checkedAt', 'entityType', 'status', 'eligibilityNote')}
                                   for entry in entries]
@@ -249,9 +246,5 @@ def run(args):
             target['directoryEntryId'] = source['directoryEntryId']
         if source['status'] in ('not_investigated', 'excluded_non_club'):
             target['reason'] = source['reason']
-    args.output.mkdir(parents=True, exist_ok=True)
-    for name, obj in [('pilot.json', public), ('summary.json', public['summary']), ('review.json', public['reviewItems']), ('venues.geojson', {'type': 'FeatureCollection', 'features': features})]:
-        temporary = args.output / (name + '.tmp')
-        temporary.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + '\n')
-        temporary.replace(args.output / name)
+    write_pilot_outputs(output, pilot, public, features)
     return public['summary']

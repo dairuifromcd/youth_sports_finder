@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -52,8 +53,9 @@ class PipelineTests(unittest.TestCase):
             venue['coordinates']=None
             return {'resolvedAddress':venue['address'],'sourceUrl':source['url']}
         with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
-            root=Path(temp); output=root/'public/data/v2'; output.mkdir(parents=True)
-            (output/'pilot.json').write_text(json.dumps({'venues':[{'id':original_id,'name':'Hibiscus Stadium','suburb':'Upper Mt Gravatt'}]}))
+            root=Path(temp); output=root/'acquisition'; baseline=root/'public/data/v2/pilot.json'
+            baseline.parent.mkdir(parents=True)
+            baseline.write_text(json.dumps({'venues':[{'id':original_id,'name':'Hibiscus Stadium','suburb':'Upper Mt Gravatt'}]}))
             config=root/'verification.json'; config.write_text(json.dumps({'version':1,'venues':[]}))
             args=SimpleNamespace(cache=root/'cache',output=output,offline=True,refresh=False,gnaf_csv=None,gnaf_index=None,geocoding_verifications=config)
             identities=[]
@@ -65,6 +67,41 @@ class PipelineTests(unittest.TestCase):
                     self.assertEqual(result['venues'][0]['suburb'],'Upper Mount Gravatt')
                     identities.append(result['clubVenues'][0]['id'])
             self.assertEqual(len(set(identities)),1)
+
+    def test_all_acquisition_adapters_refuse_formal_or_linked_paths(self):
+        from ipswich import run as run_ipswich
+        from northside import run as run_northside
+        with tempfile.TemporaryDirectory(dir=ROOT / 'data/v2/private') as temp:
+            root = Path(temp)
+            link = root / 'alias'
+            link.symlink_to(ROOT / 'public/data/v2')
+            protected = ROOT / 'data/v2/inputs'
+            for run in (p.run, run_ipswich, run_northside):
+                candidates = [ROOT / 'public/data/v2/combined', protected, protected.parent,
+                              protected.relative_to(Path.cwd()) if protected.is_relative_to(Path.cwd()) else protected,
+                              ROOT / 'PUBLIC/data/v2/combined', link / 'combined']
+                for candidate in candidates:
+                    with self.subTest(adapter=run.__module__, path=candidate), self.assertRaises(ValueError):
+                        run(SimpleNamespace(output=candidate))
+                with self.assertRaises(ValueError):
+                    run(SimpleNamespace(output=root / 'isolated', cache=protected))
+
+    def test_acquisition_never_writes_through_legacy_temp_links(self):
+        from output_paths import write_acquisition_files
+        with tempfile.TemporaryDirectory(dir=ROOT / 'data/v2/private') as temp:
+            path = Path(temp)
+            sentinel = path / 'protected.json'
+            sentinel.write_bytes(b'unchanged')
+            output = path / 'exports'
+            output.mkdir()
+            (output / 'pilot.json.tmp').symlink_to(sentinel)
+            os.link(sentinel, output / 'summary.json.tmp')
+            write_acquisition_files(output, {'pilot.json': b'new', 'summary.json': b'new'})
+            (output / 'review.json').symlink_to(sentinel)
+            with self.assertRaises(ValueError):
+                write_acquisition_files(output, {'review.json': b'unsafe'})
+            self.assertEqual((output / 'pilot.json').read_bytes(), b'new')
+            self.assertEqual(sentinel.read_bytes(), b'unchanged')
     def test_multiline_name_and_area_preserved(self):
         html = '<h2>AFFILIATED CLUBS</h2><p>Sunnybank Hills<br>Hurricanes</p><p>President: A</p><p>x@example.org</p><p>Cannons Southside (Calamvale area)</p><p>President: B</p><p>b@example.org</p><h2>FEES</h2>'
         clubs = p.extract_clubs(html, 'date')

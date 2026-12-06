@@ -142,7 +142,7 @@ class CombinedTests(unittest.TestCase):
                 for key in ('path', 'provenancePath'):
                     if item.get(key):
                         target = checkout / item[key]; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes((ROOT / item[key]).read_bytes())
-            config = checkout / 'associations.json'; config.write_bytes(combine.encoded(self.config))
+            config = checkout / 'associations.json'; config.write_bytes(combine.DEFAULT_CONFIG.read_bytes())
             with patch.object(combine, 'ROOT', checkout):
                 combine.generate(config, checkout / 'combined')
             actual = {p.name: p.read_bytes() for p in (checkout / 'combined').iterdir()}
@@ -155,6 +155,67 @@ class CombinedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'unrelated'):
                 combine.generate(output=out)
             self.assertEqual((out / 'important.txt').read_text(), 'keep')
+
+    def test_recursive_projection_rejects_extra_fields_and_invalid_types(self):
+        for fault in ('crs_key', 'crs_values', 'nested_summary', 'summary_values', 'bad_date'):
+            pilot = copy.deepcopy(self.all_pilots[0])
+            point = next(v['coordinates'] for v in pilot['venues'] if (v.get('coordinates') or {}).get('crsProvenance'))
+            if fault == 'crs_key':
+                point['crsProvenance']['unexpected'] = 'private'
+            elif fault == 'crs_values':
+                point['crsProvenance']['verificationSources'].append({'unexpected': 'private'})
+            elif fault == 'nested_summary':
+                next(iter(pilot['summary']['sourceCoverage'].values()))['unexpected'] = 1
+            elif fault == 'summary_values':
+                pilot['summary']['limitations'].append({'unexpected': 'private'})
+            elif fault == 'bad_date':
+                pilot['clubVenues'][0]['checkedAt'] = '2026-02-30T10:00:00+00:00'
+            with self.subTest(fault=fault), self.assertRaises(ValueError):
+                combine.validate(pilot)
+
+    def test_modified_snapshot_and_updated_pins_fail_closed(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'output') as folder:
+            checkout = Path(folder)
+            for item in self.config['inputs']:
+                for key in ('path', 'provenancePath'):
+                    if key in item:
+                        target = checkout / item[key]
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes((ROOT / item[key]).read_bytes())
+            approved = checkout / 'associations.json'
+            approved.write_bytes(combine.DEFAULT_CONFIG.read_bytes())
+            custom = checkout / 'custom.json'
+            output = checkout / 'isolated'
+            with patch.object(combine, 'ROOT', checkout):
+                combine.generate(approved, output)
+                before = {p.name: p.read_bytes() for p in output.iterdir()}
+                config = copy.deepcopy(self.config)
+                config['venueMatches'] = [{'canonicalVenueId': 'one', 'aliasVenueId': 'two'}]
+                custom.write_bytes(combine.encoded(config))
+                with self.assertRaisesRegex(ValueError, 'Unapproved combined configuration'):
+                    combine.generate(custom, output)
+                changed = self.config['inputs'][0]
+                snapshot = checkout / changed['path']
+                snapshot.write_bytes(snapshot.read_bytes() + b'\n')
+                with self.assertRaisesRegex(ValueError, 'Input checksum mismatch'):
+                    combine.generate(approved, output)
+                config = copy.deepcopy(self.config)
+                config['inputs'][0]['sha256'] = hashlib.sha256(snapshot.read_bytes()).hexdigest()
+                custom.write_bytes(combine.encoded(config))
+                with self.assertRaisesRegex(ValueError, 'Unapproved combined configuration'):
+                    combine.generate(custom, output)
+                self.assertEqual(before, {p.name: p.read_bytes() for p in output.iterdir()})
+
+    def test_combined_outputs_equal_committed_fixtures(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'output') as folder:
+            builds = [Path(folder) / name for name in ('first', 'second')]
+            for output in builds:
+                summary = combine.generate(output=output)
+                for name in ('pilot.json', 'review.json', 'summary.json', 'venues.geojson'):
+                    self.assertEqual((output / name).read_bytes(), (combine.OUTPUT / name).read_bytes())
+                keys = ('associationCount', 'clubCount', 'relationshipCount', 'confirmedRelationships',
+                        'uniqueTrainingVenues', 'mappedVenues', 'mapMarkerCount')
+                self.assertEqual(tuple(summary[k] for k in keys), (3, 24, 41, 21, 19, 16, 16))
 
     def test_swap_failure_restores_previous_snapshot(self):
         with tempfile.TemporaryDirectory(dir=ROOT / 'output') as folder:

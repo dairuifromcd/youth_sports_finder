@@ -28,6 +28,7 @@ Youth Sports Finder 是 **Community Basketball Club & Training Venue Locator**�
 
 ## User-facing Principles
 
+- Club 身份与 Association 关联已确认、青少年资格仍未知时，可列入可搜索目录，须明确标记“青少年资格尚未核实”，也不计为青少年资格已确认的 Club。Association 目录列名本身不足以接受训练关系或生成 Marker。青少年资格未解决的新训练候选保留在 Review Queue。
 - 展示 Club、训练场地、关系、来源/核查日期与坐标精度；提供官方信息及咨询链接。
 - 提醒用户：实际训练安排可能随球队或年龄组而异，请通过官方链接向 Club 咨询。
 - 不承诺实时训练安排或当前赛季已独立确认；准确表达历史、未知、待定位等限制。

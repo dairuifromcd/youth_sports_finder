@@ -6,10 +6,11 @@ and failed requests expire after seven days; `--refresh` bypasses that cache.
 `--offline` reuses original collection times and performs no HTTP requests.
 Explicit activity dates and current term/season govern confirmation; publication age over 30 days alone does not make a current schedule historical. Refresh before relying on changed arrangements.
 
-The frontend reads only `public/data/v2/pilot.json`; `venues.geojson`,
-`review.json`, and `summary.json` are derived alongside it. No raw pages, team
-lists, children’s names, or source datasets are exported. Static exports are for
-local review; this task does not authorize publication.
+The frontend reads `public/data/v2/combined/pilot.json`. The committed SWM
+projection at `public/data/v2/pilot.json` is a pinned input. New acquisition
+runs default to `data/v2/private/acquisition/<association>/`, where they write
+their local projections. No raw pages, team lists, children's names, or source
+datasets are exported. Publication requires separate authorization.
 
 The adapter parses the Association’s actual affiliated-club section. The eight
 expected names are only a coverage comparison. Reviewed discovery URLs and
@@ -171,11 +172,41 @@ asset. It contains no raw source bodies, personal contacts or schedules.
 
 Ordinary integration and frontend builds need no private source cache, G-NAF,
 network request or collection dependency. Python's standard library is sufficient
-for integration. Existing acquisition commands remain separate; do not change
-snapshot checksums automatically when acquisition results change. Review and
-validate new source facts first, then deliberately update the sanitized snapshot
-and its provenance/checksum. Checked dates remain original source-check dates;
-rebuilding does not make the evidence newer.
+for integration. The reviewed manifest's SHA-256 is fixed in the combiner, so
+a changed checksum, pipeline version, or `venueMatches` cannot authorize a new
+input. For a byte check, rebuild to a project-local isolated directory with
+`--output`. The three approved snapshots retain their original evidence formats
+and checked dates.
+
+### Offline shadow Claim Gate
+
+Run the gate from the project root:
+
+```sh
+python3 -B scripts/v2/claim_gate.py --claims PATH --evidence PATH --evaluation-date YYYY-MM-DD
+```
+
+It assesses new ordinary-training candidates against a separately curated
+evidence manifest and the referenced local source bytes. Use an explicit
+evaluation date when repeating a batch. The default prints the shadow decisions
+without writing a ledger. Add `--write-ledger` to reuse and persist decision
+records in `data/v2/private/claim-gate/`. All three results are private workflow
+states. Even `would_accept` does not update an input snapshot, the combined
+exports, or the map.
+
+Keep the evidence manifest under independent operator control. Record affiliation,
+junior eligibility and the Club–Venue training relationship separately. A single
+official source can support each where the corresponding context does. Source
+hashes and spans make the evidence reviewable. They cannot establish the meaning
+of any arbitrary excerpt on their own. Unknown junior eligibility stays in review
+for a new training claim. Address and coordinate verification stay in their
+separate workflow.
+
+Preserve each reviewed Evidence Manifest and the exact source versions it
+references in controlled storage. The Decision Ledger records fingerprints such
+as `evidenceVersion` and the associated decision. Reconstructing historical
+evidence requires the retained manifest and source bytes. P4 will address source
+versioning and historical traceability.
 
 The generator validates input schemas, IDs, references, classification and
 coordinate attribution before generating a complete deterministic four-file

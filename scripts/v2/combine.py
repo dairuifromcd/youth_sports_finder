@@ -5,6 +5,7 @@ configuration; equal names or coordinates never establish physical identity.
 """
 import argparse
 import copy
+from datetime import date, datetime
 import hashlib
 import json
 import math
@@ -14,10 +15,14 @@ import re
 import shutil
 import tempfile
 from urllib.parse import urlsplit
+from output_paths import CLAIM_GATE, COMBINED, INPUTS, PRIVATE_RUNS, PUBLIC, isolated_path, local_path, overlaps
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / 'data/v2/inputs/associations.json'
-OUTPUT = ROOT / 'public/data/v2/combined'
+OUTPUT = ROOT / COMBINED
+# This reviewed manifest binds all three exact snapshot versions, hashes and
+# provenance, as well as the approved (currently empty) venueMatches list.
+APPROVED_CONFIG_SHA256 = '36f2ab0541c6ef440f62c46651f0008c6b2652b5d02fc28de7421718092d9e72'
 GROUPS = ('associations', 'clubs', 'venues', 'clubVenues', 'evidence', 'reviewItems', 'directoryEntries')
 FIELDS = {
     'associations': 'id name sourceUrl checkedAt',
@@ -36,8 +41,174 @@ def encoded(value):
 
 
 def url(value):
-    if not isinstance(value, str) or urlsplit(value).scheme not in ('https', 'http') or not urlsplit(value).netloc:
+    if not isinstance(value, str) or any(c.isspace() for c in value):
         raise ValueError('Invalid public source URL')
+    parsed = urlsplit(value)
+    if parsed.scheme not in ('https', 'http') or not parsed.hostname or parsed.username is not None:
+        raise ValueError('Invalid public source URL')
+    # Reading an explicitly supplied port also verifies its syntax and range.
+    if ':' in parsed.netloc and parsed.port is not None and parsed.port == 0:
+        raise ValueError('Invalid public source URL')
+
+
+def checked_date(value):
+    if isinstance(value, str):
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+            date.fromisoformat(value)
+            return
+        if 'T' in value and datetime.fromisoformat(value).utcoffset() is not None:
+            return
+    raise ValueError('Invalid public checked date')
+
+
+def number(value):
+    return type(value) is int or type(value) is float and math.isfinite(value)
+
+
+def integers(value, keys):
+    if (not isinstance(value, dict) or value.keys() - keys
+            or any(type(count) is not int or count < 0 for count in value.values())):
+        raise ValueError('Invalid public counter fields')
+
+
+def strings(value):
+    return isinstance(value, list) and all(isinstance(item, str) for item in value)
+
+
+CRS_FIELDS = {'plsDeclaredCrs', 'verifiedRawCrs', 'outputCrs', 'method', 'originalCoordinates',
+              'qscfAddressId', 'verificationSources'}
+SOURCE_KINDS = {'html', 'facebook', 'pdf', 'image'}
+SUMMARY_COUNTS = set(('associationCount clubCount clubsAttempted clubsWithConfirmedTraining uniqueTrainingVenues '
+                      'gnafMatchedVenues verifiedFallbackCoordinates officialCampusCoordinates plsCoordinates '
+                      'officialSportsCoordinates openGeospatialCoordinates confirmedRelationships mappedVenues '
+                      'reviewQueueItems directoryEntryCount excludedEntries historicalRelationships '
+                      'candidateRelationships venueRecords venueEntities relationshipCount mapMarkerCount').split())
+SUMMARY_DATES = {'checkedAt', 'runAt', 'evaluationDate'}
+SUMMARY_TEXT = {'pipelineVersion', 'coordinateAttribution', 'gnafStatus', 'inputVersion'}
+SUMMARY_LISTS = {'baselineMissing', 'baselineAdditional', 'limitations'}
+SUMMARY_FIELDS = SUMMARY_COUNTS | SUMMARY_TEXT | SUMMARY_DATES | SUMMARY_LISTS | {
+    'offline', 'sourceCoverage', 'visualReviewedSources', 'processedSources',
+    'identityConflicts', 'venueMatches', 'perAssociation',
+}
+MATCH_FIELDS = {'canonicalVenueId', 'aliasVenueId', 'sourceUrl', 'checkedAt'}
+NULLABLE_ROW_FIELDS = {'website', 'eligibilityNote', 'sourceDate', 'venueId'}
+
+
+def check_coordinates(point):
+    if point is None:
+        return
+    if not isinstance(point, dict) or point.keys() - set(FIELDS['coordinates'].split()):
+        raise ValueError('Unexpected coordinate schema')
+    for key, value in point.items():
+        if key in ('longitude', 'latitude', 'matchConfidence'):
+            valid = number(value)
+        elif key == 'crsProvenance':
+            if not isinstance(value, dict) or value.keys() != CRS_FIELDS:
+                raise ValueError('Unexpected CRS provenance schema')
+            if value['plsDeclaredCrs'] is not None and not isinstance(value['plsDeclaredCrs'], str):
+                raise ValueError('Invalid declared CRS')
+            for label in ('verifiedRawCrs', 'outputCrs', 'method'):
+                if not isinstance(value[label], str):
+                    raise ValueError('Invalid CRS provenance value')
+            original = value['originalCoordinates']
+            if not isinstance(original, list) or len(original) != 2 or not all(map(number, original)):
+                raise ValueError('Invalid CRS original coordinates')
+            if type(value['qscfAddressId']) is not int or not strings(value['verificationSources']):
+                raise ValueError('Invalid CRS address or source references')
+            for source in value['verificationSources']:
+                url(source)
+            continue
+        else:
+            valid = isinstance(value, str) or key == 'dataCurrency' and value is None
+        if not valid:
+            raise ValueError('Invalid coordinate field: ' + key)
+        if key == 'checkedAt':
+            checked_date(value)
+        if key in ('sourceUrl', 'licenceUrl'):
+            url(value)
+
+
+def check_public_row(group, row):
+    if not isinstance(row, dict) or row.keys() - set(FIELDS[group].split()):
+        raise ValueError('Unexpected public fields in ' + group)
+    for key, value in row.items():
+        if key == 'coordinates':
+            check_coordinates(value)
+        elif value is None and key in NULLABLE_ROW_FIELDS:
+            continue
+        elif not isinstance(value, str):
+            raise ValueError('Invalid public value in ' + group)
+        elif key == 'checkedAt':
+            checked_date(value)
+        elif key in ('sourceUrl', 'addressSourceUrl', 'website') and value:
+            url(value)
+
+
+def check_summary(summary, club_ids):
+    if not isinstance(summary, dict) or summary.keys() - SUMMARY_FIELDS:
+        raise ValueError('Unexpected public summary fields')
+    integers({k: summary[k] for k in summary.keys() & SUMMARY_COUNTS}, SUMMARY_COUNTS)
+    for key in summary.keys() & SUMMARY_DATES:
+        checked_date(summary[key])
+    for key in summary.keys() & SUMMARY_TEXT:
+        if not isinstance(summary[key], str):
+            raise ValueError('Invalid public summary text')
+    for key in summary.keys() & SUMMARY_LISTS:
+        if not strings(summary[key]):
+            raise ValueError('Invalid public summary list')
+    if 'offline' in summary and type(summary['offline']) is not bool:
+        raise ValueError('Invalid public offline flag')
+    for key in summary.keys() & {'visualReviewedSources', 'processedSources'}:
+        integers(summary[key], SOURCE_KINDS)
+    if 'sourceCoverage' in summary:
+        coverage = summary['sourceCoverage']
+        if not isinstance(coverage, dict) or coverage.keys() - club_ids:
+            raise ValueError('Unexpected Club in public source coverage')
+        for counts in coverage.values():
+            integers(counts, SOURCE_KINDS)
+    for key in summary.keys() & {'identityConflicts', 'venueMatches', 'perAssociation'}:
+        if not isinstance(summary[key], list):
+            raise ValueError('Invalid public integration summary list')
+        for record in summary[key]:
+            if not isinstance(record, dict):
+                raise ValueError('Invalid public integration summary record')
+            if key == 'identityConflicts':
+                if (record.keys() != {'venueIds', 'status', 'reason'} or not strings(record['venueIds'])
+                        or any(not isinstance(record[name], str) for name in ('status', 'reason'))):
+                    raise ValueError('Invalid public identity conflict')
+            elif key == 'venueMatches':
+                entities = {'canonicalVenue', 'aliasVenue'}
+                if record.keys() != MATCH_FIELDS | entities:
+                    raise ValueError('Invalid public venue match')
+                check_match({field: record[field] for field in MATCH_FIELDS})
+                for entity in entities:
+                    check_public_row('venues', record[entity])
+            else:
+                counts = {'clubCount', 'confirmedRelationships', 'mappedVenues'}
+                if record.keys() != counts | {'associationId'} or not isinstance(record['associationId'], str):
+                    raise ValueError('Invalid public Association summary')
+                integers({field: record[field] for field in counts}, counts)
+
+
+def check_match(match):
+    if (not isinstance(match, dict) or match.keys() != MATCH_FIELDS
+            or any(not isinstance(value, str) or not value for value in match.values())):
+        raise ValueError('Unexpected reviewed match metadata')
+    url(match['sourceUrl'])
+    checked_date(match['checkedAt'])
+
+
+def check_public_projection(pilot):
+    """Check the recursive published shape separately from relationship admission."""
+    if not isinstance(pilot, dict) or pilot.keys() - (set(GROUPS) | {'summary'}):
+        raise ValueError('Unexpected public snapshot fields')
+    for group in GROUPS:
+        rows = pilot.get(group, [] if group == 'directoryEntries' else None)
+        if not isinstance(rows, list):
+            raise ValueError('Missing snapshot group: ' + group)
+        for row in rows:
+            check_public_row(group, row)
+    check_summary(pilot.get('summary'), {row['id'] for row in pilot['clubs'] if 'id' in row})
 
 
 def norm(value):
@@ -48,12 +219,10 @@ def active(relation):
     return relation['activityType'] == 'regular_team_training' and relation['evidenceStatus'] == 'confirmed_regular'
 
 
-def validate(pilot, strict=True):
+def validate(pilot):
     """Validate current projection, references and coordinate attribution, not counts."""
-    if not isinstance(pilot, dict) or not isinstance(pilot.get('summary'), dict):
-        raise ValueError('Invalid snapshot schema')
-    if not isinstance(pilot['summary'].get('checkedAt'), str):
-        raise ValueError('Missing snapshot checked date')
+    check_public_projection(pilot)
+    checked_date(pilot['summary'].get('checkedAt'))
     ids = {}
     for group in GROUPS:
         rows = pilot.get(group, [] if group == 'directoryEntries' else None)
@@ -66,11 +235,6 @@ def validate(pilot, strict=True):
             if row['id'] in ids[group]:
                 raise ValueError('Duplicate IDs in ' + group)
             ids[group].add(row['id'])
-            if strict and set(row) - set(FIELDS[group].split()):
-                raise ValueError('Unexpected public fields in ' + group)
-            for key in ('sourceUrl', 'addressSourceUrl', 'website'):
-                if row.get(key):
-                    url(row[key])
             if group in ('clubs', 'associations', 'venues') and not row.get('name'):
                 raise ValueError('Missing entity name')
             if group in ('clubs', 'associations', 'clubVenues'):
@@ -100,36 +264,31 @@ def validate(pilot, strict=True):
         point = venue.get('coordinates')
         if point is None:
             continue
-        if not isinstance(point, dict) or set(point) - set(FIELDS['coordinates'].split()):
-            raise ValueError('Unexpected coordinate schema')
         lng, lat = point.get('longitude'), point.get('latitude')
-        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in (lng, lat)) or not (138 <= lng <= 154 and -29.2 <= lat <= -9):
+        if not all(map(number, (lng, lat))) or not (138 <= lng <= 154 and -29.2 <= lat <= -9):
             raise ValueError('Invalid coordinates')
         for key in ('precision', 'source', 'sourceUrl', 'attribution', 'licence', 'licenceUrl', 'checkedAt'):
             if not point.get(key):
                 raise ValueError('Missing coordinate provenance: ' + key)
         if point['precision'] not in ('school_campus', 'property', 'basketball_hall'):
             raise ValueError('Unsupported coordinate precision')
-        url(point['sourceUrl'])
-        url(point['licenceUrl'])
 
 
 def load_inputs(config_path=DEFAULT_CONFIG):
-    config = json.loads(Path(config_path).read_text())
+    config_body = local_path(ROOT, config_path).read_bytes()
+    if hashlib.sha256(config_body).hexdigest() != APPROVED_CONFIG_SHA256:
+        raise ValueError('Unapproved combined configuration')
+    config = json.loads(config_body)
     if config.get('schemaVersion') != 1 or not config.get('inputs'):
         raise ValueError('Unsupported or empty input configuration')
     pilots = []
     for item in config['inputs']:
-        path = (ROOT / item['path']).resolve()
-        if not path.is_relative_to(ROOT):
-            raise ValueError('Inputs must remain project-local')
+        path = local_path(ROOT, ROOT / item['path'])
         body = path.read_bytes()
         if hashlib.sha256(body).hexdigest() != item['sha256']:
             raise ValueError('Input checksum mismatch: ' + item['path'])
         if item.get('provenancePath'):
-            provenance_path = (ROOT / item['provenancePath']).resolve()
-            if not provenance_path.is_relative_to(ROOT):
-                raise ValueError('Provenance must remain project-local')
+            provenance_path = local_path(ROOT, ROOT / item['provenancePath'])
             provenance_body = provenance_path.read_bytes()
             provenance = json.loads(provenance_body)
             if hashlib.sha256(provenance_body).hexdigest() != item.get('provenanceSha256') or provenance.get('snapshotSha256') != item['sha256'] or provenance.get('baselineCommit') != item['baselineCommit'] or provenance.get('pipelineVersion') != item['pipelineVersion'] or provenance.get('checkedAt') != item['checkedAt']:
@@ -167,8 +326,7 @@ def combine(pilots, venue_matches=()):
     aliases = {}
     decisions = []
     for match in venue_matches:
-        if not isinstance(match, dict) or set(match) != {'canonicalVenueId', 'aliasVenueId', 'sourceUrl', 'checkedAt'}:
-            raise ValueError('Unexpected reviewed match metadata')
+        check_match(match)
         canonical, alias = match['canonicalVenueId'], match['aliasVenueId']
         if canonical == alias or canonical not in venues or alias not in venues or alias in aliases or canonical in aliases or alias in aliases.values():
             raise ValueError('Invalid or ambiguous reviewed venue match')
@@ -178,7 +336,6 @@ def combine(pilots, venue_matches=()):
             raise ValueError('Reviewed match conflicts with physical identity/address')
         if not a.get('addressSourceUrl') or not b.get('addressSourceUrl') or not match.get('checkedAt'):
             raise ValueError('Missing reviewed identity evidence')
-        url(match.get('sourceUrl'))
         if a.get('coordinates') != b.get('coordinates'):
             raise ValueError('Reviewed match has conflicting coordinate provenance')
         aliases[alias] = canonical
@@ -231,12 +388,11 @@ def combine(pilots, venue_matches=()):
 def generate(config_path=DEFAULT_CONFIG, output=OUTPUT):
     config, pilots = load_inputs(config_path)
     outputs = combine(pilots, config.get('venueMatches', []))
-    requested_output = Path(output)
-    if requested_output.is_symlink() or any(parent.is_symlink() for parent in requested_output.absolute().parents):
-        raise ValueError('Output symlinks are not supported')
-    output = requested_output.resolve()
-    if not output.is_relative_to(ROOT) or output == ROOT or any((ROOT / item['path']).resolve().is_relative_to(output) for item in config['inputs']):
-        raise ValueError('Output must be isolated from source inputs')
+    output = local_path(ROOT, output)
+    if output != ROOT / COMBINED:
+        isolated_path(ROOT, output, (INPUTS, PUBLIC, PRIVATE_RUNS, CLAIM_GATE, '.git'))
+    if overlaps(output, local_path(ROOT, config_path)):
+        raise ValueError('Output must be isolated from source configuration')
     if output.exists() and (not output.is_dir() or any(p.is_symlink() or not p.is_file() or p.name not in outputs for p in output.iterdir())):
         raise ValueError('Output contains unrelated files; refusing replacement')
     output.parent.mkdir(parents=True, exist_ok=True)

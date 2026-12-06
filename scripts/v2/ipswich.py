@@ -8,7 +8,8 @@ from urllib.parse import urljoin, urlsplit
 
 from discovery import Collector, Links, SourceError, regular_training_status
 from geocoding import resolve
-from run_pipeline import ROOT, Page, stable, normalize, Geocoder, public_projection, private_output_path
+from output_paths import acquisition_directory
+from run_pipeline import ROOT, EXPORT_NAMES, Page, stable, normalize, Geocoder, public_projection, write_pilot_outputs
 from combine import validate, encoded
 
 DIRECTORY = 'https://ipswichbasketball.com.au/our-clubs'
@@ -106,8 +107,7 @@ class Fetch:
 
 
 def run(args):
-    if args.output.resolve().is_relative_to((ROOT/'public').resolve()):
-        raise ValueError('Ipswich acquisition requires an isolated non-public --output')
+    output = acquisition_directory(ROOT, args, EXPORT_NAMES)
     records = json.loads((args.geocoding_verifications or FACTS).read_text())['venues']
     fetch = Fetch(args, records)
     directory, bq = fetch.read(DIRECTORY), fetch.read(BQ)
@@ -164,14 +164,11 @@ def run(args):
         'limitations':['Undated official Club training fields do not independently confirm the current season.','Campus points do not identify hall entrances.','Three Clubs have unresolved junior eligibility; their venue fields remain candidates.']}
     pilot={'associations':[{'id':ASSOCIATION,'name':'Ipswich Basketball Association','sourceUrl':DIRECTORY,'checkedAt':directory['checkedAt']}],
         'clubs':clubs,'venues':list(venues.values()),'clubVenues':relations,'evidence':evidence,'reviewItems':reviews,'summary':summary}
-    private=private_output_path(args.output);private.parent.mkdir(parents=True,exist_ok=True);private.write_bytes(encoded(pilot))
     public=public_projection(pilot)
     public['directoryEntries']=[{k:e[k] for k in ('id','name','associationId','website','sourceUrl','checkedAt','entityType','status','eligibilityNote')} for e in entries]
     for e,c in zip(entries,public['clubs']):c['trainingInvestigationStatus']=e['status'] if e['entityType']=='club' else 'unresolved'
     validate(public)
     features=[{'type':'Feature','id':v['id'],'geometry':{'type':'Point','coordinates':[v['coordinates']['longitude'],v['coordinates']['latitude']]},
         'properties':{'venueId':v['id'],'name':v['name'],'address':v['address'],'clubIds':[r['clubId'] for r in relations if r['venueId']==v['id'] and r['evidenceStatus']=='confirmed_regular'],**v['coordinates']}} for v in public['venues'] if v['coordinates']]
-    args.output.mkdir(parents=True,exist_ok=True)
-    for name,obj in [('pilot.json',public),('summary.json',public['summary']),('review.json',public['reviewItems']),('venues.geojson',{'type':'FeatureCollection','features':features})]:
-        temporary=args.output/(name+'.tmp');temporary.write_bytes(encoded(obj));temporary.replace(args.output/name)
+    write_pilot_outputs(output, pilot, public, features, encoded)
     return public['summary']
