@@ -264,6 +264,32 @@
     {
       "geometry": {
         "coordinates": [
+          152.96254,
+          -27.39578
+        ],
+        "type": "Point"
+      },
+      "id": "venue-62e03913011b957e",
+      "properties": {
+        "address": "135A Olearia Street West, Everton Hills QLD 4053",
+        "attribution": "© OpenStreetMap contributors. ODbL 1.0. Approximate shared facility point.",
+        "clubIds": [
+          "club-brisbane-north-brisbane-dragons"
+        ],
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "name": "PCYC Hills District",
+        "precision": "property",
+        "source": "OpenStreetMap Arana United Futsal Club point at Hills District PCYC",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/N9297869451",
+        "venueId": "venue-62e03913011b957e"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           153.0726697522462,
           -27.552877065672945
         ],
@@ -311,6 +337,32 @@
         "sourceType": "official_school_campus",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%275554%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
         "venueId": "venue-6eddd3cb5691096f"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.9337980540677,
+          -27.405706433534196
+        ],
+        "type": "Point"
+      },
+      "id": "venue-8266fe8cdd197c0b",
+      "properties": {
+        "address": "26 McGinn Road, Ferny Grove QLD 4055",
+        "attribution": "© State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point.",
+        "clubIds": [
+          "club-brisbane-north-brisbane-dragons"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "name": "Ferny Grove State High School – Sports & Performance Centre",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272148%27&outFields=centre_code%2Ccentre_name%2Cdata_currency&f=json&outSR=4326",
+        "venueId": "venue-8266fe8cdd197c0b"
       },
       "type": "Feature"
     },

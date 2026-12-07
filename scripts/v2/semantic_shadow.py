@@ -96,6 +96,43 @@ def citation(source, quote):
             "checkedAt": source["checkedAt"], "span": [start, start + len(quote.encode())]}
 
 
+def collapse_whitespace(value):
+    return " ".join(value.split())
+
+
+def proposal_citation(source, quote):
+    """Recover one whitespace-equivalent model quote within the exact source excerpt."""
+    if not source or not source["bodyRead"] or not isinstance(quote, str) or not quote.strip():
+        return None
+    excerpt = source.get("excerpt")
+    if not isinstance(excerpt, str):
+        return None
+    body = source["body"]
+    excerpt_start = body.find(excerpt)
+    if excerpt_start < 0 or body.find(excerpt, excerpt_start + 1) >= 0:
+        return None
+    excerpt_end = excerpt_start + len(excerpt)
+    # Lookahead detects overlapping matches. Capture offsets point into the original body.
+    pattern = r"\s+".join(re.escape(part) for part in quote.split())
+    matches = re.finditer(f"(?=({pattern}))", body)
+    match = next(matches, None)
+    if match is None or next(matches, None) is not None:
+        return None
+    start, end = match.span(1)
+    if start < excerpt_start or end > excerpt_end:
+        return None
+    byte_start = len(body[:start].encode())
+    return {"sourceId": source["id"], "sourceUrl": source["url"], "sourceSha256": source["sha256"],
+            "checkedAt": source["checkedAt"], "span": [byte_start, byte_start + len(body[start:end].encode())]}
+
+
+def proposal_source(sources, value):
+    if value in sources:
+        return sources[value]
+    matches = [source for source in sources.values() if source.get("url") == value]
+    return matches[0] if len(matches) == 1 else None
+
+
 class LinkFragment(HTMLParser):
     """Read literal hrefs from a locally scoped source fragment."""
     def __init__(self, fragment, base):
@@ -244,11 +281,11 @@ def evaluate(case, review, date, evidence, evidence_dir, settings=api.Settings()
             else:
                 invalid.append(decision(kind, "reject", "unbound_url"))
             continue
-        source = sources.get(row["source"], {})
-        excerpt = source.get("excerpt")
-        cited = citation(source, row["quote"]) if excerpt and row["quote"] and row["quote"] in excerpt else None
+        source = proposal_source(sources, row["source"])
+        excerpt = source.get("excerpt") if source else None
+        cited = proposal_citation(source, row["quote"]) if source and excerpt and row["quote"] else None
         if cited is None and not (kind == "eligibility" and row["status"] == "unknown"
-                                  and row["quote"] is None and row["source"] in sources):
+                                  and row["quote"] is None and source):
             invalid.append(decision(kind, "reject", "unbound_quote"))
             if kind in ("conflict", "identity", "eligibility", "training"):
                 conflicts.update((kind,) if kind != "conflict" else ("identity", "entry", "eligibility", "training"))
@@ -256,7 +293,7 @@ def evaluate(case, review, date, evidence, evidence_dir, settings=api.Settings()
         if kind == "conflict":
             conflicts.add(row["affects"])
             continue
-        facts[kind].append({**row, "evidence": cited})
+        facts[kind].append({**row, "source": source["id"], "evidence": cited})
 
     directory = review.get("directory", {})
     indexed_source = sources.get(directory.get("source"))
@@ -393,14 +430,19 @@ def training(rows, reviews, club, junior, identity_clear, evidence, evidence_dir
         fields["candidateHash"] = stamp
         end = claim_gate._parse_date(row["endsOn"])
         refs = [ref for ref in reviews if ref.get("candidateHash") == stamp]
+        normalized_quote = collapse_whitespace(row["quote"])
+        venue = collapse_whitespace(row["venue"])
+        address = collapse_whitespace(row["address"]) if row["address"] is not None else None
         if row["subject"] == "other":
             result, reason = "reject", "training_wrong_subject"
         elif row["activity"] in {"representative", "game", "camp", "skills"}:
             result, reason = "reject", "training_out_of_scope"
         elif row["relationship"] in {"historical", "discontinued"} or end is not None and end < date:
             result, reason = "reject", "training_inactive"
-        elif (row["venue"] not in row["quote"] or (row["address"] is not None and row["address"] not in row["quote"])
-              or (row["endsOn"] is not None and (end is None or row["endsOn"] not in row["quote"]))):
+        elif (not venue or venue not in normalized_quote
+              or (address is not None and (not address or address not in normalized_quote))
+              or (row["endsOn"] is not None
+                  and (end is None or collapse_whitespace(row["endsOn"]) not in normalized_quote))):
             result, reason = "reject", "training_unbound_field"
         elif (not identity_clear or row["subject"] != "target" or row["activity"] != "regular"
               or row["relationship"] != "active" or label_identity(row["venue"]) in conflicts):

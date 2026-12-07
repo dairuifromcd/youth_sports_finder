@@ -1,5 +1,5 @@
 {
-  "approvalVersion": 4,
+  "approvalVersion": 5,
   "inputs": [
     {
       "associationId": "association-swm-pirates",
@@ -43,13 +43,13 @@
     },
     {
       "associationId": "association-brisbane-basketball",
-      "baselineCommit": "504468826eda6405f8d1db92ebfb927d5f9075cc",
+      "baselineCommit": "12b1d2cb0730f2177a299ca3c9d0f03cc8fe566e",
       "checkedAt": "2026-12-07",
-      "path": "data/v2/inputs/brisbane-basketball.json",
-      "pipelineVersion": "brisbane-integration-1",
-      "provenancePath": "data/v2/inputs/brisbane-provenance.json",
-      "provenanceSha256": "c2d4f756eb07ed63fb748306763754a96e19636f2f1133a15d99f0b06175cdc0",
-      "sha256": "64945aacba37d032b3b8faecee7bfcc24f9e940124b5af1cac9a1f0a9ee1d868"
+      "path": "data/v2/inputs/brisbane-training-coverage.json",
+      "pipelineVersion": "brisbane-training-coverage-1",
+      "provenancePath": "data/v2/inputs/brisbane-training-coverage-provenance.json",
+      "provenanceSha256": "ea1571efbf37a101dbc7ad495c0ecb215c7257e73c0c7f08efa52bc89e9e28fc",
+      "sha256": "69fbfd21dd6d3cabc8ba26468c595a6ad40c15784c0debf7840c535892321361"
     }
   ],
   "schemaVersion": 1,

@@ -244,7 +244,7 @@ class CombinedTests(unittest.TestCase):
                     self.assertEqual((output / name).read_bytes(), (combine.OUTPUT / name).read_bytes())
                 keys = ('associationCount', 'clubCount', 'relationshipCount', 'confirmedRelationships',
                         'uniqueTrainingVenues', 'mappedVenues', 'mapMarkerCount')
-                self.assertEqual(tuple(summary[k] for k in keys), (5, 51, 69, 49, 41, 41, 41))
+                self.assertEqual(tuple(summary[k] for k in keys), (5, 51, 71, 51, 43, 43, 43))
 
     def test_swap_failure_restores_previous_snapshot(self):
         with tempfile.TemporaryDirectory(dir=ROOT / 'output') as folder:

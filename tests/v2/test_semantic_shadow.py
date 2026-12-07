@@ -121,6 +121,105 @@ class SemanticShadowTests(unittest.TestCase):
         self.assertNotIn("tools", base)
         self.assertEqual(json.loads(base["messages"][1]["content"]), context)
 
+    def test_model_source_url_binds_unique_source_and_keeps_canonical_id(self):
+        text = "Reed Kites are affiliated."
+        self.excerpt(text)
+        row = self.assess([{
+            "kind": "identity", "source": self.case["sources"][0]["url"],
+            "quote": "Reed  Kites are affiliated.", "name": "Reed Kites",
+            "aliases": [], "affiliation": "affiliated",
+        }])
+        candidate = row["directory"]["candidates"][0]
+        self.assertEqual(candidate["source"], "official")
+        self.assertEqual(candidate["evidence"]["sourceId"], "official")
+        self.assertEqual(candidate["evidence"]["sourceUrl"], self.case["sources"][0]["url"])
+
+    def test_model_source_url_fails_closed_when_ambiguous_or_unknown(self):
+        text = "Reed Kites are affiliated."
+        self.excerpt(text)
+        source_url = self.case["sources"][0]["url"]
+        self.case["sources"].append({**self.case["sources"][0], "id": "mirror"})
+        claim = {
+            "kind": "identity", "source": source_url, "quote": text,
+            "name": "Reed Kites", "aliases": [], "affiliation": "affiliated",
+        }
+        row = self.assess([claim])
+        self.assertEqual(row["invalid"][0]["reason"], "unbound_quote")
+        row = self.assess([{**claim, "source": "https://unknown.example.test/source"}])
+        self.assertEqual(row["invalid"][0]["reason"], "unbound_quote")
+
+    def test_model_quote_recovers_original_utf8_span_and_source_hash(self):
+        prefix = "简介\n"
+        original = "Players\u00a0must\n\tbe 12  years old."
+        self.excerpt(prefix + original)
+        row = self.assess([eligibility("Players must be 12 years old.", minimumAge=12)])
+        candidate = row["junior"]["candidates"][0]
+        evidence = candidate["evidence"]
+        source_row = self.case["sources"][0]
+        body = source_row["body"].encode()
+        self.assertEqual(body[evidence["span"][0]:evidence["span"][1]].decode(), original)
+        self.assertEqual(evidence["span"][0], len((self.heading + self.anchor + prefix).encode()))
+        self.assertEqual(evidence["sourceSha256"], source_row["sha256"])
+
+    def test_model_quote_must_recover_inside_excerpt(self):
+        quote = "Reed Kites are affiliated."
+        self.excerpt("Directory review is pending.")
+        row = self.assess([{
+            "kind": "identity", "source": "official", "quote": quote,
+            "name": "Reed Kites", "aliases": [], "affiliation": "affiliated",
+        }])
+        self.assertEqual(row["invalid"][0]["reason"], "unbound_quote")
+        self.assertEqual(row["directory"]["candidates"], [])
+
+    def test_model_quote_rejects_ambiguity_even_when_one_match_is_exact(self):
+        quote = "Reed Kites are affiliated."
+        self.excerpt(quote + " Reed\u00a0Kites are affiliated.")
+        row = self.assess([{
+            "kind": "identity", "source": "official", "quote": quote,
+            "name": "Reed Kites", "aliases": [], "affiliation": "affiliated",
+        }])
+        self.assertEqual(row["invalid"][0]["reason"], "unbound_quote")
+
+    def test_model_quote_rejects_non_whitespace_content_change(self):
+        self.excerpt("Reed Kites are affiliated.")
+        row = self.assess([{
+            "kind": "identity", "source": "official", "quote": "Reed Kites are not affiliated.",
+            "name": "Reed Kites", "aliases": [], "affiliation": "affiliated",
+        }])
+        self.assertEqual(row["invalid"][0]["reason"], "unbound_quote")
+
+    def test_recovered_training_quote_still_requires_independent_review(self):
+        age_quote = "Players must be 12 years old."
+        original_training = "Teams\u00a0train at Jetty  Hall."
+        self.excerpt(age_quote + " " + original_training)
+        age = eligibility(age_quote, minimumAge=12)
+        age_row = self.assess([age])
+        self.review["confirmedEligibility"] = [age_row["junior"]["candidates"][0]["candidateHash"]]
+        row = self.assess([age, training("Teams train at Jetty Hall.", "Jetty  Hall")])
+        self.assertEqual(row["training"][0]["reason"], "training_independent_manifest_required")
+        self.assertEqual(row["training"][0]["evidence"]["sourceSha256"], self.case["sources"][0]["sha256"])
+
+    def test_whitespace_only_training_fields_are_unbound(self):
+        text = "Teams train at Jetty Hall."
+        self.excerpt(text)
+        for claim in (training(text, "  "), training(text, "Jetty Hall", address="\t")):
+            with self.subTest(claim=claim):
+                self.assertEqual(self.assess([claim])["training"][0]["reason"], "training_unbound_field")
+
+    def test_independent_reviews_links_and_excerpts_remain_exact_only(self):
+        self.review["directory"]["quote"] = self.heading.replace("Reed Kites", "Reed\u00a0Kites")
+        row = self.assess()
+        self.assertEqual(row["directory"]["reason"], "directory_unconfirmed")
+
+        self.case["sources"][0]["excerpt"] = self.heading.replace("Reed Kites", "Reed\u00a0Kites")
+        with self.assertRaisesRegex(ValueError, "excerpt_integrity"):
+            shadow.load_case(self.case, DATE)
+
+        self.case["sources"][0]["excerpt"] = None
+        self.case["links"][0]["quote"] = self.anchor.replace("<a href", "<a  href")
+        _, _, observations = shadow.load_case(self.case, DATE)
+        self.assertEqual(observations, {})
+
 
 if __name__ == "__main__":
     unittest.main()

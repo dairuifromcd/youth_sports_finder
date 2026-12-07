@@ -96,7 +96,7 @@ test('combined real directory filters five associations and composes search with
   const pilot = parsePilot(JSON.parse(readFileSync(new URL('../public/data/v2/combined/pilot.json', import.meta.url), 'utf8')))
   assert.equal(pilot.associations.length, 5)
   assert.equal(pilot.clubs.length, 51)
-  assert.equal(trainingLocations(pilot).length, 41)
+  assert.equal(trainingLocations(pilot).length, 43)
   const falcons = searchPilot(pilot, 'West Brisbane Falcons', 'association-brisbane-basketball')[0]
   const falconsLinks = officialClubLinks(falcons).map(link => link.url)
   assert.ok(falconsLinks.includes('https://www.wbfalcons.com.au/'))
@@ -104,13 +104,15 @@ test('combined real directory filters five associations and composes search with
   assert.ok(!falconsLinks.some(url => url.includes('contact-us')))
   const dragons = searchPilot(pilot, 'North Brisbane Dragons', 'association-brisbane-basketball')[0]
   assert.ok(officialClubLinks(dragons).some(link => link.url === 'https://www.northbrisbanebasketball.com.au/'))
+  assert.deepEqual(trainingLocations(pilot, [dragons]).flatMap(point => point.venues.map(venue => venue.name)).sort(),
+    ['Ferny Grove State High School – Sports & Performance Centre', 'PCYC Hills District'])
   for (const association of pilot.associations) {
     const clubs = searchPilot(pilot, '', association.id)
     assert.equal(clubs.length, association.id === 'association-brisbane-basketball' ? 19 : 8)
     assert.ok(clubs.every(club => club.associationId === association.id))
     const isNorthside = association.id === 'association-northside-wizards'
     const expected = { 'association-northside-wizards': 12, 'association-ipswich-basketball': 6,
-      'association-swm-pirates': 10, 'association-logan-basketball': 7, 'association-brisbane-basketball': 6 }
+      'association-swm-pirates': 10, 'association-logan-basketball': 7, 'association-brisbane-basketball': 8 }
     assert.equal(trainingLocations(pilot, clubs).length, expected[association.id])
     assert.equal(searchPilot(pilot, 'Nudgee', association.id).length, isNorthside ? 1 : 0)
     assert.equal(searchPilot(pilot, 'Aspley', association.id).length, isNorthside ? 1 : 0)

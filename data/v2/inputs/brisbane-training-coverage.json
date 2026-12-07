@@ -1,0 +1,1072 @@
+{
+  "associations": [
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "id": "association-brisbane-basketball",
+      "name": "Brisbane Basketball Inc.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams"
+    }
+  ],
+  "clubVenues": [
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07T00:16:22+00:00",
+      "clubId": "club-brisbane-comeback-kings",
+      "evidenceId": "evidence-brisbane-comeback-kings-sporting-wheelies",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-brisbane-comeback-kings-sporting-wheelies",
+      "sourceDate": null,
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/comeback-kings",
+      "venueId": "venue-brisbane-sporting-wheelies"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07T00:15:31+00:00",
+      "clubId": "club-brisbane-lang-park-basketball",
+      "evidenceId": "evidence-brisbane-lang-park-basketball-brisbane-south-ssc",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-brisbane-lang-park-basketball-brisbane-south-ssc",
+      "sourceDate": null,
+      "sourceUrl": "https://langparkbasketball.com.au/faq",
+      "venueId": "venue-brisbane-brisbane-south-ssc"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07T00:15:31+00:00",
+      "clubId": "club-brisbane-lang-park-basketball",
+      "evidenceId": "evidence-brisbane-lang-park-basketball-pcyc-lang-park",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-brisbane-lang-park-basketball-pcyc-lang-park",
+      "sourceDate": null,
+      "sourceUrl": "https://langparkbasketball.com.au/faq",
+      "venueId": "venue-brisbane-pcyc-lang-park"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07T00:15:31+00:00",
+      "clubId": "club-brisbane-lang-park-basketball",
+      "evidenceId": "evidence-brisbane-lang-park-basketball-st-josephs-bardon",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-brisbane-lang-park-basketball-st-josephs-bardon",
+      "sourceDate": null,
+      "sourceUrl": "https://langparkbasketball.com.au/faq",
+      "venueId": "venue-brisbane-st-josephs-bardon"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07T00:18:24+00:00",
+      "clubId": "club-brisbane-west-brisbane-falcons-1",
+      "evidenceId": "evidence-brisbane-west-brisbane-falcons-1-centenary-shs",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-brisbane-west-brisbane-falcons-1-centenary-shs",
+      "sourceDate": null,
+      "sourceUrl": "https://wbfalcons.majestri.com.au/play",
+      "venueId": "venue-brisbane-centenary-shs"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07T00:18:24+00:00",
+      "clubId": "club-brisbane-west-brisbane-falcons-1",
+      "evidenceId": "evidence-brisbane-west-brisbane-falcons-1-corinda-shs",
+      "evidenceStatus": "confirmed_regular",
+      "id": "relation-brisbane-west-brisbane-falcons-1-corinda-shs",
+      "sourceDate": null,
+      "sourceUrl": "https://www.wbfalcons.com.au/OrgLocations.aspx?enc=DOE%2btsgfcVbWyNnOAbhuGA%3d%3d",
+      "venueId": "venue-brisbane-corinda-shs"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "evidenceId": "evidence-3c9038d154e74867",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-3c9038d154e74867",
+      "sourceUrl": "https://www.northbrisbanebasketball.com.au/training-schedules",
+      "venueId": "venue-8266fe8cdd197c0b"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "evidenceId": "evidence-30b1c9732a3981cf",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-30b1c9732a3981cf",
+      "sourceUrl": "https://www.northbrisbanebasketball.com.au/training-schedules",
+      "venueId": "venue-62e03913011b957e"
+    }
+  ],
+  "clubs": [
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-ambrose-treacy-college",
+      "name": "Ambrose Treacy College",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://www.atc.qld.edu.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-anglican-church-grammar-school-churchie",
+      "name": "Anglican Church Grammar School (Churchie)",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://www.churchie.com.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-brisbane-boys-college",
+      "name": "Brisbane Boys College",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs-and-teams#code2524"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "Junior eligibility has not yet been verified.",
+      "id": "club-brisbane-brisbane-grammar-school",
+      "name": "Brisbane City Blues",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/brisbane-grammar-school"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/brisbane-grammar-school",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-brisbane-state-high-school",
+      "name": "Brisbane State High School",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://brisbaneshs.eq.edu.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "Junior eligibility has not yet been verified.",
+      "id": "club-brisbane-brothers-basketball",
+      "name": "Brothers Basketball (St Joseph's College Gregory Terrace)",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs-and-teams"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-clayfield-college",
+      "name": "Clayfield College",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://www.clayfield.qld.edu.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "id": "club-brisbane-comeback-kings",
+      "name": "Comeback Kings",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/comeback-kings"
+        },
+        {
+          "type": "website",
+          "url": "https://www.comeback-kings.net/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/comeback-kings",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "id": "club-brisbane-lang-park-basketball",
+      "name": "Lang Park Lions",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/lang-park-basketball"
+        },
+        {
+          "type": "website",
+          "url": "https://langparkbasketball.com.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/lang-park-basketball",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "id": "club-brisbane-north-brisbane-dragons",
+      "name": "North Brisbane Dragons",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons"
+        },
+        {
+          "type": "website",
+          "url": "https://www.northbrisbanebasketball.com.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons",
+      "trainingInvestigationStatus": "confirmed"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "Junior eligibility has not yet been verified.",
+      "id": "club-brisbane-real-river-city-2",
+      "name": "Real River City",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/real-river-city-2"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/real-river-city-2",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Contact the school about eligibility.",
+      "id": "club-brisbane-sommerville-house",
+      "name": "Somerville House",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/sommerville-house"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/sommerville-house",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-st-aidans-anglican-girls-school",
+      "name": "St Aidans Anglican Girls School",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://www.staidans.qld.edu.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-st-james-college",
+      "name": "St James College",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://www.stjamescollege.qld.edu.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-st-peters-lutheran-college",
+      "name": "St Peters Lutheran College",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs-and-teams#code2524"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "id": "club-brisbane-villanova-college",
+      "name": "Villanova College",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://www.vnc.qld.edu.au/"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "id": "club-brisbane-west-brisbane-falcons-1",
+      "name": "West Brisbane Falcons",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://www.wbfalcons.com.au/"
+        },
+        {
+          "type": "facebook_page",
+          "url": "https://www.facebook.com/WestBrisbaneFalcons"
+        },
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/west-brisbane-falcons-1"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/west-brisbane-falcons-1",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "id": "club-brisbane-west-city-titans",
+      "name": "West City Titans",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/west-city-titans"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/west-city-titans",
+      "trainingInvestigationStatus": "investigated"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "id": "club-brisbane-western-suburbs-magic",
+      "name": "Western Suburbs Magic",
+      "officialEntries": [
+        {
+          "type": "association_profile",
+          "url": "https://www.brisbanebasketball.com.au/clubs/western-suburbs-magic"
+        }
+      ],
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/western-suburbs-magic",
+      "trainingInvestigationStatus": "investigated"
+    }
+  ],
+  "directoryEntries": [
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-ambrose-treacy-college",
+      "name": "Ambrose Treacy College",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": "https://www.atc.qld.edu.au/"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-anglican-church-grammar-school-churchie",
+      "name": "Anglican Church Grammar School (Churchie)",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": "https://www.churchie.com.au/"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-brisbane-boys-college",
+      "name": "Brisbane Boys College",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "Junior eligibility has not yet been verified.",
+      "entityType": "club",
+      "id": "directory-brisbane-brisbane-grammar-school",
+      "name": "Brisbane City Blues",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/brisbane-grammar-school",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-brisbane-state-high-school",
+      "name": "Brisbane State High School",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": "https://brisbaneshs.eq.edu.au/"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "Junior eligibility has not yet been verified.",
+      "entityType": "club",
+      "id": "directory-brisbane-brothers-basketball",
+      "name": "Brothers Basketball (St Joseph's College Gregory Terrace)",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-clayfield-college",
+      "name": "Clayfield College",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": "https://www.clayfield.qld.edu.au/"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "entityType": "club",
+      "id": "directory-brisbane-comeback-kings",
+      "name": "Comeback Kings",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/comeback-kings",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "entityType": "club",
+      "id": "directory-brisbane-lang-park-basketball",
+      "name": "Lang Park Lions",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/lang-park-basketball",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07",
+      "eligibilityNote": null,
+      "entityType": "club",
+      "id": "directory-brisbane-north-brisbane-dragons",
+      "name": "North Brisbane Dragons",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons",
+      "status": "investigated",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "Official Association profile describes senior participation only.",
+      "entityType": "excluded_senior",
+      "id": "directory-brisbane-post-tels-basketball",
+      "name": "Post-tels Basketball",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/post-tels-basketball",
+      "status": "excluded",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "Junior eligibility has not yet been verified.",
+      "entityType": "club",
+      "id": "directory-brisbane-real-river-city-2",
+      "name": "Real River City",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/real-river-city-2",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Contact the school about eligibility.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-sommerville-house",
+      "name": "Somerville House",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/sommerville-house",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-st-aidans-anglican-girls-school",
+      "name": "St Aidans Anglican Girls School",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": "https://www.staidans.qld.edu.au/"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-st-james-college",
+      "name": "St James College",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": "https://www.stjamescollege.qld.edu.au/"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-st-peters-lutheran-college",
+      "name": "St Peters Lutheran College",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "Official Association profile describes senior participation only.",
+      "entityType": "excluded_senior",
+      "id": "directory-brisbane-uq-basketball",
+      "name": "UQ Basketball",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/uq-basketball",
+      "status": "excluded",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": "School-operated club. Students enrolled at this school only.",
+      "entityType": "school_club",
+      "id": "directory-brisbane-villanova-college",
+      "name": "Villanova College",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "listed",
+      "website": "https://www.vnc.qld.edu.au/"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "entityType": "club",
+      "id": "directory-brisbane-west-brisbane-falcons-1",
+      "name": "West Brisbane Falcons",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/west-brisbane-falcons-1",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "entityType": "club",
+      "id": "directory-brisbane-west-city-titans",
+      "name": "West City Titans",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/west-city-titans",
+      "status": "listed",
+      "website": null
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "eligibilityNote": null,
+      "entityType": "club",
+      "id": "directory-brisbane-western-suburbs-magic",
+      "name": "Western Suburbs Magic",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/western-suburbs-magic",
+      "status": "listed",
+      "website": null
+    }
+  ],
+  "evidence": [
+    {
+      "checkedAt": "2026-12-07T00:16:22+00:00",
+      "clubId": "club-brisbane-comeback-kings",
+      "id": "evidence-brisbane-comeback-kings-sporting-wheelies",
+      "kind": "training",
+      "sourceDate": null,
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/comeback-kings",
+      "status": "confirmed_regular",
+      "venueId": "venue-brisbane-sporting-wheelies"
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:31+00:00",
+      "clubId": "club-brisbane-lang-park-basketball",
+      "id": "evidence-brisbane-lang-park-basketball-brisbane-south-ssc",
+      "kind": "training",
+      "sourceDate": null,
+      "sourceUrl": "https://langparkbasketball.com.au/faq",
+      "status": "confirmed_regular",
+      "venueId": "venue-brisbane-brisbane-south-ssc"
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:31+00:00",
+      "clubId": "club-brisbane-lang-park-basketball",
+      "id": "evidence-brisbane-lang-park-basketball-pcyc-lang-park",
+      "kind": "training",
+      "sourceDate": null,
+      "sourceUrl": "https://langparkbasketball.com.au/faq",
+      "status": "confirmed_regular",
+      "venueId": "venue-brisbane-pcyc-lang-park"
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:31+00:00",
+      "clubId": "club-brisbane-lang-park-basketball",
+      "id": "evidence-brisbane-lang-park-basketball-st-josephs-bardon",
+      "kind": "training",
+      "sourceDate": null,
+      "sourceUrl": "https://langparkbasketball.com.au/faq",
+      "status": "confirmed_regular",
+      "venueId": "venue-brisbane-st-josephs-bardon"
+    },
+    {
+      "checkedAt": "2026-12-07T00:18:24+00:00",
+      "clubId": "club-brisbane-west-brisbane-falcons-1",
+      "id": "evidence-brisbane-west-brisbane-falcons-1-centenary-shs",
+      "kind": "training",
+      "sourceDate": null,
+      "sourceUrl": "https://wbfalcons.majestri.com.au/play",
+      "status": "confirmed_regular",
+      "venueId": "venue-brisbane-centenary-shs"
+    },
+    {
+      "checkedAt": "2026-12-07T00:18:24+00:00",
+      "clubId": "club-brisbane-west-brisbane-falcons-1",
+      "id": "evidence-brisbane-west-brisbane-falcons-1-corinda-shs",
+      "kind": "training",
+      "sourceDate": null,
+      "sourceUrl": "https://www.wbfalcons.com.au/OrgLocations.aspx?enc=DOE%2btsgfcVbWyNnOAbhuGA%3d%3d",
+      "status": "confirmed_regular",
+      "venueId": "venue-brisbane-corinda-shs"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "id": "evidence-3c9038d154e74867",
+      "kind": "training",
+      "sourceUrl": "https://www.northbrisbanebasketball.com.au/training-schedules",
+      "status": "confirmed_regular",
+      "venueId": "venue-8266fe8cdd197c0b"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "id": "evidence-30b1c9732a3981cf",
+      "kind": "training",
+      "sourceUrl": "https://www.northbrisbanebasketball.com.au/training-schedules",
+      "status": "confirmed_regular",
+      "venueId": "venue-62e03913011b957e"
+    }
+  ],
+  "reviewItems": [
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-st-aidans-anglican-girls-school",
+      "id": "review-0ef8a4c5649fb9ac",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-brisbane-state-high-school",
+      "id": "review-1385d4c2bfcb7db1",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-western-suburbs-magic",
+      "id": "review-2b165a4f6049cd97",
+      "reason": "No verified ordinary team training venue in the reviewed sources.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/western-suburbs-magic",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-anglican-church-grammar-school-churchie",
+      "id": "review-3d5d49a4a382fdab",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-brothers-basketball",
+      "id": "review-4be2f02ea981c14e",
+      "reason": "Directory identifies the Club with St Joseph’s College Gregory Terrace. The Association profile returned HTTP 500. Verify participation restrictions and training.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-west-city-titans",
+      "id": "review-5dc63dbf302fffb5",
+      "reason": "No verified ordinary team training venue in the reviewed sources.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/west-city-titans",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-brisbane-grammar-school",
+      "id": "review-69265f0faa7c9bc9",
+      "reason": "The directory and profile label this Club Brisbane City Blues. The profile slug alone cannot establish the school eligibility restriction or training venue.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/brisbane-grammar-school",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-real-river-city-2",
+      "id": "review-7407014d22f33e93",
+      "reason": "Junior eligibility and training remain unverified. The Association profile identifies competition participation in Auchenflower.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/real-river-city-2",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-st-peters-lutheran-college",
+      "id": "review-884ce8d26e8fc56a",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-villanova-college",
+      "id": "review-9635a59da3487b91",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-sommerville-house",
+      "id": "review-9ee675337f3c9485",
+      "reason": "School-operated entry. No verified evidence of ordinary Club team training.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/sommerville-house",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "id": "review-a0793751c4957ced",
+      "reason": "No verified ordinary team training venue in the reviewed sources. The profile gives a clubhouse address. The season-specific training lead needs current applicability and venue review.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons",
+      "status": "resolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-brisbane-boys-college",
+      "id": "review-b40ba01c98dfc5a9",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-st-james-college",
+      "id": "review-b55dedf5ce951abc",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-ambrose-treacy-college",
+      "id": "review-e79f69c91be6242e",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "clubId": "club-brisbane-clayfield-college",
+      "id": "review-faf6bbab19b44bba",
+      "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+      "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+      "status": "unresolved",
+      "venueId": null
+    }
+  ],
+  "summary": {
+    "checkedAt": "2026-12-07",
+    "clubCount": 19,
+    "confirmedRelationships": 8,
+    "directoryEntryCount": 21,
+    "mappedVenues": 8,
+    "pipelineVersion": "brisbane-training-coverage-1",
+    "reviewQueueItems": 16,
+    "uniqueTrainingVenues": 8
+  },
+  "venues": [
+    {
+      "address": "179 Annerley Road, Dutton Park QLD 4102",
+      "addressSourceUrl": "https://search.studyqueensland.qld.gov.au/provider/brisbane-south-state-secondary-college/f204e017b22e3d377ad159352ae9cbdd",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display.",
+        "centreCode": "A792",
+        "checkedAt": "2026-12-07T00:22:49+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.496017446643737,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.02757603763877,
+        "matchedAddress": "179 Annerley Road, Dutton Park QLD 4102",
+        "precision": "school_campus",
+        "source": "Queensland Government senior secondary state schools layer",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/6",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "geocodingStatus": "verified_campus",
+      "gnafStatus": "not_verified",
+      "id": "venue-brisbane-brisbane-south-ssc",
+      "name": "Brisbane South State Secondary College",
+      "suburb": "Dutton Park"
+    },
+    {
+      "address": "1 Moolanda Street, Jindalee QLD 4074",
+      "addressSourceUrl": "https://www.brisbanebasketball.com.au/clubs/west-brisbane-falcons-1",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "centreCode": "1668",
+        "checkedAt": "2026-12-07T00:18:50+00:00",
+        "latitude": -27.538682,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 152.940337,
+        "matchedAddress": "1 Moolanda Street, Jindalee QLD 4074",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "geocodingStatus": "verified_campus",
+      "gnafStatus": "not_verified",
+      "id": "venue-brisbane-centenary-shs",
+      "name": "Centenary State High School",
+      "suburb": "Jindalee"
+    },
+    {
+      "address": "46 Pratten Street, Corinda QLD 4075",
+      "addressSourceUrl": "https://www.wbfalcons.com.au/OrgLocations.aspx?enc=DOE%2btsgfcVbWyNnOAbhuGA%3d%3d",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "centreCode": "2055",
+        "checkedAt": "2026-12-07T00:18:50+00:00",
+        "latitude": -27.544346,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 152.986485,
+        "matchedAddress": "46 Pratten Street, Corinda QLD 4075",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "geocodingStatus": "verified_campus",
+      "gnafStatus": "not_verified",
+      "id": "venue-brisbane-corinda-shs",
+      "name": "Corinda State High School",
+      "suburb": "Corinda"
+    },
+    {
+      "address": "40 Castlemaine Street, Milton QLD 4064",
+      "addressSourceUrl": "https://www.brisbanebasketball.com.au/clubs/lang-park-basketball",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "checkedAt": "2026-12-07T00:25:05+00:00",
+        "coordinateMethod": "Published EPSG:4326 property address point checked against the matching parcel.",
+        "featureId": "1609055",
+        "geocodeType": "PC",
+        "latitude": -27.46485448259676,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.00962748649752,
+        "lotPlan": "354RP898660",
+        "matchedAddress": "40 Castlemaine Street Milton QLD",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "verificationStatus": "verified_property_address"
+      },
+      "geocodingStatus": "verified_property",
+      "gnafStatus": "not_verified",
+      "id": "venue-brisbane-pcyc-lang-park",
+      "name": "PCYC Lang Park",
+      "suburb": "Milton"
+    },
+    {
+      "address": "2 Kilroe Street, Milton QLD 4064",
+      "addressSourceUrl": "https://www.sportingwheelies.org.au/para-clubhouse/",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "checkedAt": "2026-12-07T00:25:05+00:00",
+        "coordinateMethod": "Published EPSG:4326 property address point checked against the matching parcel.",
+        "featureId": "2311215",
+        "geocodeType": "PC",
+        "latitude": -27.473259331750384,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.0005286564143,
+        "lotPlan": "1RP107107",
+        "matchedAddress": "2 Kilroe Street Milton QLD",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "verificationStatus": "verified_property_address"
+      },
+      "geocodingStatus": "verified_property",
+      "gnafStatus": "not_verified",
+      "id": "venue-brisbane-sporting-wheelies",
+      "name": "Sporting Wheelies Para Clubhouse",
+      "suburb": "Milton"
+    },
+    {
+      "address": "41 The Drive, Bardon QLD 4065",
+      "addressSourceUrl": "https://www.stjosephsbardon.qld.edu.au/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "centreCode": "5073",
+        "checkedAt": "2026-12-07T00:18:50+00:00",
+        "latitude": -27.459022,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 152.980011,
+        "matchedAddress": "41 The Drive, Bardon QLD 4065",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "verificationStatus": "verified_campus_identity"
+      },
+      "geocodingStatus": "verified_campus",
+      "gnafStatus": "not_verified",
+      "id": "venue-brisbane-st-josephs-bardon",
+      "name": "St Joseph's School (Bardon)",
+      "suburb": "Bardon"
+    },
+    {
+      "address": "26 McGinn Road, Ferny Grove QLD 4055",
+      "addressSourceUrl": "https://schoolsdirectory.eq.edu.au/Details/2148",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point.",
+        "centreCode": "2148",
+        "checkedAt": "2026-12-07",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.405706433534196,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 152.9337980540677,
+        "matchedAddress": "26 McGinn Road, Ferny Grove QLD 4055",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272148%27&outFields=centre_code%2Ccentre_name%2Cdata_currency&f=json&outSR=4326",
+        "verificationStatus": "verified"
+      },
+      "id": "venue-8266fe8cdd197c0b",
+      "name": "Ferny Grove State High School – Sports & Performance Centre",
+      "suburb": "Ferny Grove"
+    },
+    {
+      "address": "135A Olearia Street West, Everton Hills QLD 4053",
+      "addressSourceUrl": "https://www.pcyc.org.au/location/pcyc-hills-district/",
+      "coordinates": {
+        "attribution": "© OpenStreetMap contributors. ODbL 1.0. Approximate shared facility point.",
+        "checkedAt": "2026-12-07",
+        "featureId": "9297869451",
+        "latitude": -27.39578,
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "longitude": 152.96254,
+        "matchedAddress": "135A Olearia Street West, Everton Hills QLD 4053",
+        "precision": "property",
+        "source": "OpenStreetMap Arana United Futsal Club point at Hills District PCYC",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/N9297869451",
+        "verificationStatus": "verified"
+      },
+      "id": "venue-62e03913011b957e",
+      "name": "PCYC Hills District",
+      "suburb": "Everton Hills"
+    }
+  ]
+}

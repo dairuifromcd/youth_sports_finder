@@ -1,0 +1,34 @@
+{
+  "approval": "Owner accepted the Brisbane coverage candidate after source review.",
+  "associationId": "association-brisbane-basketball",
+  "baselineCommit": "12b1d2cb0730f2177a299ca3c9d0f03cc8fe566e",
+  "checkedAt": "2026-12-07",
+  "clubIdentity": {
+    "aliases": [
+      "North Brisbane Basketball",
+      "NBBA",
+      "Dragons Basketball Club"
+    ],
+    "associationId": "association-brisbane-basketball",
+    "associationProfile": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons",
+    "clubId": "club-brisbane-north-brisbane-dragons",
+    "clubWebsite": "https://www.northbrisbanebasketball.com.au/",
+    "displayName": "North Brisbane Dragons",
+    "officialOrganizationName": "North Brisbane Basketball Association"
+  },
+  "coordinateReview": [
+    {
+      "basis": "Named SPC at Ferny Grove SHS, centre code 2148, CC BY 4.0 campus point.",
+      "venueId": "venue-8266fe8cdd197c0b"
+    },
+    {
+      "basis": "Named PCYC property, OSM shared-facility point with ODbL attribution.",
+      "sharedUseSource": "https://www.aranaunitedfutsal.com/",
+      "venueId": "venue-62e03913011b957e"
+    }
+  ],
+  "pipelineVersion": "brisbane-training-coverage-1",
+  "previousPath": "data/v2/inputs/brisbane-basketball.json",
+  "previousSha256": "64945aacba37d032b3b8faecee7bfcc24f9e940124b5af1cac9a1f0a9ee1d868",
+  "snapshotSha256": "69fbfd21dd6d3cabc8ba26468c595a6ad40c15784c0debf7840c535892321361"
+}

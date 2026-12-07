@@ -1,0 +1,57 @@
+{
+  "approvalVersion": 4,
+  "inputs": [
+    {
+      "associationId": "association-swm-pirates",
+      "baselineCommit": "9d90ca81badb167ccb2f0cbc5b081de5fbe13e39",
+      "checkedAt": "2026-12-07",
+      "path": "data/v2/inputs/swm-pirates-training-coverage.json",
+      "pipelineVersion": "training-coverage-integration-1",
+      "provenancePath": "data/v2/inputs/swm-pirates-training-coverage-provenance.json",
+      "provenanceSha256": "246ff2b65e246d2352eab2da37f7120dbeae433fa0227ec2554146716a6098ad",
+      "sha256": "e703703745d165e29d7082610a75f5d6bd92e1ee60642a1b5cb2283b72ca18f7"
+    },
+    {
+      "associationId": "association-northside-wizards",
+      "baselineCommit": "9d90ca81badb167ccb2f0cbc5b081de5fbe13e39",
+      "checkedAt": "2026-12-07",
+      "path": "data/v2/inputs/northside-wizards-training-coverage.json",
+      "pipelineVersion": "training-coverage-integration-1",
+      "provenancePath": "data/v2/inputs/northside-wizards-training-coverage-provenance.json",
+      "provenanceSha256": "69ec99a60ce412d9f1851dea221bc69a8772e97193cae1ff7fa427bcdfa27501",
+      "sha256": "7806b92029993d3e15f28543ab2f17b81f15caf028954e4dbbea769d045ef448"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "baselineCommit": "9d90ca81badb167ccb2f0cbc5b081de5fbe13e39",
+      "checkedAt": "2026-12-07",
+      "path": "data/v2/inputs/ipswich-basketball-training-coverage.json",
+      "pipelineVersion": "training-coverage-integration-1",
+      "provenancePath": "data/v2/inputs/ipswich-basketball-training-coverage-provenance.json",
+      "provenanceSha256": "4a4e7d2b082a81b0056337c647778a153595ea4c22b435a8b202892e178ecdcf",
+      "sha256": "e1f879614f89f9972a4af894d07b7791d5481b284edc443738851e9e9d2d22e1"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "baselineCommit": "9d90ca81badb167ccb2f0cbc5b081de5fbe13e39",
+      "checkedAt": "2026-12-07",
+      "path": "data/v2/inputs/logan-basketball-training-coverage.json",
+      "pipelineVersion": "training-coverage-integration-1",
+      "provenancePath": "data/v2/inputs/logan-basketball-training-coverage-provenance.json",
+      "provenanceSha256": "5aeca86823e8286d6980cc812517b3d5a5a8e4edbe647dd890db5a05cb515e6b",
+      "sha256": "606e73f2d7698290a4ca86db9c321758fdadd0275d1227875e1320b23e8e6405"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "baselineCommit": "504468826eda6405f8d1db92ebfb927d5f9075cc",
+      "checkedAt": "2026-12-07",
+      "path": "data/v2/inputs/brisbane-basketball.json",
+      "pipelineVersion": "brisbane-integration-1",
+      "provenancePath": "data/v2/inputs/brisbane-provenance.json",
+      "provenanceSha256": "c2d4f756eb07ed63fb748306763754a96e19636f2f1133a15d99f0b06175cdc0",
+      "sha256": "64945aacba37d032b3b8faecee7bfcc24f9e940124b5af1cac9a1f0a9ee1d868"
+    }
+  ],
+  "schemaVersion": 1,
+  "venueMatches": []
+}

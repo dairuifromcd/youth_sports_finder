@@ -143,6 +143,16 @@
     },
     {
       "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "evidenceId": "evidence-30b1c9732a3981cf",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-30b1c9732a3981cf",
+      "sourceUrl": "https://www.northbrisbanebasketball.com.au/training-schedules",
+      "venueId": "venue-62e03913011b957e"
+    },
+    {
+      "activityType": "regular_team_training",
       "checkedAt": "2026-11-14T09:22:23+00:00",
       "clubId": "club-735a3cf4a1a90684",
       "evidenceId": "evidence-519801a3396d9071",
@@ -173,6 +183,16 @@
       "sourceDate": null,
       "sourceUrl": "https://www.rivercityhornets.com.au/menu2.php?id=947170",
       "venueId": "venue-166a580ca7d505f3"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "evidenceId": "evidence-3c9038d154e74867",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-3c9038d154e74867",
+      "sourceUrl": "https://www.northbrisbanebasketball.com.au/training-schedules",
+      "venueId": "venue-8266fe8cdd197c0b"
     },
     {
       "activityType": "regular_team_training",
@@ -1152,7 +1172,7 @@
         }
       ],
       "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons",
-      "trainingInvestigationStatus": "investigated"
+      "trainingInvestigationStatus": "confirmed"
     },
     {
       "associationId": "association-brisbane-basketball",
@@ -1777,13 +1797,13 @@
     },
     {
       "associationId": "association-brisbane-basketball",
-      "checkedAt": "2026-12-07T00:15:28+00:00",
+      "checkedAt": "2026-12-07",
       "eligibilityNote": null,
       "entityType": "club",
       "id": "directory-brisbane-north-brisbane-dragons",
       "name": "North Brisbane Dragons",
       "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons",
-      "status": "listed",
+      "status": "investigated",
       "website": null
     },
     {
@@ -2154,6 +2174,15 @@
       "status": "confirmed"
     },
     {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "id": "evidence-30b1c9732a3981cf",
+      "kind": "training",
+      "sourceUrl": "https://www.northbrisbanebasketball.com.au/training-schedules",
+      "status": "confirmed_regular",
+      "venueId": "venue-62e03913011b957e"
+    },
+    {
       "checkedAt": "2026-11-16T04:34:52+00:00",
       "clubId": "club-f8354b6722935b9f",
       "id": "evidence-30b8283f48b4fe1c",
@@ -2194,6 +2223,15 @@
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
       "status": "candidate",
       "venueId": "venue-d6eff62f49f2a1f9"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "id": "evidence-3c9038d154e74867",
+      "kind": "training",
+      "sourceUrl": "https://www.northbrisbanebasketball.com.au/training-schedules",
+      "status": "confirmed_regular",
+      "venueId": "venue-8266fe8cdd197c0b"
     },
     {
       "checkedAt": "2026-11-15T09:46:00+00:00",
@@ -3841,7 +3879,7 @@
       "id": "review-a0793751c4957ced",
       "reason": "No verified ordinary team training venue in the reviewed sources. The profile gives a clubhouse address. The season-specific training lead needs current applicability and venue review.",
       "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons",
-      "status": "unresolved",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -4171,9 +4209,9 @@
     "associationCount": 5,
     "checkedAt": "2026-12-07",
     "clubCount": 51,
-    "clubsWithConfirmedTraining": 27,
-    "confirmedRelationships": 49,
-    "coordinateAttribution": "Wikidata contributors. Approximate point adapted for map display. | Wikipedia contributors. Approximate point adapted for map display. | © Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © Moreton Bay City Council 2024. Approximate point adapted for map display. | © OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display. | © OpenStreetMap contributors. ODbL 1.0. Approximate property point. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland, Property Location Service. Approximate point adapted for map display.",
+    "clubsWithConfirmedTraining": 28,
+    "confirmedRelationships": 51,
+    "coordinateAttribution": "Wikidata contributors. Approximate point adapted for map display. | Wikipedia contributors. Approximate point adapted for map display. | © Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © Moreton Bay City Council 2024. Approximate point adapted for map display. | © OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display. | © OpenStreetMap contributors. ODbL 1.0. Approximate property point. | © OpenStreetMap contributors. ODbL 1.0. Approximate shared facility point. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland, Property Location Service. Approximate point adapted for map display.",
     "gnafStatus": "Not Verified — no usable real G-NAF match",
     "historicalRelationships": 1,
     "identityConflicts": [],
@@ -4182,8 +4220,8 @@
       "Campus/property coordinates are approximate, not hall entrances.",
       "Training locations may vary by team and age group. Contact the club for current arrangements."
     ],
-    "mapMarkerCount": 41,
-    "mappedVenues": 41,
+    "mapMarkerCount": 43,
+    "mappedVenues": 43,
     "perAssociation": [
       {
         "associationId": "association-swm-pirates",
@@ -4212,17 +4250,17 @@
       {
         "associationId": "association-brisbane-basketball",
         "clubCount": 19,
-        "confirmedRelationships": 6,
-        "mappedVenues": 6
+        "confirmedRelationships": 8,
+        "mappedVenues": 8
       }
     ],
     "pipelineVersion": "combined-v1",
-    "relationshipCount": 69,
+    "relationshipCount": 71,
     "reviewQueueItems": 102,
-    "uniqueTrainingVenues": 41,
-    "venueEntities": 49,
+    "uniqueTrainingVenues": 43,
+    "venueEntities": 51,
     "venueMatches": [],
-    "venueRecords": 49
+    "venueRecords": 51
   },
   "venues": [
     {
@@ -4478,6 +4516,28 @@
       "suburb": "Calamvale"
     },
     {
+      "address": "135A Olearia Street West, Everton Hills QLD 4053",
+      "addressSourceUrl": "https://www.pcyc.org.au/location/pcyc-hills-district/",
+      "coordinates": {
+        "attribution": "© OpenStreetMap contributors. ODbL 1.0. Approximate shared facility point.",
+        "checkedAt": "2026-12-07",
+        "featureId": "9297869451",
+        "latitude": -27.39578,
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "longitude": 152.96254,
+        "matchedAddress": "135A Olearia Street West, Everton Hills QLD 4053",
+        "precision": "property",
+        "source": "OpenStreetMap Arana United Futsal Club point at Hills District PCYC",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/N9297869451",
+        "verificationStatus": "verified"
+      },
+      "id": "venue-62e03913011b957e",
+      "name": "PCYC Hills District",
+      "suburb": "Everton Hills"
+    },
+    {
       "address": "90 Klumpp Road, Upper Mount Gravatt QLD 4122",
       "addressSourceUrl": "https://www.hibiscusstadium.com.au/copy-2-of-venue-hire",
       "coordinates": {
@@ -4542,6 +4602,29 @@
       "id": "venue-750b17fbc6fea96e",
       "name": "Hibisous Stadium",
       "suburb": ""
+    },
+    {
+      "address": "26 McGinn Road, Ferny Grove QLD 4055",
+      "addressSourceUrl": "https://schoolsdirectory.eq.edu.au/Details/2148",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point.",
+        "centreCode": "2148",
+        "checkedAt": "2026-12-07",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.405706433534196,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 152.9337980540677,
+        "matchedAddress": "26 McGinn Road, Ferny Grove QLD 4055",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272148%27&outFields=centre_code%2Ccentre_name%2Cdata_currency&f=json&outSR=4326",
+        "verificationStatus": "verified"
+      },
+      "id": "venue-8266fe8cdd197c0b",
+      "name": "Ferny Grove State High School – Sports & Performance Centre",
+      "suburb": "Ferny Grove"
     },
     {
       "address": "77 Symons Road, Sunnybank Hills QLD 4109",
