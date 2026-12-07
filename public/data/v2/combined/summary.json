@@ -1,10 +1,10 @@
 {
-  "associationCount": 4,
-  "checkedAt": "2026-12-06",
-  "clubCount": 32,
-  "clubsWithConfirmedTraining": 17,
-  "confirmedRelationships": 33,
-  "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+  "associationCount": 5,
+  "checkedAt": "2026-12-07",
+  "clubCount": 51,
+  "clubsWithConfirmedTraining": 20,
+  "confirmedRelationships": 39,
+  "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
   "gnafStatus": "Not Verified — no usable real G-NAF match",
   "historicalRelationships": 1,
   "identityConflicts": [],
@@ -13,8 +13,8 @@
     "Campus/property coordinates are approximate, not hall entrances.",
     "Training locations may vary by team and age group. Contact the club for current arrangements."
   ],
-  "mapMarkerCount": 22,
-  "mappedVenues": 22,
+  "mapMarkerCount": 28,
+  "mappedVenues": 28,
   "perAssociation": [
     {
       "associationId": "association-swm-pirates",
@@ -39,13 +39,19 @@
       "clubCount": 8,
       "confirmedRelationships": 12,
       "mappedVenues": 6
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "clubCount": 19,
+      "confirmedRelationships": 6,
+      "mappedVenues": 6
     }
   ],
   "pipelineVersion": "combined-v1",
-  "relationshipCount": 53,
-  "reviewQueueItems": 86,
-  "uniqueTrainingVenues": 26,
-  "venueEntities": 35,
+  "relationshipCount": 59,
+  "reviewQueueItems": 102,
+  "uniqueTrainingVenues": 32,
+  "venueEntities": 41,
   "venueMatches": [],
-  "venueRecords": 35
+  "venueRecords": 41
 }

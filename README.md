@@ -1,8 +1,8 @@
 # Youth Sports Finder — Basketball V2
 
-A map-driven directory of affiliated community basketball clubs and regular team training venues for Greater Brisbane families. The formal V2 dataset covers SWM Pirates, Northside Wizards, Ipswich Basketball and Logan Basketball.
+A map-driven directory of affiliated community basketball clubs and regular team training venues for Greater Brisbane families. The formal V2 dataset covers SWM Pirates, Northside Wizards, Ipswich Basketball, Logan Basketball and Brisbane Basketball Inc.
 
-The combined snapshot checked on **2026-12-06** contains **32 clubs**, **17 clubs with confirmed training evidence**, **33 confirmed Club–Venue relationships**, **26 training venue identities** and **22 mapped venues / 22 markers**. Use the [combined summary](public/data/v2/combined/summary.json) for current counts and limitations.
+The combined snapshot checked on **2026-12-07** contains **51 clubs**, **20 clubs with confirmed training evidence**, **39 confirmed Club–Venue relationships**, **32 training venue identities** and **28 mapped venues / 28 markers**. Use the [combined summary](public/data/v2/combined/summary.json) for current counts and limitations.
 
 Search by club, venue or suburb. Club selection highlights mapped training locations, and shared locations group their linked clubs. Club details provide scoped official website, Facebook or Association profile links. Families can use those links to confirm arrangements for their team or age group. Training times and standalone registration links are outside the product scope. See [V2 Scope](docs/V2-SCOPE.md).
 

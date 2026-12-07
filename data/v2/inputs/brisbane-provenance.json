@@ -1,0 +1,60 @@
+{
+  "approval": "Owner accepted the P3D candidate subject to the official entry review.",
+  "associationId": "association-brisbane-basketball",
+  "baselineCommit": "504468826eda6405f8d1db92ebfb927d5f9075cc",
+  "checkedAt": "2026-12-07",
+  "officialEntryReview": [
+    {
+      "basis": "Association profile links the Club domain via its contact route. The Club site identifies the organization and declares its canonical homepage.",
+      "clubId": "club-brisbane-west-brisbane-falcons-1",
+      "evidence": [
+        {
+          "checkedAt": "2026-12-07T00:16:34+00:00",
+          "sha256": "2dd130a45a54091e24ac47a6d322e002972ac40bd6b8b503281e45f2e7e68c92",
+          "url": "https://www.brisbanebasketball.com.au/clubs/west-brisbane-falcons-1"
+        },
+        {
+          "checkedAt": "2026-12-07T00:52:47+00:00",
+          "sha256": "5677984f204ffc23eb914603f6067097103d065197ed5c661d156768e6620adb",
+          "url": "https://www.wbfalcons.com.au/"
+        }
+      ],
+      "type": "website",
+      "url": "https://www.wbfalcons.com.au/"
+    },
+    {
+      "basis": "The canonical Club homepage links this URL under its named Facebook entry. Direct automated Facebook access was disallowed by robots.",
+      "clubId": "club-brisbane-west-brisbane-falcons-1",
+      "evidence": [
+        {
+          "checkedAt": "2026-12-07T00:52:47+00:00",
+          "sha256": "5677984f204ffc23eb914603f6067097103d065197ed5c661d156768e6620adb",
+          "url": "https://www.wbfalcons.com.au/"
+        }
+      ],
+      "type": "facebook_page",
+      "url": "https://www.facebook.com/WestBrisbaneFalcons"
+    },
+    {
+      "basis": "The homepage identifies Dragons and North Brisbane Basketball. Both sources identify Hills District PCYC as the Club base.",
+      "clubId": "club-brisbane-north-brisbane-dragons",
+      "evidence": [
+        {
+          "checkedAt": "2026-12-07T00:18:16+00:00",
+          "sha256": "87b71b749f5899627a5e1591c9b0e784bec8d8c2eb7f47907b9b9672f52821aa",
+          "url": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons"
+        },
+        {
+          "checkedAt": "2026-12-07T00:18:25+00:00",
+          "sha256": "66fd7039e7d4b279569682a00f53d66dc092236ef686a283246eadb0512017e3",
+          "url": "https://www.northbrisbanebasketball.com.au/"
+        }
+      ],
+      "type": "website",
+      "url": "https://www.northbrisbanebasketball.com.au/"
+    }
+  ],
+  "p3dCandidateSha256": "56ccc9fc85011b032f7895d2ab2f8ec6e0a54ee49562d1caa8e87ff85f9c7667",
+  "pipelineVersion": "brisbane-integration-1",
+  "snapshotSha256": "64945aacba37d032b3b8faecee7bfcc24f9e940124b5af1cac9a1f0a9ee1d868"
+}

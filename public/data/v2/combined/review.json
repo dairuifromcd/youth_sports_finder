@@ -45,6 +45,15 @@
     "venueId": null
   },
   {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-st-aidans-anglican-girls-school",
+    "id": "review-0ef8a4c5649fb9ac",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-ae06666c394909cc",
     "id": "review-10193b37b96ae127",
@@ -59,6 +68,15 @@
     "id": "review-11811bffd7b690c6",
     "reason": "Source unavailable or requires review",
     "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6c944a.pdf",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-brisbane-state-high-school",
+    "id": "review-1385d4c2bfcb7db1",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
     "status": "unresolved",
     "venueId": null
   },
@@ -135,6 +153,15 @@
     "venueId": null
   },
   {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-western-suburbs-magic",
+    "id": "review-2b165a4f6049cd97",
+    "reason": "No verified ordinary team training venue in the reviewed sources.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/western-suburbs-magic",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1d7fc48713f3b32c",
     "id": "review-2c8bd42f9d784e0f",
@@ -180,6 +207,15 @@
     "venueId": "venue-4d5f0f1001e063fd"
   },
   {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-anglican-church-grammar-school-churchie",
+    "id": "review-3d5d49a4a382fdab",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1d7fc48713f3b32c",
     "id": "review-40a6cfea8b28d03a",
@@ -222,6 +258,15 @@
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
     "status": "not_investigated",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-brothers-basketball",
+    "id": "review-4be2f02ea981c14e",
+    "reason": "Directory identifies the Club with St Joseph’s College Gregory Terrace. The Association profile returned HTTP 500. Verify participation restrictions and training.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+    "status": "unresolved",
     "venueId": null
   },
   {
@@ -279,6 +324,15 @@
     "venueId": null
   },
   {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-west-city-titans",
+    "id": "review-5dc63dbf302fffb5",
+    "reason": "No verified ordinary team training venue in the reviewed sources.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/west-city-titans",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1558b9149e28871f",
     "id": "review-6179d8a868404f90",
@@ -315,6 +369,15 @@
     "venueId": "venue-741a80f439e18d1d"
   },
   {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-brisbane-grammar-school",
+    "id": "review-69265f0faa7c9bc9",
+    "reason": "The directory and profile label this Club Brisbane City Blues. The profile slug alone cannot establish the school eligibility restriction or training venue.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/brisbane-grammar-school",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-af34fe7e39854aaf",
     "id": "review-6da6599b1fd41f7d",
@@ -338,6 +401,15 @@
     "id": "review-729e7604b6d8bbbd",
     "reason": "Source unavailable or requires review",
     "sourceUrl": "https://www.facebook.com/people/Rochedale-Wildcats-Basketball-Club-Inc/100075580674744/",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-real-river-city-2",
+    "id": "review-7407014d22f33e93",
+    "reason": "Junior eligibility and training remain unverified. The Association profile identifies competition participation in Auchenflower.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/real-river-city-2",
     "status": "unresolved",
     "venueId": null
   },
@@ -385,6 +457,15 @@
     "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
     "status": "candidate",
     "venueId": "venue-741a80f439e18d1d"
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-st-peters-lutheran-college",
+    "id": "review-884ce8d26e8fc56a",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+    "status": "unresolved",
+    "venueId": null
   },
   {
     "checkedAt": "2026-11-14T09:22:13+00:00",
@@ -459,6 +540,15 @@
     "venueId": null
   },
   {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-villanova-college",
+    "id": "review-9635a59da3487b91",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-1d7fc48713f3b32c",
     "id": "review-98aa5606c0738611",
@@ -483,6 +573,24 @@
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu2.php?id=946396",
     "status": "candidate",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-sommerville-house",
+    "id": "review-9ee675337f3c9485",
+    "reason": "School-operated entry. No verified evidence of ordinary Club team training.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/sommerville-house",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-north-brisbane-dragons",
+    "id": "review-a0793751c4957ced",
+    "reason": "No verified ordinary team training venue in the reviewed sources. The profile gives a clubhouse address. The season-specific training lead needs current applicability and venue review.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs/north-brisbane-dragons",
+    "status": "unresolved",
     "venueId": null
   },
   {
@@ -555,6 +663,24 @@
     "reason": "Not investigated in the approved three-club pilot",
     "sourceUrl": "https://northsidewizards.com/players/junior-club/tigers/",
     "status": "not_investigated",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-brisbane-boys-college",
+    "id": "review-b40ba01c98dfc5a9",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-st-james-college",
+    "id": "review-b55dedf5ce951abc",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+    "status": "unresolved",
     "venueId": null
   },
   {
@@ -666,6 +792,15 @@
     "venueId": "venue-62406adbf51afb65"
   },
   {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-ambrose-treacy-college",
+    "id": "review-e79f69c91be6242e",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
     "checkedAt": "2026-11-14T09:22:13+00:00",
     "clubId": "club-738946751486ae10",
     "id": "review-e7aa20d705aedc67",
@@ -734,6 +869,15 @@
     "id": "review-f94d4dc47ab22a05",
     "reason": "Source unavailable or requires review",
     "sourceUrl": "https://www.facebook.com/p/St-Philomena-School-100063194593011/",
+    "status": "unresolved",
+    "venueId": null
+  },
+  {
+    "checkedAt": "2026-12-07T00:15:28+00:00",
+    "clubId": "club-brisbane-clayfield-college",
+    "id": "review-faf6bbab19b44bba",
+    "reason": "School club is explicitly listed. Ordinary Club team training remains unverified.",
+    "sourceUrl": "https://www.brisbanebasketball.com.au/clubs-and-teams",
     "status": "unresolved",
     "venueId": null
   },

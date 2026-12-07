@@ -36,7 +36,7 @@ class CombinedTests(unittest.TestCase):
     def test_fourth_snapshot_preserves_legacy_rows_and_adds_only_licensed_points(self):
         _, legacy = combine.load_inputs(combine.LEGACY_CONFIG)
         original = combine.combine(legacy)
-        full = combine.combine(self.all_pilots)
+        full = combine.combine(self.all_pilots[:4])
         logan = self.all_pilots[3]
         self.assertEqual((len(logan['clubs']), len(logan['clubVenues']), len(logan['venues'])), (8, 12, 7))
         self.assertEqual(sum(len(club['officialEntries']) for club in logan['clubs']), 16)
@@ -216,7 +216,7 @@ class CombinedTests(unittest.TestCase):
                 custom.write_bytes(combine.encoded(config))
                 with self.assertRaisesRegex(ValueError, 'Unapproved combined configuration'):
                     combine.generate(custom, output)
-                changed = self.config['inputs'][3]
+                changed = self.config['inputs'][-1]
                 provenance = checkout / changed['provenancePath']
                 original_provenance = provenance.read_bytes()
                 provenance.write_bytes(original_provenance + b'\n')
@@ -228,7 +228,7 @@ class CombinedTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Input checksum mismatch'):
                     combine.generate(approved, output)
                 config = copy.deepcopy(self.config)
-                config['inputs'][3]['sha256'] = hashlib.sha256(snapshot.read_bytes()).hexdigest()
+                config['inputs'][-1]['sha256'] = hashlib.sha256(snapshot.read_bytes()).hexdigest()
                 custom.write_bytes(combine.encoded(config))
                 with self.assertRaisesRegex(ValueError, 'Unapproved combined configuration'):
                     combine.generate(custom, output)
@@ -243,8 +243,7 @@ class CombinedTests(unittest.TestCase):
                     self.assertEqual((output / name).read_bytes(), (combine.OUTPUT / name).read_bytes())
                 keys = ('associationCount', 'clubCount', 'relationshipCount', 'confirmedRelationships',
                         'uniqueTrainingVenues', 'mappedVenues', 'mapMarkerCount')
-                mapped = 16 + sum(venue['coordinates'] is not None for venue in self.all_pilots[3]['venues'])
-                self.assertEqual(tuple(summary[k] for k in keys), (4, 32, 53, 33, 26, mapped, mapped))
+                self.assertEqual(tuple(summary[k] for k in keys), (5, 51, 59, 39, 32, 28, 28))
 
     def test_swap_failure_restores_previous_snapshot(self):
         with tempfile.TemporaryDirectory(dir=ROOT / 'output') as folder:

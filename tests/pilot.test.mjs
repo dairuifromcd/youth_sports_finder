@@ -92,19 +92,25 @@ test('public payload excludes contacts, raw evidence and internal operational de
   for (const point of geo.features) assert.match(point.properties.attribution, /CC BY 4\.0/)
 })
 
-test('combined real directory filters four associations and composes search without dropping list-only clubs', () => {
+test('combined real directory filters five associations and composes search without dropping list-only clubs', () => {
   const pilot = parsePilot(JSON.parse(readFileSync(new URL('../public/data/v2/combined/pilot.json', import.meta.url), 'utf8')))
-  assert.equal(pilot.associations.length, 4)
-  assert.equal(pilot.clubs.length, 32)
-  const loganLocations = pilot.venues.filter(venue => venue.id.startsWith('venue-logan-') && venue.coordinates).length
-  assert.equal(trainingLocations(pilot).length, 16 + loganLocations)
+  assert.equal(pilot.associations.length, 5)
+  assert.equal(pilot.clubs.length, 51)
+  assert.equal(trainingLocations(pilot).length, 28)
+  const falcons = searchPilot(pilot, 'West Brisbane Falcons', 'association-brisbane-basketball')[0]
+  const falconsLinks = officialClubLinks(falcons).map(link => link.url)
+  assert.ok(falconsLinks.includes('https://www.wbfalcons.com.au/'))
+  assert.ok(falconsLinks.includes('https://www.facebook.com/WestBrisbaneFalcons'))
+  assert.ok(!falconsLinks.some(url => url.includes('contact-us')))
+  const dragons = searchPilot(pilot, 'North Brisbane Dragons', 'association-brisbane-basketball')[0]
+  assert.ok(officialClubLinks(dragons).some(link => link.url === 'https://www.northbrisbanebasketball.com.au/'))
   for (const association of pilot.associations) {
     const clubs = searchPilot(pilot, '', association.id)
-    assert.equal(clubs.length, 8)
+    assert.equal(clubs.length, association.id === 'association-brisbane-basketball' ? 19 : 8)
     assert.ok(clubs.every(club => club.associationId === association.id))
     const isNorthside = association.id === 'association-northside-wizards'
     const expected = { 'association-northside-wizards': 4, 'association-ipswich-basketball': 2,
-      'association-swm-pirates': 10, 'association-logan-basketball': loganLocations }
+      'association-swm-pirates': 10, 'association-logan-basketball': 6, 'association-brisbane-basketball': 6 }
     assert.equal(trainingLocations(pilot, clubs).length, expected[association.id])
     assert.equal(searchPilot(pilot, 'Nudgee', association.id).length, isNorthside ? 1 : 0)
     assert.equal(searchPilot(pilot, 'Aspley', association.id).length, isNorthside ? 1 : 0)

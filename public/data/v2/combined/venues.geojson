@@ -264,6 +264,162 @@
     {
       "geometry": {
         "coordinates": [
+          153.02757603763877,
+          -27.496017446643737
+        ],
+        "type": "Point"
+      },
+      "id": "venue-brisbane-brisbane-south-ssc",
+      "properties": {
+        "address": "179 Annerley Road, Dutton Park QLD 4102",
+        "attribution": "© State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display.",
+        "clubIds": [
+          "club-brisbane-lang-park-basketball"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Brisbane South State Secondary College",
+        "precision": "school_campus",
+        "source": "Queensland Government senior secondary state schools layer",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/6",
+        "venueId": "venue-brisbane-brisbane-south-ssc"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.940337,
+          -27.538682
+        ],
+        "type": "Point"
+      },
+      "id": "venue-brisbane-centenary-shs",
+      "properties": {
+        "address": "1 Moolanda Street, Jindalee QLD 4074",
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "clubIds": [
+          "club-brisbane-west-brisbane-falcons-1"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Centenary State High School",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "venueId": "venue-brisbane-centenary-shs"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.986485,
+          -27.544346
+        ],
+        "type": "Point"
+      },
+      "id": "venue-brisbane-corinda-shs",
+      "properties": {
+        "address": "46 Pratten Street, Corinda QLD 4075",
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "clubIds": [
+          "club-brisbane-west-brisbane-falcons-1"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Corinda State High School",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "venueId": "venue-brisbane-corinda-shs"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.00962748649752,
+          -27.46485448259676
+        ],
+        "type": "Point"
+      },
+      "id": "venue-brisbane-pcyc-lang-park",
+      "properties": {
+        "address": "40 Castlemaine Street, Milton QLD 4064",
+        "attribution": "© State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "clubIds": [
+          "club-brisbane-lang-park-basketball"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "PCYC Lang Park",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "venueId": "venue-brisbane-pcyc-lang-park"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.0005286564143,
+          -27.473259331750384
+        ],
+        "type": "Point"
+      },
+      "id": "venue-brisbane-sporting-wheelies",
+      "properties": {
+        "address": "2 Kilroe Street, Milton QLD 4064",
+        "attribution": "© State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+        "clubIds": [
+          "club-brisbane-comeback-kings"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "Sporting Wheelies Para Clubhouse",
+        "precision": "property",
+        "source": "Queensland QSCF property address point",
+        "sourceType": "queensland_qscf",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0",
+        "venueId": "venue-brisbane-sporting-wheelies"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.980011,
+          -27.459022
+        ],
+        "type": "Point"
+      },
+      "id": "venue-brisbane-st-josephs-bardon",
+      "properties": {
+        "address": "41 The Drive, Bardon QLD 4065",
+        "attribution": "© State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display.",
+        "clubIds": [
+          "club-brisbane-lang-park-basketball"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "St Joseph's School (Bardon)",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school details",
+        "sourceType": "official_school_details",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
+        "venueId": "venue-brisbane-st-josephs-bardon"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           152.75533804874632,
           -27.633346422539393
         ],
