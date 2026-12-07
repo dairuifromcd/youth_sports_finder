@@ -1,0 +1,1885 @@
+{
+  "associations": [
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "id": "association-swm-pirates",
+      "name": "South West Metro Pirates Basketball Association",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    }
+  ],
+  "clubVenues": [
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T11:19:39+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-a253b4ec50440153",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-0fbff4fc57ce4918",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+      "venueId": "venue-10379fb3d742ab75"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:19+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-d6bb872061e3eee8",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-13c750efda995c6e",
+      "sourceDate": "2026-11-08",
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
+      "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "activityType": "unconfirmed",
+      "checkedAt": "2026-11-14T11:21:44+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-479c76f0b28537ce",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-157bbd8b3bf57330",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
+      "venueId": "venue-750b17fbc6fea96e"
+    },
+    {
+      "activityType": "unconfirmed",
+      "checkedAt": "2026-11-14T11:21:44+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-38c68b7b874268f3",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-1985784bcb93f274",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
+      "venueId": "venue-741a80f439e18d1d"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "evidenceId": "evidence-bd2306ceb7242f48",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-1c44ba06c5debf92",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "venueId": "venue-668a6062295571cb"
+    },
+    {
+      "activityType": "camp",
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "evidenceId": "evidence-ee8a869f22e45462",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-1c75bfb381cdbdfc",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "evidenceId": "evidence-519801a3396d9071",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-354de7d91d74c7df",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "venueId": "venue-4d10b61f5f39f829"
+    },
+    {
+      "activityType": "camp",
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "evidenceId": "evidence-e0ffb6d3210ee8a0",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-39ce97a3360d017e",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "venueId": "venue-4d10b61f5f39f829"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T11:19:42+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-4a6ea1f8313dd35d",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-3be6c83d72dc2721",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu2.php?id=947170",
+      "venueId": "venue-166a580ca7d505f3"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "evidenceId": "evidence-d1d4e5459e62e105",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-4e1daf76ef963399",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:24:20+00:00",
+      "clubId": "club-a905c6238fa75c01",
+      "evidenceId": "evidence-0c32e671a3217461",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-5ab6f50207a90618",
+      "sourceDate": null,
+      "sourceUrl": "https://www.mycommunitydirectory.com.au/Queensland/Brisbane/Sport/Indoor_Sports/10847/110496/Algester_Hawks_Basketball_Club_Inc_",
+      "venueId": "venue-f9581a5ff5dd2f87"
+    },
+    {
+      "activityType": "unconfirmed",
+      "checkedAt": "2026-11-14T11:21:42+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-639bfc3de0e84762",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-6427b479550fc1e6",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_5da1f4.pdf",
+      "venueId": "venue-4d10b61f5f39f829"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T11:22:53+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "evidenceId": "evidence-24e548cf019e27c6",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-667187ef14aa81e0",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "venueId": "venue-741a80f439e18d1d"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:25+00:00",
+      "clubId": "club-af34fe7e39854aaf",
+      "evidenceId": "evidence-6b32b20464852eef",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-692c44b30251f0f2",
+      "sourceDate": null,
+      "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu5.php?id=946399",
+      "venueId": "venue-8a096bd48a00fe53"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:19+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-04d36bbb77911fc4",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-6b8487f14e4a94a1",
+      "sourceDate": "2026-11-08",
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
+      "venueId": "venue-668a6062295571cb"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "evidenceId": "evidence-9753d0101f7e7a39",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-6be5bd9decc94dfe",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "venueId": "venue-6eddd3cb5691096f"
+    },
+    {
+      "activityType": "camp",
+      "checkedAt": "2026-11-14T11:22:59+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "evidenceId": "evidence-196a6e9db3e0c599",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-74285973f490df3d",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/introduction-of-how-to-join-club-team",
+      "venueId": "venue-668a6062295571cb"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T11:22:53+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "evidenceId": "evidence-2b90e973bb019f32",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-781988a33296af57",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "venueId": "venue-4d5f0f1001e063fd"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T11:22:53+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "evidenceId": "evidence-c878d46abce0fd4b",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-80d42766015a7818",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T11:19:39+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-ef62ab7d24c1d49e",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-88a33ba74dbe98ea",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+      "venueId": "venue-fd51c00fd22806a2"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "evidenceId": "evidence-dc695a93746fdd7a",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-9125ae2992a3dfdd",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "venueId": "venue-dcb51501f9d9cf7d"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:24:20+00:00",
+      "clubId": "club-a905c6238fa75c01",
+      "evidenceId": "evidence-cd1ebee9c0595e61",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-c12d1200041091f0",
+      "sourceDate": null,
+      "sourceUrl": "https://www.mycommunitydirectory.com.au/Queensland/Brisbane/Sport/Indoor_Sports/10847/110496/Algester_Hawks_Basketball_Club_Inc_",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T11:22:53+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "evidenceId": "evidence-10a7ab293caba4a8",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-c69da5d751f1701c",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "venueId": "venue-e185e4d7c037ef44"
+    },
+    {
+      "activityType": "unconfirmed",
+      "checkedAt": "2026-11-14T11:21:38+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "evidenceId": "evidence-44065d0f4fde7c78",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-dc22dab169796ecf",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_c4746d.pdf",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "evidenceId": "evidence-a8fb4d5aa474bfed",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-f23e400587e32e39",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "venueId": "venue-fd51c00fd22806a2"
+    },
+    {
+      "activityType": "competition",
+      "checkedAt": "2026-11-14T11:19:20+00:00",
+      "clubId": "club-738946751486ae10",
+      "evidenceId": "evidence-9cfe72c754d8394c",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-f3b73a801ea5d858",
+      "sourceDate": null,
+      "sourceUrl": "https://www.cannonsbasketball.com/training-information",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "activityType": "camp",
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "evidenceId": "evidence-6024a475b71436ac",
+      "evidenceStatus": "candidate",
+      "id": "club-venue-f4e48b4f342f62ac",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "venueId": "venue-166a580ca7d505f3"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-738946751486ae10",
+      "evidenceId": "evidence-0093728b19fbd4bf",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-7c417fce98bd0a80",
+      "sourceUrl": "https://www.cannonsbasketball.com/",
+      "venueId": "venue-62406adbf51afb65"
+    }
+  ],
+  "clubs": [
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "eligibilityNote": null,
+      "id": "club-a905c6238fa75c01",
+      "name": "Algester Hawks",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "website": null
+    },
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "eligibilityNote": "Official club website lists ages 5–19. Confirm eligibility with the club.",
+      "id": "club-738946751486ae10",
+      "name": "Cannons Southside (Calamvale area)",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://www.cannonsbasketball.com/"
+    },
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "eligibilityNote": null,
+      "id": "club-1558b9149e28871f",
+      "name": "River City Hornets (Mt Gravatt area)",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "website": "https://www.rivercityhornets.com.au/"
+    },
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "eligibilityNote": null,
+      "id": "club-9aa679826dae07cb",
+      "name": "Rochedale Wildcats",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "website": null
+    },
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "eligibilityNote": null,
+      "id": "club-735a3cf4a1a90684",
+      "name": "Runcorn Rockets",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "website": "https://www.rocketsbasketball.com.au/"
+    },
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "eligibilityNote": null,
+      "id": "club-af34fe7e39854aaf",
+      "name": "Sunnybank Hills Hurricanes",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "website": "https://www.sunnybankhillshurricanes.com.au/menu5.php?id=946399"
+    },
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "eligibilityNote": "St. Philomena students only",
+      "id": "club-ae06666c394909cc",
+      "name": "St. Philomena Seawolves",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "website": "https://stphilomena.qld.edu.au/sport/"
+    },
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "eligibilityNote": null,
+      "id": "club-1d7fc48713f3b32c",
+      "name": "Dunk Star Basketball Club",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "website": "https://dunkstar.com.au/pages/contact"
+    }
+  ],
+  "directoryEntries": [
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-12-07",
+      "eligibilityNote": "Official club website lists ages 5–19. Confirm eligibility with the club.",
+      "entityType": "club",
+      "id": "club-738946751486ae10",
+      "name": "Cannons Southside (Calamvale area)",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "status": "investigated",
+      "website": "https://www.cannonsbasketball.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "checkedAt": "2026-11-15T10:06:57+00:00",
+      "id": "evidence-03bf91b02024acf6",
+      "kind": "address_resolution",
+      "sourceUrl": "https://calamvalecc.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/Whole%20College%20Information/College%20Map%202025.pdf",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:19+00:00",
+      "id": "evidence-04d36bbb77911fc4",
+      "kind": "training_relationship",
+      "sourceDate": "2026-11-08",
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-738946751486ae10",
+      "id": "evidence-0ba5bf626f2080fe",
+      "kind": "association_affiliation",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:24:20+00:00",
+      "id": "evidence-0c32e671a3217461",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.mycommunitydirectory.com.au/Queensland/Brisbane/Sport/Indoor_Sports/10847/110496/Algester_Hawks_Basketball_Club_Inc_",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "id": "evidence-10133289e7a12d72",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:53+00:00",
+      "id": "evidence-10a7ab293caba4a8",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-9aa679826dae07cb",
+      "id": "evidence-143107dca18b1fe2",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:59+00:00",
+      "id": "evidence-196a6e9db3e0c599",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/introduction-of-how-to-join-club-team",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-15T10:23:29+00:00",
+      "id": "evidence-1a5fe8e1bc355987",
+      "kind": "address_resolution",
+      "sourceUrl": "https://qld.netball.com.au/contact-us",
+      "venueId": "venue-fd51c00fd22806a2"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "id": "evidence-21101958d720cf9c",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "evidence-21c6795aa763aabb",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:53+00:00",
+      "id": "evidence-24e548cf019e27c6",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:53+00:00",
+      "id": "evidence-2b90e973bb019f32",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-15T09:45:49+00:00",
+      "id": "evidence-2cb7842ec75fc98f",
+      "kind": "address_resolution",
+      "sourceUrl": "https://warrigalroadss.eq.edu.au/our-school/contact-us",
+      "venueId": "venue-dcb51501f9d9cf7d"
+    },
+    {
+      "checkedAt": "2026-11-14T11:21:44+00:00",
+      "id": "evidence-38c68b7b874268f3",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-15T09:46:00+00:00",
+      "id": "evidence-40a69de1bc9ae206",
+      "kind": "address_resolution",
+      "sourceUrl": "https://rochedaleshs.eq.edu.au/our-school/contact-us",
+      "venueId": "venue-4d5f0f1001e063fd"
+    },
+    {
+      "checkedAt": "2026-11-14T11:21:38+00:00",
+      "id": "evidence-44065d0f4fde7c78",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_c4746d.pdf",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T11:21:44+00:00",
+      "id": "evidence-479c76f0b28537ce",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T11:19:42+00:00",
+      "id": "evidence-4a6ea1f8313dd35d",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu2.php?id=947170",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "id": "evidence-519801a3396d9071",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:49+00:00",
+      "id": "evidence-5b2528df27ff7156",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+      "status": "historical"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "id": "evidence-6024a475b71436ac",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-15T09:45:52+00:00",
+      "id": "evidence-621b8a2499c7b5c3",
+      "kind": "address_resolution",
+      "sourceUrl": "https://wishartss.eq.edu.au/our-school/contact-us",
+      "venueId": "venue-e185e4d7c037ef44"
+    },
+    {
+      "checkedAt": "2026-11-14T11:21:42+00:00",
+      "id": "evidence-639bfc3de0e84762",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_5da1f4.pdf",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:25+00:00",
+      "id": "evidence-6b32b20464852eef",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu5.php?id=946399",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:29+00:00",
+      "id": "evidence-6b58940ea3989729",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-15T10:17:48+00:00",
+      "id": "evidence-6c2b4350f39a5de7",
+      "kind": "address_resolution",
+      "sourceUrl": "https://www.eaglessportcomplex.com.au/contact",
+      "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "evidence-6e20a0facf5f8645",
+      "kind": "association_affiliation",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-738946751486ae10",
+      "id": "evidence-740ee4cfc69c2fab",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:29+00:00",
+      "id": "evidence-7543236a44f588da",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-15T10:23:25+00:00",
+      "id": "evidence-84e48f46418e3625",
+      "kind": "address_resolution",
+      "sourceUrl": "https://www.hibiscusstadium.com.au/copy-2-of-venue-hire",
+      "venueId": "venue-668a6062295571cb"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:49+00:00",
+      "id": "evidence-8cf44b16a7f0c0dd",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+      "status": "historical"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:29+00:00",
+      "id": "evidence-95257e40d876ad22",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "id": "evidence-9753d0101f7e7a39",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-af34fe7e39854aaf",
+      "id": "evidence-98418b435e8aca83",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T11:19:20+00:00",
+      "id": "evidence-9cfe72c754d8394c",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.cannonsbasketball.com/training-information",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:29+00:00",
+      "id": "evidence-9d08835d665a1d52",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "evidence-9f3d62fad3f21edb",
+      "kind": "association_affiliation",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T11:19:39+00:00",
+      "id": "evidence-a253b4ec50440153",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "evidence-a67891fffaa3f122",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "evidence-a75a1272bf79d4c6",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "id": "evidence-a8fb4d5aa474bfed",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "id": "evidence-b6789a63f60fee52",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "id": "evidence-b91031ada818d860",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:16+00:00",
+      "id": "evidence-ba7ba83143f01b7d",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.cannonsbasketball.com/",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "id": "evidence-bd2306ceb7242f48",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:29+00:00",
+      "id": "evidence-c275ae3bebcced6e",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-af34fe7e39854aaf",
+      "id": "evidence-c415df6cffbe8d5d",
+      "kind": "association_affiliation",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "evidence-c81b8b9bfef841aa",
+      "kind": "association_affiliation",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:53+00:00",
+      "id": "evidence-c878d46abce0fd4b",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "id": "evidence-caae28338d8d15c9",
+      "kind": "association_affiliation",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:24:20+00:00",
+      "id": "evidence-cd1ebee9c0595e61",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.mycommunitydirectory.com.au/Queensland/Brisbane/Sport/Indoor_Sports/10847/110496/Algester_Hawks_Basketball_Club_Inc_",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:48+00:00",
+      "id": "evidence-ced100eda4be190b",
+      "kind": "address_resolution",
+      "sourceUrl": "https://sunnybankhillsss.eq.edu.au/our-school/contact-us",
+      "venueId": "venue-8a096bd48a00fe53"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "id": "evidence-d1d4e5459e62e105",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-a905c6238fa75c01",
+      "id": "evidence-d226c90cfe42b6f0",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:19+00:00",
+      "id": "evidence-d6bb872061e3eee8",
+      "kind": "training_relationship",
+      "sourceDate": "2026-11-08",
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php?id=942411",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:55+00:00",
+      "id": "evidence-d80bc35b60a587b4",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-closedterm3-sep-holiday-camp-2026-term-4-holiday-camp-is-coming-soon",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:23+00:00",
+      "id": "evidence-dc695a93746fdd7a",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rocketsbasketball.com.au/menu5.php?id=946871",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:34+00:00",
+      "id": "evidence-dca3a31908af640a",
+      "kind": "address_resolution",
+      "sourceUrl": "https://runcornshs.eq.edu.au/our-school/contact-us",
+      "venueId": "venue-4d10b61f5f39f829"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-a905c6238fa75c01",
+      "id": "evidence-e0f58ba6fba70b87",
+      "kind": "association_affiliation",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "id": "evidence-e0ffb6d3210ee8a0",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-15T09:45:40+00:00",
+      "id": "evidence-e24f252f5e619bb4",
+      "kind": "address_resolution",
+      "sourceUrl": "https://strettonsc.eq.edu.au/our-school/contact-us",
+      "venueId": "venue-6eddd3cb5691096f"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:51+00:00",
+      "id": "evidence-ee8a869f22e45462",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-11-14T11:19:39+00:00",
+      "id": "evidence-ef62ab7d24c1d49e",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+      "status": "confirmed_regular"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:49+00:00",
+      "id": "evidence-f222bfbe81af3773",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+      "status": "historical"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "id": "evidence-f8a1dbf2a0caa935",
+      "kind": "junior_eligibility",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-9aa679826dae07cb",
+      "id": "evidence-f99d56394ef4033c",
+      "kind": "association_affiliation",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
+    },
+    {
+      "checkedAt": "2026-11-14T11:22:49+00:00",
+      "id": "evidence-fbf7e202b8fa7f6e",
+      "kind": "training_relationship",
+      "sourceDate": null,
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+      "status": "historical"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-738946751486ae10",
+      "id": "evidence-0093728b19fbd4bf",
+      "kind": "training",
+      "sourceUrl": "https://www.cannonsbasketball.com/",
+      "status": "confirmed_regular",
+      "venueId": "venue-62406adbf51afb65"
+    }
+  ],
+  "reviewItems": [
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-054373485b331adc",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate",
+      "venueId": "venue-4d10b61f5f39f829"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-738946751486ae10",
+      "id": "review-069f216845ae4634",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.cannonsbasketball.com/",
+      "status": "resolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-080591a6438c73e0",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "status": "candidate",
+      "venueId": "venue-741a80f439e18d1d"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "review-10193b37b96ae127",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://stphilomena.qld.edu.au/sport/",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-11811bffd7b690c6",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6c944a.pdf",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-194ad1116c2b7ada",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://www.facebook.com/profile.php?id=61553293346459",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-216551028ca4a18e",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_589f21.pdf",
+      "status": "candidate",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-216a20f063547e2d",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu5.php",
+      "status": "candidate",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-738946751486ae10",
+      "id": "review-26fea54114bb2aa6",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.cannonsbasketball.com/training-information",
+      "status": "resolved",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-2c8bd42f9d784e0f",
+      "reason": "Historical training information",
+      "sourceUrl": "https://dunkstar.com.au/pages/2026-term3-training",
+      "status": "historical",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-2d7187b91b330133",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate",
+      "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-34ac80dbcef7d3e7",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate",
+      "venueId": "venue-4d5f0f1001e063fd"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-37a0f749863540ae",
+      "reason": "Historical training information",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+      "status": "historical",
+      "venueId": "venue-4d5f0f1001e063fd"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-40a6cfea8b28d03a",
+      "reason": "Historical training information",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+      "status": "historical",
+      "venueId": "venue-e185e4d7c037ef44"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "review-424fb0c21361fa6f",
+      "reason": "Historical training information",
+      "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2025/03/2025_SchoolFees.pdf",
+      "status": "historical",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-4450ab556f3c3989",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate",
+      "venueId": "venue-166a580ca7d505f3"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-47afa9004a803d24",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/menu2.php?id=947170",
+      "status": "candidate",
+      "venueId": "venue-166a580ca7d505f3"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-50a9c4c6906350c9",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-a905c6238fa75c01",
+      "id": "review-56b676e6e805c23a",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.mycommunitydirectory.com.au/Queensland/Brisbane/Sport/Indoor_Sports/10847/110496/Algester_Hawks_Basketball_Club_Inc_",
+      "status": "candidate",
+      "venueId": "venue-f9581a5ff5dd2f87"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-5798ea65f7ae92fd",
+      "reason": "Historical training information",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+      "status": "historical",
+      "venueId": "venue-741a80f439e18d1d"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "review-580a5bcb615ead06",
+      "reason": "Historical training information",
+      "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2023/06/St-Philomena-School-Banner.webp",
+      "status": "historical",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "id": "review-5c3d2ce2be5af28d",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "http://www.webeehost.com/common/team_app.png",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-6179d8a868404f90",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_c4746d.pdf",
+      "status": "candidate",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-64c7cb103ab88bdd",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_5da1f4.pdf",
+      "status": "candidate",
+      "venueId": "venue-4d10b61f5f39f829"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-6797e55c723e0d14",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate",
+      "venueId": "venue-741a80f439e18d1d"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-af34fe7e39854aaf",
+      "id": "review-6da6599b1fd41f7d",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu7.php?id=947106",
+      "status": "candidate",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-9aa679826dae07cb",
+      "id": "review-729e7604b6d8bbbd",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://www.facebook.com/people/Rochedale-Wildcats-Basketball-Club-Inc/100075580674744/",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-75143c52b5a1f4a7",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6c944a.pdf",
+      "status": "candidate",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-78e17c116ed5d651",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_589f21.pdf",
+      "status": "candidate",
+      "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-7cd4ca5e8f712e8f",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/introduction-of-how-to-join-club-team",
+      "status": "candidate",
+      "venueId": "venue-668a6062295571cb"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-86d77bf816209cd4",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate",
+      "venueId": "venue-741a80f439e18d1d"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-af34fe7e39854aaf",
+      "id": "review-89496f155e7b73d6",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://www.facebook.com/SunnybankHillsHurricanes/",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-a905c6238fa75c01",
+      "id": "review-8acf54f98096790d",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://www.mycommunitydirectory.com.au/Manage/TeamComments",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-92998f9dc642fa4c",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/dunk-star-club-team-2026",
+      "status": "candidate",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "review-931fe2e2f711c24f",
+      "reason": "Historical training information",
+      "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2026/05/Calendar-2026-Final-.pdf",
+      "status": "historical",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-98aa5606c0738611",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
+      "status": "candidate",
+      "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-af34fe7e39854aaf",
+      "id": "review-9da81230f621a44d",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu2.php?id=946396",
+      "status": "candidate",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-735a3cf4a1a90684",
+      "id": "review-a42c3dc2966cd24e",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://www.facebook.com/runcornrocket/",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-a905c6238fa75c01",
+      "id": "review-a4efd2256c65ef4b",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.mycommunitydirectory.com.au/Queensland/Brisbane/Sport/Indoor_Sports/10847/110496/Algester_Hawks_Basketball_Club_Inc_",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-a984259d5fc40da2",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate",
+      "venueId": "venue-4d10b61f5f39f829"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-ab4f362d2be0c6ce",
+      "reason": "Historical training information",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026Term3E2.jpg?v=1784444852",
+      "status": "historical",
+      "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-9aa679826dae07cb",
+      "id": "review-aeae39cbb834a984",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://rochedaleshs.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/RAS/ras-prospectus.pdf",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-738946751486ae10",
+      "id": "review-b6dedb7791434faf",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.cannonsbasketball.com/training-information",
+      "status": "resolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "review-c5b5503674c26502",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2025/04/Parents-Handbook-2025.pdf",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "review-c908a238dadb82fd",
+      "reason": "Historical training information",
+      "sourceUrl": "https://stphilomena.qld.edu.au/wp-content/uploads/2018/06/Declaration-Information-Authority_AFA-Claim-Form.pdf",
+      "status": "historical",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-d65bd13903f6aacf",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
+      "status": "candidate",
+      "venueId": "venue-750b17fbc6fea96e"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-9aa679826dae07cb",
+      "id": "review-dad53499dd8c2fbb",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://rochedaleshs.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/RAS/ras-prospectus.pdf",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-e2ef96a12f649f32",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate",
+      "venueId": "venue-e185e4d7c037ef44"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-a905c6238fa75c01",
+      "id": "review-e5cff77a211d2a70",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.mycommunitydirectory.com.au/Queensland/Brisbane/Sport/Indoor_Sports/10847/110496/Algester_Hawks_Basketball_Club_Inc_",
+      "status": "candidate",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-e63cfa132afcdb51",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-738946751486ae10",
+      "id": "review-e7aa20d705aedc67",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.cannonsbasketball.com/",
+      "status": "resolved",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-ed770948b2b397e7",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://dunkstar.com.au/",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-f0bb4be758b0a195",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/2026-term4-training",
+      "status": "candidate",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-af34fe7e39854aaf",
+      "id": "review-f133f92f15b0f38e",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.sunnybankhillshurricanes.com.au/menu2.php?id=946396",
+      "status": "candidate",
+      "venueId": "venue-8a096bd48a00fe53"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-f38868789e63a0fe",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/contact",
+      "status": "candidate",
+      "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-f4a9c016a605da2c",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_4_C942411_2026-11-08_3a7754.pdf",
+      "status": "candidate",
+      "venueId": "venue-10379fb3d742ab75"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1d7fc48713f3b32c",
+      "id": "review-f7d4c17764b8440b",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
+      "status": "candidate",
+      "venueId": "venue-4d5f0f1001e063fd"
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-ae06666c394909cc",
+      "id": "review-f94d4dc47ab22a05",
+      "reason": "Source unavailable or requires review",
+      "sourceUrl": "https://www.facebook.com/p/St-Philomena-School-100063194593011/",
+      "status": "unresolved",
+      "venueId": null
+    },
+    {
+      "checkedAt": "2026-11-14T09:22:13+00:00",
+      "clubId": "club-1558b9149e28871f",
+      "id": "review-fcedbc5b99ad33fd",
+      "reason": "Current regular training requires verification",
+      "sourceUrl": "https://www.rivercityhornets.com.au/upload_files/rivercityhornets_files_CONTENT_5_6ded62.pdf",
+      "status": "candidate",
+      "venueId": "venue-741a80f439e18d1d"
+    }
+  ],
+  "summary": {
+    "associationCount": 1,
+    "baselineAdditional": [],
+    "baselineMissing": [],
+    "checkedAt": "2026-12-07",
+    "clubCount": 8,
+    "clubsAttempted": 8,
+    "clubsWithConfirmedTraining": 5,
+    "confirmedRelationships": 13,
+    "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+    "directoryEntryCount": 1,
+    "gnafMatchedVenues": 0,
+    "gnafStatus": "Not Verified — no usable real G-NAF match",
+    "limitations": [
+      "Source-backed regular club training. Confirm current arrangements with the club.",
+      "Campus and property points are approximate."
+    ],
+    "mappedVenues": 10,
+    "officialCampusCoordinates": 7,
+    "officialSportsCoordinates": 0,
+    "offline": true,
+    "openGeospatialCoordinates": 1,
+    "pipelineVersion": "training-coverage-integration-1",
+    "plsCoordinates": 2,
+    "processedSources": {
+      "facebook": 0,
+      "html": 23,
+      "image": 4,
+      "pdf": 14
+    },
+    "reviewQueueItems": 59,
+    "runAt": "2026-11-15T12:33:46+00:00",
+    "sourceCoverage": {
+      "club-1558b9149e28871f": {
+        "facebook": 0,
+        "html": 4,
+        "image": 0,
+        "pdf": 6
+      },
+      "club-1d7fc48713f3b32c": {
+        "facebook": 1,
+        "html": 15,
+        "image": 2,
+        "pdf": 0
+      },
+      "club-735a3cf4a1a90684": {
+        "facebook": 1,
+        "html": 9,
+        "image": 1,
+        "pdf": 0
+      },
+      "club-738946751486ae10": {
+        "facebook": 0,
+        "html": 2,
+        "image": 0,
+        "pdf": 0
+      },
+      "club-9aa679826dae07cb": {
+        "facebook": 1,
+        "html": 1,
+        "image": 0,
+        "pdf": 1
+      },
+      "club-a905c6238fa75c01": {
+        "facebook": 1,
+        "html": 7,
+        "image": 0,
+        "pdf": 0
+      },
+      "club-ae06666c394909cc": {
+        "facebook": 1,
+        "html": 1,
+        "image": 2,
+        "pdf": 10
+      },
+      "club-af34fe7e39854aaf": {
+        "facebook": 1,
+        "html": 5,
+        "image": 0,
+        "pdf": 0
+      }
+    },
+    "uniqueTrainingVenues": 10,
+    "verifiedFallbackCoordinates": 10,
+    "visualReviewedSources": {
+      "facebook": 0,
+      "html": 0,
+      "image": 1,
+      "pdf": 1
+    }
+  },
+  "venues": [
+    {
+      "address": "HIBISCUS SPORTS COMPLEX EAGLES SPORTS COMPLEX (full address unresolved)",
+      "coordinates": null,
+      "id": "venue-10379fb3d742ab75",
+      "name": "HIBISCUS SPORTS COMPLEX EAGLES SPORTS COMPLEX",
+      "suburb": ""
+    },
+    {
+      "address": "Mansfield State High School (full address unresolved)",
+      "coordinates": null,
+      "id": "venue-166a580ca7d505f3",
+      "name": "Mansfield State High School",
+      "suburb": ""
+    },
+    {
+      "address": "132 Hill Road, Runcorn QLD 4113",
+      "addressSourceUrl": "https://runcornshs.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "centreCode": "2167",
+        "checkedAt": "2026-11-14T09:28:21+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.592679444474147,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 153.07801601298289,
+        "matchedAddress": "132 Hill Road, Runcorn QLD 4113",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272167%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched",
+      "id": "venue-4d10b61f5f39f829",
+      "name": "Runcorn State High School",
+      "suburb": "Runcorn"
+    },
+    {
+      "address": "249 Priestdale Road, Rochedale QLD 4123",
+      "addressSourceUrl": "https://rochedaleshs.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "centreCode": "2158",
+        "checkedAt": "2026-11-15T10:07:12+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.585613447788706,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 153.11149801226853,
+        "matchedAddress": "249 Priestdale Road, Rochedale QLD 4123",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code%3D%272158%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched",
+      "id": "venue-4d5f0f1001e063fd",
+      "name": "Rochedale State High School",
+      "suburb": "Rochedale"
+    },
+    {
+      "address": "11 Hamish Street, Calamvale QLD 4116",
+      "addressSourceUrl": "https://calamvalecc.eq.edu.au/SupportAndResources/FormsAndDocuments/Documents/Whole%20College%20Information/College%20Map%202025.pdf",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "centreCode": "1699",
+        "checkedAt": "2026-11-15T10:07:08+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.625683446204448,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 153.04290501659273,
+        "matchedAddress": "11 Hamish Street, Calamvale QLD 4116",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271699%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched",
+      "id": "venue-62406adbf51afb65",
+      "name": "Calamvale Community College",
+      "suburb": "Calamvale"
+    },
+    {
+      "address": "90 Klumpp Road, Upper Mount Gravatt QLD 4122",
+      "addressSourceUrl": "https://www.hibiscusstadium.com.au/copy-2-of-venue-hire",
+      "coordinates": {
+        "attribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance.",
+        "checkedAt": "2026-11-15T10:23:30+00:00",
+        "coordinateMethod": "verified_polygon_centroid",
+        "dataCurrency": "Recreation areas revision 2026-09-23; geometry 2023-05-21; attributes 2022-09-26",
+        "featureId": "111008000014840",
+        "latitude": -27.552877065672945,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Location/Places/FeatureServer/16/metadata?f=html&format=default",
+        "longitude": 153.0726697522462,
+        "matchedAddress": "90 Klumpp Road, Upper Mount Gravatt QLD 4122",
+        "precision": "property",
+        "source": "Queensland Recreation areas — verified sports complex polygon (derived property point)",
+        "sourceType": "verified_open_geospatial_fallback",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/MapServer/260/query?where=pfi%3D%27111008000014840%27&outFields=%2A&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_verified_open_geospatial_fallback",
+      "gnafStatus": "unmatched",
+      "id": "venue-668a6062295571cb",
+      "name": "Hibiscus Stadium",
+      "suburb": "Upper Mount Gravatt"
+    },
+    {
+      "address": "990 Gowan Road, Stretton QLD 4116",
+      "addressSourceUrl": "https://strettonsc.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "campus": "Gowan Campus (P-6)",
+        "centreCode": "5554",
+        "checkedAt": "2026-11-15T10:07:09+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.638006443804628,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 153.05786501241474,
+        "matchedAddress": "990 Gowan Road, Stretton QLD 4116",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%275554%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched",
+      "id": "venue-6eddd3cb5691096f",
+      "name": "Stretton State College Junior Campus",
+      "suburb": "Stretton"
+    },
+    {
+      "address": "Hibiscus Sports Complex (full address unresolved)",
+      "coordinates": null,
+      "id": "venue-741a80f439e18d1d",
+      "name": "Hibiscus Sports Complex",
+      "suburb": ""
+    },
+    {
+      "address": "Hibisous Stadium (full address unresolved)",
+      "coordinates": null,
+      "id": "venue-750b17fbc6fea96e",
+      "name": "Hibisous Stadium",
+      "suburb": ""
+    },
+    {
+      "address": "77 Symons Road, Sunnybank Hills QLD 4109",
+      "addressSourceUrl": "https://sunnybankhillsss.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "centreCode": "1889",
+        "checkedAt": "2026-11-14T09:24:25+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.595187445304926,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 153.05624601801367,
+        "matchedAddress": "77 Symons Road, Sunnybank Hills QLD 4109",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271889%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched",
+      "id": "venue-8a096bd48a00fe53",
+      "name": "Sunnybank Hills State School",
+      "suburb": "Sunnybank Hills"
+    },
+    {
+      "address": "109 Weedon Street West, Mansfield QLD 4122",
+      "addressSourceUrl": "https://www.eaglessportcomplex.com.au/contact",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+        "checkedAt": "2026-11-15T12:29:55+00:00",
+        "coordinateMethod": "qscf_wgs84_point_after_pls_property_verification",
+        "crsProvenance": {
+          "method": "Per-record PLS raw coordinates agree with QSCF EPSG:7844 within 1.1e-8 degrees; use same address_pid QSCF geometry requested in EPSG:4326. No global PLS datum assumption.",
+          "originalCoordinates": [
+            153.11431712,
+            -27.54451534
+          ],
+          "outputCrs": "EPSG:4326",
+          "plsDeclaredCrs": null,
+          "qscfAddressId": 3080005,
+          "verificationSources": [
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=7844&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=4326&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/120/query?where=lotplan%3D%2770SP250398%27&outFields=%2A&outSR=7844&returnZ=false&f=json"
+          ],
+          "verifiedRawCrs": "EPSG:7844"
+        },
+        "geocodeType": "PC",
+        "latitude": -27.544515343748888,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.1143171151774,
+        "lotPlan": "70SP250398",
+        "matchConfidence": 100,
+        "matchedAddress": "109 Weedon Street West, Mansfield QLD 4122",
+        "precision": "property",
+        "source": "Queensland PLS",
+        "sourceType": "queensland_pls",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/property-location-service",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_queensland_pls",
+      "gnafStatus": "unmatched",
+      "id": "venue-d96fded6daf0bc6b",
+      "name": "Eagles Sports Complex",
+      "suburb": "Mansfield"
+    },
+    {
+      "address": "314 Warrigal Road, Eight Mile Plains QLD 4113",
+      "addressSourceUrl": "https://warrigalroadss.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "centreCode": "1885",
+        "checkedAt": "2026-11-15T10:07:10+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.587004456172124,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 153.085398011906,
+        "matchedAddress": "314 Warrigal Road, Eight Mile Plains QLD 4113",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271885%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "unmatched",
+      "id": "venue-dcb51501f9d9cf7d",
+      "name": "Warrigal Road State School",
+      "suburb": "Eight Mile Plains"
+    },
+    {
+      "address": "Morella Street, Wishart QLD 4122",
+      "addressSourceUrl": "https://wishartss.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
+        "centreCode": "0633",
+        "checkedAt": "2026-11-15T10:07:11+00:00",
+        "dataCurrency": "22/07/2026",
+        "latitude": -27.54957945079753,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "longitude": 153.09454202266357,
+        "matchedAddress": "Morella Street, Wishart QLD 4122",
+        "precision": "school_campus",
+        "source": "Queensland Department of Education school location (campus fallback)",
+        "sourceType": "official_school_campus",
+        "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%270633%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_official_school_campus",
+      "gnafStatus": "incomplete_address",
+      "id": "venue-e185e4d7c037ef44",
+      "name": "Wishart State School",
+      "suburb": "Wishart"
+    },
+    {
+      "address": "School name only; full address not resolved",
+      "coordinates": null,
+      "id": "venue-f9581a5ff5dd2f87",
+      "name": "Yugumbir State School",
+      "suburb": "Regents Park"
+    },
+    {
+      "address": "590 Mains Road, Nathan QLD 4111",
+      "addressSourceUrl": "https://qld.netball.com.au/contact-us",
+      "coordinates": {
+        "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display.",
+        "checkedAt": "2026-11-15T12:29:59+00:00",
+        "coordinateMethod": "qscf_wgs84_point_after_pls_property_verification",
+        "crsProvenance": {
+          "method": "Per-record PLS raw coordinates agree with QSCF EPSG:7844 within 1.1e-8 degrees; use same address_pid QSCF geometry requested in EPSG:4326. No global PLS datum assumption.",
+          "originalCoordinates": [
+            153.06178651,
+            -27.55820328
+          ],
+          "outputCrs": "EPSG:4326",
+          "plsDeclaredCrs": null,
+          "qscfAddressId": 2632034,
+          "verificationSources": [
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=7844&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/0/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=4326&returnZ=false&f=json",
+            "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/QSCF_LandParcelPropertyFramework/FeatureServer/120/query?where=lotplan%3D%274SP272422%27&outFields=%2A&outSR=7844&returnZ=false&f=json"
+          ],
+          "verifiedRawCrs": "EPSG:7844"
+        },
+        "geocodeType": "PC",
+        "latitude": -27.558203278570577,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "longitude": 153.06178650909837,
+        "lotPlan": "4SP272422",
+        "matchConfidence": 100,
+        "matchedAddress": "590 Mains Road, Nathan QLD 4111",
+        "precision": "property",
+        "source": "Queensland PLS",
+        "sourceType": "queensland_pls",
+        "sourceUrl": "https://www.data.qld.gov.au/dataset/property-location-service",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched_queensland_pls",
+      "gnafStatus": "unmatched",
+      "id": "venue-fd51c00fd22806a2",
+      "name": "Nissan Arena",
+      "suburb": "Nathan"
+    }
+  ]
+}

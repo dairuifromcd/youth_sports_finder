@@ -1,0 +1,9 @@
+{
+  "baselineCommit": "9d90ca81badb167ccb2f0cbc5b081de5fbe13e39",
+  "checkedAt": "2026-12-07",
+  "pipelineVersion": "training-coverage-integration-1",
+  "previousPath": "data/v2/inputs/logan-basketball.json",
+  "previousSha256": "e4dbcd7e4b157aaa9be42edd27b3a5ab02e1c4e8fd5e45298372777c6c7e75e7",
+  "snapshotSha256": "606e73f2d7698290a4ca86db9c321758fdadd0275d1227875e1320b23e8e6405",
+  "source": "Owner-accepted training coverage delta with directory, review and coordinate checks"
+}

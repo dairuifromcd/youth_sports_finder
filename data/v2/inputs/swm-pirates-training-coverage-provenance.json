@@ -1,0 +1,9 @@
+{
+  "baselineCommit": "9d90ca81badb167ccb2f0cbc5b081de5fbe13e39",
+  "checkedAt": "2026-12-07",
+  "pipelineVersion": "training-coverage-integration-1",
+  "previousPath": "public/data/v2/pilot.json",
+  "previousSha256": "9f168c3ed65620e756cc13cb5705c85b6571245c38560750c8f8345e158f6c44",
+  "snapshotSha256": "e703703745d165e29d7082610a75f5d6bd92e1ee60642a1b5cb2283b72ca18f7",
+  "source": "Owner-accepted training coverage delta with directory, review and coordinate checks"
+}

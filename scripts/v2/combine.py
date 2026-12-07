@@ -26,6 +26,7 @@ OUTPUT = ROOT / COMBINED
 APPROVED_CONFIG_SHA256 = '36f2ab0541c6ef440f62c46651f0008c6b2652b5d02fc28de7421718092d9e72'
 APPROVED_CONFIG_V2_SHA256 = '2216d4fc5c31fca0ef475a5f6ba87b71fe39a36e3bb3c88fe67a2c1e46cdd3b2'
 APPROVED_CONFIG_V3_SHA256 = 'ca01643bdc605bfddff31ba35e436cfba63ee800ebab58064e43cfde4fd98580'
+APPROVED_CONFIG_V4_SHA256 = 'c5ea18472096b4797d02fecfe67fbf519f6e4134dad12c87332945ece54a991c'
 GROUPS = ('associations', 'clubs', 'venues', 'clubVenues', 'evidence', 'reviewItems', 'directoryEntries')
 FIELDS = {
     'associations': 'id name sourceUrl checkedAt',
@@ -302,6 +303,7 @@ def load_inputs(config_path=DEFAULT_CONFIG):
     config_body = local_path(ROOT, config_path).read_bytes()
     if hashlib.sha256(config_body).hexdigest() not in (
         APPROVED_CONFIG_SHA256, APPROVED_CONFIG_V2_SHA256, APPROVED_CONFIG_V3_SHA256,
+        APPROVED_CONFIG_V4_SHA256,
     ):
         raise ValueError('Unapproved combined configuration')
     config = json.loads(config_body)

@@ -2,9 +2,9 @@
   "associationCount": 5,
   "checkedAt": "2026-12-07",
   "clubCount": 51,
-  "clubsWithConfirmedTraining": 20,
-  "confirmedRelationships": 39,
-  "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+  "clubsWithConfirmedTraining": 27,
+  "confirmedRelationships": 49,
+  "coordinateAttribution": "Wikidata contributors. Approximate point adapted for map display. | Wikipedia contributors. Approximate point adapted for map display. | © Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © Moreton Bay City Council 2024. Approximate point adapted for map display. | © OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display. | © OpenStreetMap contributors. ODbL 1.0. Approximate property point. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland, Property Location Service. Approximate point adapted for map display.",
   "gnafStatus": "Not Verified — no usable real G-NAF match",
   "historicalRelationships": 1,
   "identityConflicts": [],
@@ -13,32 +13,32 @@
     "Campus/property coordinates are approximate, not hall entrances.",
     "Training locations may vary by team and age group. Contact the club for current arrangements."
   ],
-  "mapMarkerCount": 28,
-  "mappedVenues": 28,
+  "mapMarkerCount": 41,
+  "mappedVenues": 41,
   "perAssociation": [
     {
       "associationId": "association-swm-pirates",
       "clubCount": 8,
-      "confirmedRelationships": 12,
+      "confirmedRelationships": 13,
       "mappedVenues": 10
     },
     {
       "associationId": "association-northside-wizards",
       "clubCount": 8,
-      "confirmedRelationships": 5,
-      "mappedVenues": 4
+      "confirmedRelationships": 12,
+      "mappedVenues": 12
     },
     {
       "associationId": "association-ipswich-basketball",
       "clubCount": 8,
-      "confirmedRelationships": 4,
-      "mappedVenues": 2
+      "confirmedRelationships": 6,
+      "mappedVenues": 6
     },
     {
       "associationId": "association-logan-basketball",
       "clubCount": 8,
       "confirmedRelationships": 12,
-      "mappedVenues": 6
+      "mappedVenues": 7
     },
     {
       "associationId": "association-brisbane-basketball",
@@ -48,10 +48,10 @@
     }
   ],
   "pipelineVersion": "combined-v1",
-  "relationshipCount": 59,
+  "relationshipCount": 69,
   "reviewQueueItems": 102,
-  "uniqueTrainingVenues": 32,
-  "venueEntities": 41,
+  "uniqueTrainingVenues": 41,
+  "venueEntities": 49,
   "venueMatches": [],
-  "venueRecords": 41
+  "venueRecords": 49
 }

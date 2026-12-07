@@ -1,0 +1,9 @@
+{
+  "baselineCommit": "9d90ca81badb167ccb2f0cbc5b081de5fbe13e39",
+  "checkedAt": "2026-12-07",
+  "pipelineVersion": "training-coverage-integration-1",
+  "previousPath": "data/v2/inputs/ipswich-basketball.json",
+  "previousSha256": "05e47280f2afe06e9fd4728d7d7f64f8e71845bedae4ee2feb2e815e339fe4c9",
+  "snapshotSha256": "e1f879614f89f9972a4af894d07b7791d5481b284edc443738851e9e9d2d22e1",
+  "source": "Owner-accepted training coverage delta with directory, review and coordinate checks"
+}

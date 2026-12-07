@@ -133,6 +133,16 @@
     },
     {
       "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-41b21cd42312e54f",
+      "evidenceId": "evidence-aed168d630e8f189",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-24d62a733087de31",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "venueId": "venue-95f73eeba9f21647"
+    },
+    {
+      "activityType": "regular_team_training",
       "checkedAt": "2026-11-14T09:22:23+00:00",
       "clubId": "club-735a3cf4a1a90684",
       "evidenceId": "evidence-519801a3396d9071",
@@ -163,6 +173,26 @@
       "sourceDate": null,
       "sourceUrl": "https://www.rivercityhornets.com.au/menu2.php?id=947170",
       "venueId": "venue-166a580ca7d505f3"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-5156cd640fc14172",
+      "evidenceId": "evidence-b919ca1f20eabbaf",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-44f604156c959ada",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/everton-timberwolves/",
+      "venueId": "venue-1028d282c293eee8"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-41b21cd42312e54f",
+      "evidenceId": "evidence-98ed04640a9bf58a",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-491f6978cc0f74f4",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "venueId": "venue-c1a0af489a0e524d"
     },
     {
       "activityType": "regular_team_training",
@@ -287,6 +317,16 @@
     },
     {
       "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-738946751486ae10",
+      "evidenceId": "evidence-0093728b19fbd4bf",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-7c417fce98bd0a80",
+      "sourceUrl": "https://www.cannonsbasketball.com/",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
+      "activityType": "regular_team_training",
       "checkedAt": "2026-11-16T06:41:26+00:00",
       "clubId": "club-22ba73cff78eb9b0",
       "evidenceId": "evidence-9ee8d03043c3c9e7",
@@ -306,6 +346,16 @@
       "sourceDate": null,
       "sourceUrl": "https://cdn.shopify.com/s/files/1/0788/2296/5466/files/2026T4-1.jpg?v=1789086976",
       "venueId": "venue-d96fded6daf0bc6b"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-adcdda86990a4784",
+      "evidenceId": "evidence-e39fc4d80181c2d2",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-80e7eda285cf9e39",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/tigers/",
+      "venueId": "venue-368e74cee8cca704"
     },
     {
       "activityType": "regular_team_training",
@@ -342,6 +392,16 @@
     },
     {
       "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-41b21cd42312e54f",
+      "evidenceId": "evidence-0f07340a0c05873b",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-92cda268e1c26eed",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "venueId": "venue-27a305f89d92235e"
+    },
+    {
+      "activityType": "regular_team_training",
       "checkedAt": "2026-11-16T06:41:26+00:00",
       "clubId": "club-81fb033dd68f9b73",
       "evidenceId": "evidence-e5f0941520515863",
@@ -350,6 +410,16 @@
       "sourceDate": null,
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
       "venueId": "venue-d6eff62f49f2a1f9"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-f23e0a9ae08734ce",
+      "evidenceId": "evidence-dd1e1bdb7523fe67",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-acadfd8ad55809a3",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/brendale-bobcats/",
+      "venueId": "venue-ddf22605659eee36"
     },
     {
       "activityType": "regular_team_training",
@@ -418,6 +488,16 @@
       "venueId": "venue-c0d08a71af1fd6d1"
     },
     {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-15e657747905c57e",
+      "evidenceId": "evidence-17d9c553164d14f5",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-d713204bef340bd0",
+      "sourceUrl": "https://ripleyvalleybc.majestri.com.au/wspregistration.aspx",
+      "venueId": "venue-bab2c42068e129c1"
+    },
+    {
       "activityType": "unconfirmed",
       "checkedAt": "2026-11-14T11:21:38+00:00",
       "clubId": "club-1558b9149e28871f",
@@ -438,6 +518,16 @@
       "sourceDate": null,
       "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
       "venueId": "venue-ccb0e65f7ad91809"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-15e657747905c57e",
+      "evidenceId": "evidence-2d83d2baba542fe0",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-ea9bcf2743dd421f",
+      "sourceUrl": "https://ripleyvalleybc.majestri.com.au/wspregistration.aspx",
+      "venueId": "venue-40abaa53d27f3898"
     },
     {
       "activityType": "regular_team_training",
@@ -471,6 +561,16 @@
       "sourceDate": null,
       "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
       "venueId": "venue-166a580ca7d505f3"
+    },
+    {
+      "activityType": "regular_team_training",
+      "checkedAt": "2026-12-07",
+      "clubId": "club-01804ec0fd98e7d9",
+      "evidenceId": "evidence-a8a5798f367ff785",
+      "evidenceStatus": "confirmed_regular",
+      "id": "club-venue-ff2f801fcdbc699e",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/northlakes-hawks/",
+      "venueId": "venue-0a64aacb1817d5ed"
     },
     {
       "activityType": "regular_team_training",
@@ -690,7 +790,7 @@
       "id": "club-01804ec0fd98e7d9",
       "name": "North Lakes Hawks Basketball Club",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "trainingInvestigationStatus": "not_investigated",
+      "trainingInvestigationStatus": "confirmed",
       "website": "https://northsidewizards.com/players/junior-club/northlakes-hawks/"
     },
     {
@@ -725,12 +825,18 @@
     {
       "associationId": "association-ipswich-basketball",
       "checkedAt": "2026-11-16T06:41:26+00:00",
-      "eligibilityNote": "Association-listed Club; junior eligibility is unresolved in the approved directory source.",
+      "eligibilityNote": "Club registration lists junior teams U10–U18. Confirm eligibility with the club.",
       "id": "club-15e657747905c57e",
       "name": "Ripley Valley Thunder Basketball Club",
+      "officialEntries": [
+        {
+          "type": "website",
+          "url": "https://ripleyvalleybc.com.au/"
+        }
+      ],
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-      "trainingInvestigationStatus": "unresolved",
-      "website": "https://ipswichbasketball.com.au/our-clubs"
+      "trainingInvestigationStatus": "confirmed",
+      "website": "https://ripleyvalleybc.com.au/"
     },
     {
       "associationId": "association-northside-wizards",
@@ -768,7 +874,7 @@
       "id": "club-41b21cd42312e54f",
       "name": "Panthers Basketball Club (Bracken Ridge)",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "trainingInvestigationStatus": "not_investigated",
+      "trainingInvestigationStatus": "confirmed",
       "website": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/"
     },
     {
@@ -778,7 +884,7 @@
       "id": "club-5156cd640fc14172",
       "name": "Everton Timberwolves",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "trainingInvestigationStatus": "not_investigated",
+      "trainingInvestigationStatus": "confirmed",
       "website": "https://northsidewizards.com/players/junior-club/everton-timberwolves/"
     },
     {
@@ -803,10 +909,11 @@
     {
       "associationId": "association-swm-pirates",
       "checkedAt": "2026-11-14T09:22:13+00:00",
-      "eligibilityNote": null,
+      "eligibilityNote": "Official club website lists ages 5–19. Confirm eligibility with the club.",
       "id": "club-738946751486ae10",
       "name": "Cannons Southside (Calamvale area)",
       "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "trainingInvestigationStatus": "confirmed",
       "website": "https://www.cannonsbasketball.com/"
     },
     {
@@ -864,7 +971,7 @@
       "id": "club-adcdda86990a4784",
       "name": "Tigers Basketball Club (Clontarf)",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "trainingInvestigationStatus": "not_investigated",
+      "trainingInvestigationStatus": "confirmed",
       "website": "https://northsidewizards.com/players/junior-club/tigers/"
     },
     {
@@ -1207,7 +1314,7 @@
       "id": "club-f23e0a9ae08734ce",
       "name": "Brendale Bobcats Basketball Club",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "trainingInvestigationStatus": "not_investigated",
+      "trainingInvestigationStatus": "confirmed",
       "website": "https://northsidewizards.com/players/junior-club/brendale-bobcats/"
     },
     {
@@ -1384,13 +1491,13 @@
   "directoryEntries": [
     {
       "associationId": "association-northside-wizards",
-      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "checkedAt": "2026-12-07",
       "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
       "entityType": "club",
       "id": "club-01804ec0fd98e7d9",
       "name": "North Lakes Hawks Basketball Club",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "status": "not_investigated",
+      "status": "investigated",
       "website": "https://northsidewizards.com/players/junior-club/northlakes-hawks/"
     },
     {
@@ -1417,14 +1524,14 @@
     },
     {
       "associationId": "association-ipswich-basketball",
-      "checkedAt": "2026-11-16T06:41:26+00:00",
-      "eligibilityNote": "Association-listed Club; junior eligibility is unresolved in the approved directory source.",
-      "entityType": "ambiguous_eligibility",
+      "checkedAt": "2026-12-07",
+      "eligibilityNote": "Club registration lists junior teams U10–U18. Confirm eligibility with the club.",
+      "entityType": "club",
       "id": "club-15e657747905c57e",
       "name": "Ripley Valley Thunder Basketball Club",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-      "status": "not_investigated",
-      "website": "https://ipswichbasketball.com.au/our-clubs"
+      "status": "investigated",
+      "website": "https://ripleyvalleybc.com.au/"
     },
     {
       "associationId": "association-northside-wizards",
@@ -1450,24 +1557,24 @@
     },
     {
       "associationId": "association-northside-wizards",
-      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "checkedAt": "2026-12-07",
       "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
       "entityType": "club",
       "id": "club-41b21cd42312e54f",
       "name": "Panthers Basketball Club (Bracken Ridge)",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "status": "not_investigated",
+      "status": "investigated",
       "website": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/"
     },
     {
       "associationId": "association-northside-wizards",
-      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "checkedAt": "2026-12-07",
       "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
       "entityType": "club",
       "id": "club-5156cd640fc14172",
       "name": "Everton Timberwolves",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "status": "not_investigated",
+      "status": "investigated",
       "website": "https://northsidewizards.com/players/junior-club/everton-timberwolves/"
     },
     {
@@ -1480,6 +1587,17 @@
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
       "status": "not_investigated",
       "website": "https://ipswichbasketball.com.au/our-clubs"
+    },
+    {
+      "associationId": "association-swm-pirates",
+      "checkedAt": "2026-12-07",
+      "eligibilityNote": "Official club website lists ages 5–19. Confirm eligibility with the club.",
+      "entityType": "club",
+      "id": "club-738946751486ae10",
+      "name": "Cannons Southside (Calamvale area)",
+      "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub",
+      "status": "investigated",
+      "website": "https://www.cannonsbasketball.com/"
     },
     {
       "associationId": "association-ipswich-basketball",
@@ -1516,13 +1634,13 @@
     },
     {
       "associationId": "association-northside-wizards",
-      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "checkedAt": "2026-12-07",
       "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
       "entityType": "club",
       "id": "club-adcdda86990a4784",
       "name": "Tigers Basketball Club (Clontarf)",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "status": "not_investigated",
+      "status": "investigated",
       "website": "https://northsidewizards.com/players/junior-club/tigers/"
     },
     {
@@ -1538,13 +1656,13 @@
     },
     {
       "associationId": "association-northside-wizards",
-      "checkedAt": "2026-11-16T04:34:52+00:00",
+      "checkedAt": "2026-12-07",
       "eligibilityNote": "Official junior club directory: boys. Confirm eligibility with the club.",
       "entityType": "club",
       "id": "club-f23e0a9ae08734ce",
       "name": "Brendale Bobcats Basketball Club",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/junior-club-contacts/",
-      "status": "not_investigated",
+      "status": "investigated",
       "website": "https://northsidewizards.com/players/junior-club/brendale-bobcats/"
     },
     {
@@ -1803,6 +1921,15 @@
   ],
   "evidence": [
     {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-738946751486ae10",
+      "id": "evidence-0093728b19fbd4bf",
+      "kind": "training",
+      "sourceUrl": "https://www.cannonsbasketball.com/",
+      "status": "confirmed_regular",
+      "venueId": "venue-62406adbf51afb65"
+    },
+    {
       "checkedAt": "2026-11-16T06:47:25+00:00",
       "id": "evidence-015150a1a484961b",
       "kind": "address_resolution",
@@ -1849,6 +1976,15 @@
       "status": "candidate"
     },
     {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-41b21cd42312e54f",
+      "id": "evidence-0f07340a0c05873b",
+      "kind": "training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "status": "confirmed_regular",
+      "venueId": "venue-27a305f89d92235e"
+    },
+    {
       "checkedAt": "2026-11-14T11:22:51+00:00",
       "id": "evidence-10133289e7a12d72",
       "kind": "training_relationship",
@@ -1878,6 +2014,15 @@
       "kind": "affiliation",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
       "status": "confirmed"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-15e657747905c57e",
+      "id": "evidence-17d9c553164d14f5",
+      "kind": "training",
+      "sourceUrl": "https://ripleyvalleybc.majestri.com.au/wspregistration.aspx",
+      "status": "confirmed_regular",
+      "venueId": "venue-bab2c42068e129c1"
     },
     {
       "checkedAt": "2026-11-14T11:22:59+00:00",
@@ -1990,6 +2135,15 @@
       "kind": "address_resolution",
       "sourceUrl": "https://warrigalroadss.eq.edu.au/our-school/contact-us",
       "venueId": "venue-dcb51501f9d9cf7d"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-15e657747905c57e",
+      "id": "evidence-2d83d2baba542fe0",
+      "kind": "training",
+      "sourceUrl": "https://ripleyvalleybc.majestri.com.au/wspregistration.aspx",
+      "status": "confirmed_regular",
+      "venueId": "venue-40abaa53d27f3898"
     },
     {
       "checkedAt": "2026-11-16T04:34:52+00:00",
@@ -2333,6 +2487,15 @@
       "venueId": "venue-b59cc69bc2ae0b61"
     },
     {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-41b21cd42312e54f",
+      "id": "evidence-98ed04640a9bf58a",
+      "kind": "training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "status": "confirmed_regular",
+      "venueId": "venue-c1a0af489a0e524d"
+    },
+    {
       "checkedAt": "2026-11-16T04:34:52+00:00",
       "clubId": "club-adcdda86990a4784",
       "id": "evidence-9afa2143fc8b2156",
@@ -2419,6 +2582,15 @@
       "sourceUrl": "https://www.piratesbasketball.net.au/juniorclub"
     },
     {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-01804ec0fd98e7d9",
+      "id": "evidence-a8a5798f367ff785",
+      "kind": "training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/northlakes-hawks/",
+      "status": "confirmed_regular",
+      "venueId": "venue-0a64aacb1817d5ed"
+    },
+    {
       "checkedAt": "2026-11-14T09:22:23+00:00",
       "id": "evidence-a8fb4d5aa474bfed",
       "kind": "training_relationship",
@@ -2433,6 +2605,15 @@
       "kind": "junior_eligibility",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
       "status": "unresolved"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-41b21cd42312e54f",
+      "id": "evidence-aed168d630e8f189",
+      "kind": "training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
+      "status": "confirmed_regular",
+      "venueId": "venue-95f73eeba9f21647"
     },
     {
       "checkedAt": "2026-11-14T11:22:51+00:00",
@@ -2458,6 +2639,15 @@
       "sourceDate": null,
       "sourceUrl": "https://dunkstar.com.au/pages/copy-of-contact-dunk-star-junior-basketball-club",
       "status": "candidate"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-5156cd640fc14172",
+      "id": "evidence-b919ca1f20eabbaf",
+      "kind": "training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/everton-timberwolves/",
+      "status": "confirmed_regular",
+      "venueId": "venue-1028d282c293eee8"
     },
     {
       "checkedAt": "2026-11-14T09:22:16+00:00",
@@ -2697,6 +2887,15 @@
       "venueId": "venue-4d10b61f5f39f829"
     },
     {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-f23e0a9ae08734ce",
+      "id": "evidence-dd1e1bdb7523fe67",
+      "kind": "training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/brendale-bobcats/",
+      "status": "confirmed_regular",
+      "venueId": "venue-ddf22605659eee36"
+    },
+    {
       "checkedAt": "2026-11-16T04:34:52+00:00",
       "clubId": "club-adcdda86990a4784",
       "id": "evidence-e042cfc4ab198a17",
@@ -2725,6 +2924,15 @@
       "kind": "address_resolution",
       "sourceUrl": "https://strettonsc.eq.edu.au/our-school/contact-us",
       "venueId": "venue-6eddd3cb5691096f"
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "clubId": "club-adcdda86990a4784",
+      "id": "evidence-e39fc4d80181c2d2",
+      "kind": "training",
+      "sourceUrl": "https://northsidewizards.com/players/junior-club/tigers/",
+      "status": "confirmed_regular",
+      "venueId": "venue-368e74cee8cca704"
     },
     {
       "checkedAt": "2026-11-16T05:11:42+00:00",
@@ -3057,7 +3265,7 @@
       "id": "review-069f216845ae4634",
       "reason": "Current regular training requires verification",
       "sourceUrl": "https://www.cannonsbasketball.com/",
-      "status": "unresolved",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3075,7 +3283,7 @@
       "id": "review-097b10d0a8658885",
       "reason": "Not investigated in the approved three-club pilot",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
-      "status": "not_investigated",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3138,7 +3346,7 @@
       "id": "review-1c50f8331effb73a",
       "reason": "Location awaiting verification",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-      "status": "unresolved",
+      "status": "resolved",
       "venueId": "venue-d6eff62f49f2a1f9"
     },
     {
@@ -3174,7 +3382,7 @@
       "id": "review-26fea54114bb2aa6",
       "reason": "Current regular training requires verification",
       "sourceUrl": "https://www.cannonsbasketball.com/training-information",
-      "status": "candidate",
+      "status": "resolved",
       "venueId": "venue-62406adbf51afb65"
     },
     {
@@ -3192,7 +3400,7 @@
       "id": "review-2a25225f6d1a7e62",
       "reason": "Current regular training requires verification",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-      "status": "unresolved",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3300,7 +3508,7 @@
       "id": "review-47e9ce2d989e7593",
       "reason": "Current regular training requires verification",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-      "status": "not_investigated",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3435,7 +3643,7 @@
       "id": "review-6e961e0e21c65328",
       "reason": "Location awaiting verification",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-      "status": "unresolved",
+      "status": "resolved",
       "venueId": "venue-c67c0fcf90739a6f"
     },
     {
@@ -3480,7 +3688,7 @@
       "id": "review-79ca9a5e3fcf0dc3",
       "reason": "Not investigated in the approved three-club pilot",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/everton-timberwolves/",
-      "status": "not_investigated",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3543,7 +3751,7 @@
       "id": "review-924683f2c15b5b98",
       "reason": "Not investigated in the approved three-club pilot",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/brendale-bobcats/",
-      "status": "not_investigated",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3570,7 +3778,7 @@
       "id": "review-93c5d184d89a9e44",
       "reason": "Current regular training requires verification",
       "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-      "status": "candidate",
+      "status": "resolved",
       "venueId": "venue-40abaa53d27f3898"
     },
     {
@@ -3606,7 +3814,7 @@
       "id": "review-9a949268fcbb978c",
       "reason": "Location awaiting verification",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
-      "status": "unresolved",
+      "status": "resolved",
       "venueId": "venue-a4290c8808931ea1"
     },
     {
@@ -3705,7 +3913,7 @@
       "id": "review-b1b4f50ef0cf7f8e",
       "reason": "Not investigated in the approved three-club pilot",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/tigers/",
-      "status": "not_investigated",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3732,7 +3940,7 @@
       "id": "review-b6dedb7791434faf",
       "reason": "Current regular training requires verification",
       "sourceUrl": "https://www.cannonsbasketball.com/training-information",
-      "status": "candidate",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3786,7 +3994,7 @@
       "id": "review-d99315116e722574",
       "reason": "Not investigated in the approved three-club pilot",
       "sourceUrl": "https://northsidewizards.com/players/junior-club/northlakes-hawks/",
-      "status": "not_investigated",
+      "status": "resolved",
       "venueId": null
     },
     {
@@ -3849,7 +4057,7 @@
       "id": "review-e7aa20d705aedc67",
       "reason": "Current regular training requires verification",
       "sourceUrl": "https://www.cannonsbasketball.com/",
-      "status": "candidate",
+      "status": "resolved",
       "venueId": "venue-62406adbf51afb65"
     },
     {
@@ -3955,7 +4163,7 @@
       "id": "review-logan-point-logan-metro",
       "reason": "Physical address supported. Coordinate unresolved.",
       "sourceUrl": "https://www.loganmetro.com.au/",
-      "status": "unresolved",
+      "status": "resolved",
       "venueId": "venue-logan-logan-metro"
     }
   ],
@@ -3963,9 +4171,9 @@
     "associationCount": 5,
     "checkedAt": "2026-12-07",
     "clubCount": 51,
-    "clubsWithConfirmedTraining": 20,
-    "confirmedRelationships": 39,
-    "coordinateAttribution": "© Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display.",
+    "clubsWithConfirmedTraining": 27,
+    "confirmedRelationships": 49,
+    "coordinateAttribution": "Wikidata contributors. Approximate point adapted for map display. | Wikipedia contributors. Approximate point adapted for map display. | © Department of Natural Resources and Mines, Manufacturing, and Regional and Rural Development. CC BY 4.0. Derived from Recreation areas — Queensland; approximate sports-complex property point, not a surveyed hall or entrance. | © Moreton Bay City Council 2024. Approximate point adapted for map display. | © OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display. | © OpenStreetMap contributors. ODbL 1.0. Approximate property point. | © State of Queensland (Department of Education) 2025. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. Approximate campus point adapted for map display. | © State of Queensland (Department of Education) 2026. CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education). State and non-state school details, CC BY 4.0. Approximate campus point adapted for map display. | © State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance. | © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), Property Location Service / QSCF. CC BY 4.0. Property point; not a hall or entrance. Coordinates adapted from official QSCF address data for web map display. | © State of Queensland (Department of Resources) 2024. Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland (Department of Resources). Property Address Queensland / QSCF, CC BY 4.0. Approximate property point adapted for map display. | © State of Queensland, Property Location Service. Approximate point adapted for map display.",
     "gnafStatus": "Not Verified — no usable real G-NAF match",
     "historicalRelationships": 1,
     "identityConflicts": [],
@@ -3974,32 +4182,32 @@
       "Campus/property coordinates are approximate, not hall entrances.",
       "Training locations may vary by team and age group. Contact the club for current arrangements."
     ],
-    "mapMarkerCount": 28,
-    "mappedVenues": 28,
+    "mapMarkerCount": 41,
+    "mappedVenues": 41,
     "perAssociation": [
       {
         "associationId": "association-swm-pirates",
         "clubCount": 8,
-        "confirmedRelationships": 12,
+        "confirmedRelationships": 13,
         "mappedVenues": 10
       },
       {
         "associationId": "association-northside-wizards",
         "clubCount": 8,
-        "confirmedRelationships": 5,
-        "mappedVenues": 4
+        "confirmedRelationships": 12,
+        "mappedVenues": 12
       },
       {
         "associationId": "association-ipswich-basketball",
         "clubCount": 8,
-        "confirmedRelationships": 4,
-        "mappedVenues": 2
+        "confirmedRelationships": 6,
+        "mappedVenues": 6
       },
       {
         "associationId": "association-logan-basketball",
         "clubCount": 8,
         "confirmedRelationships": 12,
-        "mappedVenues": 6
+        "mappedVenues": 7
       },
       {
         "associationId": "association-brisbane-basketball",
@@ -4009,14 +4217,61 @@
       }
     ],
     "pipelineVersion": "combined-v1",
-    "relationshipCount": 59,
+    "relationshipCount": 69,
     "reviewQueueItems": 102,
-    "uniqueTrainingVenues": 32,
-    "venueEntities": 41,
+    "uniqueTrainingVenues": 41,
+    "venueEntities": 49,
     "venueMatches": [],
-    "venueRecords": 41
+    "venueRecords": 49
   },
   "venues": [
+    {
+      "address": "2 College Street, North Lakes QLD 4509",
+      "addressSourceUrl": "https://www.thelakescollege.com.au/contact",
+      "coordinates": {
+        "attribution": "Wikidata contributors. Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.233611,
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "longitude": 153.023,
+        "matchedAddress": "2 College Street, North Lakes QLD 4509",
+        "precision": "school_campus",
+        "source": "Wikidata contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q7745265"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
+      "id": "venue-0a64aacb1817d5ed",
+      "name": "The Lakes College",
+      "suburb": "North Lakes"
+    },
+    {
+      "address": "20 Cambewarra Street, Zillmere QLD 4034",
+      "addressSourceUrl": "https://northsidewizards.com/about-us/venues/",
+      "coordinates": {
+        "attribution": "© OpenStreetMap contributors. ODbL 1.0. Approximate property point.",
+        "checkedAt": "2026-12-07",
+        "coordinateMethod": "Approximate property point checked inside OSM way version 2",
+        "featureId": "1418902853",
+        "latitude": -27.35504,
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "longitude": 153.03373,
+        "matchedAddress": "20 Cambewarra Street, Zillmere QLD 4034",
+        "precision": "property",
+        "source": "OpenStreetMap",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://www.openstreetmap.org/way/1418902853",
+        "verificationStatus": "verified"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
+      "id": "venue-1028d282c293eee8",
+      "name": "Northside Indoor Sports Centre",
+      "suburb": "Zillmere"
+    },
     {
       "address": "HIBISCUS SPORTS COMPLEX EAGLES SPORTS COMPLEX (full address unresolved)",
       "coordinates": null,
@@ -4057,6 +4312,50 @@
       "suburb": ""
     },
     {
+      "address": "1 Binburra Street, Bracken Ridge QLD 4017",
+      "addressSourceUrl": "https://results.aec.gov.au/31496/Website/SenateDivisionPage-31496-175.htm",
+      "coordinates": {
+        "attribution": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.324,
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "longitude": 153.04213,
+        "matchedAddress": "1 Binburra Street, Bracken Ridge QLD 4017",
+        "precision": "school_campus",
+        "source": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta)",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/W40487384"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
+      "id": "venue-27a305f89d92235e",
+      "name": "Bracken Ridge State School",
+      "suburb": "Bracken Ridge"
+    },
+    {
+      "address": "237 King Street, Clontarf QLD 4019",
+      "addressSourceUrl": "https://clontarfbeachshs.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.24854,
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "longitude": 153.08468,
+        "matchedAddress": "237 King Street, Clontarf QLD 4019",
+        "precision": "school_campus",
+        "source": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta)",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/W405245345"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
+      "id": "venue-368e74cee8cca704",
+      "name": "Clontarf Beach State High School",
+      "suburb": "Clontarf"
+    },
+    {
       "address": "70 Telopia Avenue, Wavell Heights QLD 4012",
       "addressSourceUrl": "https://wavellshs.eq.edu.au/our-school/contact-us",
       "coordinates": {
@@ -4082,12 +4381,26 @@
       "suburb": "Wavell Heights"
     },
     {
-      "address": "",
-      "coordinates": null,
-      "geocodingStatus": "address_unresolved",
+      "address": "18 Parkway Avenue, South Ripley QLD 4306",
+      "addressSourceUrl": "https://ripleyvalleyssc.eq.edu.au/our-college/contact-us",
+      "coordinates": {
+        "attribution": "Wikipedia contributors. Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.6942,
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "longitude": 152.8103,
+        "matchedAddress": "18 Parkway Avenue, South Ripley QLD 4306",
+        "precision": "school_campus",
+        "source": "Wikipedia contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ripley_Valley_State_Secondary_College"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
       "id": "venue-40abaa53d27f3898",
       "name": "Ripley Valley State Secondary College",
-      "suburb": ""
+      "suburb": "South Ripley"
     },
     {
       "address": "132 Hill Road, Runcorn QLD 4113",
@@ -4256,6 +4569,28 @@
       "suburb": "Sunnybank Hills"
     },
     {
+      "address": "41 Braun Street, Deagon QLD 4017",
+      "addressSourceUrl": "https://sandgatedistrictshs.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "Wikipedia contributors. Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.329806,
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "longitude": 153.055425,
+        "matchedAddress": "41 Braun Street, Deagon QLD 4017",
+        "precision": "school_campus",
+        "source": "Wikipedia contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sandgate_District_State_High_School"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
+      "id": "venue-95f73eeba9f21647",
+      "name": "Sandgate District State High School",
+      "suburb": "Deagon"
+    },
+    {
       "address": "651 Zillmere Road, Aspley QLD 4034",
       "addressSourceUrl": "https://aspleyshs.eq.edu.au/our-school/contact-us",
       "coordinates": {
@@ -4281,12 +4616,26 @@
       "suburb": "Aspley"
     },
     {
-      "address": "",
-      "coordinates": null,
-      "geocodingStatus": "address_unresolved",
+      "address": "2199 Sandgate Road, Boondall QLD 4034",
+      "addressSourceUrl": "https://www.nudgee.com/contact-us",
+      "coordinates": {
+        "attribution": "Wikipedia contributors. Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.359583,
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "longitude": 153.062583,
+        "matchedAddress": "2199 Sandgate Road, Boondall QLD 4034",
+        "precision": "school_campus",
+        "source": "Wikipedia contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://en.wikipedia.org/wiki/St_Joseph%27s_College,_Nudgee"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
       "id": "venue-a4290c8808931ea1",
       "name": "Nudgee College",
-      "suburb": ""
+      "suburb": "Boondall"
     },
     {
       "address": "38 Nev Smith Drive, Springfield QLD 4300",
@@ -4320,6 +4669,28 @@
       "id": "venue-b7b18748a505accd",
       "name": "Springfield Central Ymca",
       "suburb": ""
+    },
+    {
+      "address": "25 Cothill Road, Booval QLD 4304",
+      "addressSourceUrl": "https://schoolsdirectory.eq.edu.au/Details/5042",
+      "coordinates": {
+        "attribution": "Wikipedia contributors. Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.617,
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "longitude": 152.7929,
+        "matchedAddress": "25 Cothill Road, Booval QLD 4304",
+        "precision": "school_campus",
+        "source": "Wikipedia contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Booval,_Queensland"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
+      "id": "venue-bab2c42068e129c1",
+      "name": "Amare Centre at Sacred Heart School",
+      "suburb": "Booval"
     },
     {
       "address": "179 Annerley Road, Dutton Park QLD 4102",
@@ -4498,12 +4869,48 @@
       "suburb": "Ipswich"
     },
     {
-      "address": "",
-      "coordinates": null,
-      "geocodingStatus": "address_unresolved",
+      "address": "68 Barfoot Street, Bracken Ridge QLD 4017",
+      "addressSourceUrl": "https://brackenridgeshs.eq.edu.au/our-school/contact-us",
+      "coordinates": {
+        "attribution": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.3066,
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "longitude": 153.04255,
+        "matchedAddress": "68 Barfoot Street, Bracken Ridge QLD 4017",
+        "precision": "school_campus",
+        "source": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta)",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/W24517307"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
+      "id": "venue-c1a0af489a0e524d",
+      "name": "Bracken Ridge State High School",
+      "suburb": "Bracken Ridge"
+    },
+    {
+      "address": "15A Naomai Street, Bundamba QLD 4304",
+      "addressSourceUrl": "https://schoolsdirectory.eq.edu.au/Details/2130",
+      "coordinates": {
+        "attribution": "Wikidata contributors. Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.614694,
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "longitude": 152.813,
+        "matchedAddress": "15A Naomai Street, Bundamba QLD 4304",
+        "precision": "school_campus",
+        "source": "Wikidata contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q4997498"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
       "id": "venue-c67c0fcf90739a6f",
       "name": "Bundamba State Secondary College",
-      "suburb": ""
+      "suburb": "Bundamba"
     },
     {
       "address": "685 Hamilton Road, Chermside West QLD 4032",
@@ -4531,12 +4938,26 @@
       "suburb": "Chermside West"
     },
     {
-      "address": "",
-      "coordinates": null,
-      "geocodingStatus": "address_unresolved",
+      "address": "2A Ross Llewellyn Drive, Booval QLD 4304",
+      "addressSourceUrl": "https://img1.wsimg.com/blobby/go/76d7212b-0604-4d93-be29-8ff39305b0a2/downloads/5931e239-31b2-4cd1-a7f9-b86f6f848c79/Feasibility%20Study%20Final%20Report_Ipswich%20BA_OPG_.pdf?ver=1732754403273#page=7",
+      "coordinates": {
+        "attribution": "© State of Queensland, Property Location Service. Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.6109996,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/property-location-service",
+        "longitude": 152.80035615,
+        "matchedAddress": "2A Ross Llewellyn Drive, Booval QLD 4304",
+        "precision": "property",
+        "source": "© State of Queensland, Property Location Service",
+        "sourceType": "queensland_pls",
+        "sourceUrl": "https://geocode.information.qld.gov.au/"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
       "id": "venue-d6eff62f49f2a1f9",
       "name": "Jbs Arena (Iba)",
-      "suburb": ""
+      "suburb": "Booval"
     },
     {
       "address": "109 Weedon Street West, Mansfield QLD 4122",
@@ -4605,6 +5026,28 @@
       "id": "venue-dcb51501f9d9cf7d",
       "name": "Warrigal Road State School",
       "suburb": "Eight Mile Plains"
+    },
+    {
+      "address": "620 South Pine Road, Brendale QLD 4500",
+      "addressSourceUrl": "https://www.moretonbay.qld.gov.au/Services/Sport-Recreation/SPISC",
+      "coordinates": {
+        "attribution": "© Moreton Bay City Council 2024. Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.334627,
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.moretonbay.qld.gov.au/Council/Governance/Copyright",
+        "longitude": 152.965829,
+        "matchedAddress": "620 South Pine Road, Brendale QLD 4500",
+        "precision": "property",
+        "source": "© Moreton Bay City Council 2024",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://www.moretonbay.qld.gov.au/Services/Sport-Recreation/SPISC"
+      },
+      "geocodingStatus": "matched",
+      "gnafStatus": "not_verified",
+      "id": "venue-ddf22605659eee36",
+      "name": "South Pine Indoor Sports Centre",
+      "suburb": "Brendale"
     },
     {
       "address": "Morella Street, Wishart QLD 4122",
@@ -4751,11 +5194,24 @@
     {
       "address": "357 Browns Plains Road, Crestmead QLD 4132",
       "addressSourceUrl": "https://www.loganmetro.com.au/",
-      "coordinates": null,
-      "geocodingStatus": "unresolved",
+      "coordinates": {
+        "attribution": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display.",
+        "checkedAt": "2026-12-07",
+        "latitude": -27.67045,
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "longitude": 153.0722,
+        "matchedAddress": "357 Browns Plains Road, Crestmead QLD 4132",
+        "precision": "property",
+        "source": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta)",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/W123185038"
+      },
+      "geocodingStatus": "matched",
       "gnafStatus": "not_verified",
       "id": "venue-logan-logan-metro",
-      "name": "Logan Metro Sports and Events Centre"
+      "name": "Logan Metro Sports and Events Centre",
+      "suburb": "Crestmead"
     },
     {
       "address": "106–130 Muchow Road, Waterford West QLD 4133",

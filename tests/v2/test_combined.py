@@ -18,12 +18,13 @@ class CombinedTests(unittest.TestCase):
     def setUp(self):
         (ROOT / 'output').mkdir(exist_ok=True)
         self.config, self.all_pilots = combine.load_inputs()
-        self.pilots = self.all_pilots[:2]  # Keep original two-input regression unchanged.
+        self.previous_config, self.previous_pilots = combine.load_inputs(ROOT / combine.INPUTS / 'associations-v3.json')
+        self.pilots = self.previous_pilots[:2]
 
     def test_three_association_integrity(self):
         config, legacy = combine.load_inputs(combine.LEGACY_CONFIG)
-        self.assertEqual(self.config['inputs'][:3], config['inputs'])
-        self.assertEqual(self.all_pilots[:3], legacy)
+        self.assertEqual(self.previous_config['inputs'][:3], config['inputs'])
+        self.assertEqual(self.previous_pilots[:3], legacy)
         output = combine.combine(legacy)
         s = output['summary.json']
         self.assertEqual((s['associationCount'],s['clubCount'],s['confirmedRelationships'],s['mappedVenues']), (3,24,21,16))
@@ -36,8 +37,8 @@ class CombinedTests(unittest.TestCase):
     def test_fourth_snapshot_preserves_legacy_rows_and_adds_only_licensed_points(self):
         _, legacy = combine.load_inputs(combine.LEGACY_CONFIG)
         original = combine.combine(legacy)
-        full = combine.combine(self.all_pilots[:4])
-        logan = self.all_pilots[3]
+        full = combine.combine(self.previous_pilots[:4])
+        logan = self.previous_pilots[3]
         self.assertEqual((len(logan['clubs']), len(logan['clubVenues']), len(logan['venues'])), (8, 12, 7))
         self.assertEqual(sum(len(club['officialEntries']) for club in logan['clubs']), 16)
         for group in combine.GROUPS:
@@ -243,7 +244,7 @@ class CombinedTests(unittest.TestCase):
                     self.assertEqual((output / name).read_bytes(), (combine.OUTPUT / name).read_bytes())
                 keys = ('associationCount', 'clubCount', 'relationshipCount', 'confirmedRelationships',
                         'uniqueTrainingVenues', 'mappedVenues', 'mapMarkerCount')
-                self.assertEqual(tuple(summary[k] for k in keys), (5, 51, 59, 39, 32, 28, 28))
+                self.assertEqual(tuple(summary[k] for k in keys), (5, 51, 69, 49, 41, 41, 41))
 
     def test_swap_failure_restores_previous_snapshot(self):
         with tempfile.TemporaryDirectory(dir=ROOT / 'output') as folder:

@@ -3,6 +3,58 @@
     {
       "geometry": {
         "coordinates": [
+          153.023,
+          -27.233611
+        ],
+        "type": "Point"
+      },
+      "id": "venue-0a64aacb1817d5ed",
+      "properties": {
+        "address": "2 College Street, North Lakes QLD 4509",
+        "attribution": "Wikidata contributors. Approximate point adapted for map display.",
+        "clubIds": [
+          "club-01804ec0fd98e7d9"
+        ],
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "name": "The Lakes College",
+        "precision": "school_campus",
+        "source": "Wikidata contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q7745265",
+        "venueId": "venue-0a64aacb1817d5ed"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.03373,
+          -27.35504
+        ],
+        "type": "Point"
+      },
+      "id": "venue-1028d282c293eee8",
+      "properties": {
+        "address": "20 Cambewarra Street, Zillmere QLD 4034",
+        "attribution": "© OpenStreetMap contributors. ODbL 1.0. Approximate property point.",
+        "clubIds": [
+          "club-5156cd640fc14172"
+        ],
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "name": "Northside Indoor Sports Centre",
+        "precision": "property",
+        "source": "OpenStreetMap",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://www.openstreetmap.org/way/1418902853",
+        "venueId": "venue-1028d282c293eee8"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           153.05931804486184,
           -27.348406445667212
         ],
@@ -29,6 +81,58 @@
     {
       "geometry": {
         "coordinates": [
+          153.04213,
+          -27.324
+        ],
+        "type": "Point"
+      },
+      "id": "venue-27a305f89d92235e",
+      "properties": {
+        "address": "1 Binburra Street, Bracken Ridge QLD 4017",
+        "attribution": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display.",
+        "clubIds": [
+          "club-41b21cd42312e54f"
+        ],
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "name": "Bracken Ridge State School",
+        "precision": "school_campus",
+        "source": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta)",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/W40487384",
+        "venueId": "venue-27a305f89d92235e"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.08468,
+          -27.24854
+        ],
+        "type": "Point"
+      },
+      "id": "venue-368e74cee8cca704",
+      "properties": {
+        "address": "237 King Street, Clontarf QLD 4019",
+        "attribution": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display.",
+        "clubIds": [
+          "club-adcdda86990a4784"
+        ],
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "name": "Clontarf Beach State High School",
+        "precision": "school_campus",
+        "source": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta)",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/W405245345",
+        "venueId": "venue-368e74cee8cca704"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           153.03785503690642,
           -27.397968440902304
         ],
@@ -49,6 +153,32 @@
         "sourceType": "official_school_campus",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_name+like+%27Wavell%25%27&outFields=%2A&outSR=4326&f=pjson",
         "venueId": "venue-3cab21077178c18c"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.8103,
+          -27.6942
+        ],
+        "type": "Point"
+      },
+      "id": "venue-40abaa53d27f3898",
+      "properties": {
+        "address": "18 Parkway Avenue, South Ripley QLD 4306",
+        "attribution": "Wikipedia contributors. Approximate point adapted for map display.",
+        "clubIds": [
+          "club-15e657747905c57e"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "name": "Ripley Valley State Secondary College",
+        "precision": "school_campus",
+        "source": "Wikipedia contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ripley_Valley_State_Secondary_College",
+        "venueId": "venue-40abaa53d27f3898"
       },
       "type": "Feature"
     },
@@ -117,7 +247,8 @@
         "address": "11 Hamish Street, Calamvale QLD 4116",
         "attribution": "© State of Queensland (Department of Education; Non-State Schools Accreditation Board) 2026. CC BY 4.0. School locations have not been independently verified by the data publisher; campus fallback, not hall or entrance.",
         "clubIds": [
-          "club-735a3cf4a1a90684"
+          "club-735a3cf4a1a90684",
+          "club-738946751486ae10"
         ],
         "licence": "CC BY 4.0",
         "licenceUrl": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
@@ -212,6 +343,32 @@
     {
       "geometry": {
         "coordinates": [
+          153.055425,
+          -27.329806
+        ],
+        "type": "Point"
+      },
+      "id": "venue-95f73eeba9f21647",
+      "properties": {
+        "address": "41 Braun Street, Deagon QLD 4017",
+        "attribution": "Wikipedia contributors. Approximate point adapted for map display.",
+        "clubIds": [
+          "club-41b21cd42312e54f"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "name": "Sandgate District State High School",
+        "precision": "school_campus",
+        "source": "Wikipedia contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sandgate_District_State_High_School",
+        "venueId": "venue-95f73eeba9f21647"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           153.02421905250503,
           -27.35715644421087
         ],
@@ -238,6 +395,32 @@
     {
       "geometry": {
         "coordinates": [
+          153.062583,
+          -27.359583
+        ],
+        "type": "Point"
+      },
+      "id": "venue-a4290c8808931ea1",
+      "properties": {
+        "address": "2199 Sandgate Road, Boondall QLD 4034",
+        "attribution": "Wikipedia contributors. Approximate point adapted for map display.",
+        "clubIds": [
+          "club-f07c1463af36fd97"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "name": "Nudgee College",
+        "precision": "school_campus",
+        "source": "Wikipedia contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://en.wikipedia.org/wiki/St_Joseph%27s_College,_Nudgee",
+        "venueId": "venue-a4290c8808931ea1"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           152.91847901906377,
           -27.65727042998398
         ],
@@ -258,6 +441,32 @@
         "sourceType": "official_school_campus",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/5/query?where=centre_code+%3D+%270456%27&outFields=%2A&outSR=4326&f=pjson",
         "venueId": "venue-b59cc69bc2ae0b61"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.7929,
+          -27.617
+        ],
+        "type": "Point"
+      },
+      "id": "venue-bab2c42068e129c1",
+      "properties": {
+        "address": "25 Cothill Road, Booval QLD 4304",
+        "attribution": "Wikipedia contributors. Approximate point adapted for map display.",
+        "clubIds": [
+          "club-15e657747905c57e"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "name": "Amare Centre at Sacred Heart School",
+        "precision": "school_campus",
+        "source": "Wikipedia contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Booval,_Queensland",
+        "venueId": "venue-bab2c42068e129c1"
       },
       "type": "Feature"
     },
@@ -446,6 +655,58 @@
     {
       "geometry": {
         "coordinates": [
+          153.04255,
+          -27.3066
+        ],
+        "type": "Point"
+      },
+      "id": "venue-c1a0af489a0e524d",
+      "properties": {
+        "address": "68 Barfoot Street, Bracken Ridge QLD 4017",
+        "attribution": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display.",
+        "clubIds": [
+          "club-41b21cd42312e54f"
+        ],
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "name": "Bracken Ridge State High School",
+        "precision": "school_campus",
+        "source": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta)",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/W24517307",
+        "venueId": "venue-c1a0af489a0e524d"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.813,
+          -27.614694
+        ],
+        "type": "Point"
+      },
+      "id": "venue-c67c0fcf90739a6f",
+      "properties": {
+        "address": "15A Naomai Street, Bundamba QLD 4304",
+        "attribution": "Wikidata contributors. Approximate point adapted for map display.",
+        "clubIds": [
+          "club-61e708e2ccb75fc1"
+        ],
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "name": "Bundamba State Secondary College",
+        "precision": "school_campus",
+        "source": "Wikidata contributors",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q4997498",
+        "venueId": "venue-c67c0fcf90739a6f"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           153.01725904589657,
           -27.383776446722607
         ],
@@ -466,6 +727,32 @@
         "sourceType": "official_school_campus",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_name+like+%27Craigslea%25%27&outFields=%2A&outSR=4326&f=pjson",
         "venueId": "venue-ccb0e65f7ad91809"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.80035615,
+          -27.6109996
+        ],
+        "type": "Point"
+      },
+      "id": "venue-d6eff62f49f2a1f9",
+      "properties": {
+        "address": "2A Ross Llewellyn Drive, Booval QLD 4304",
+        "attribution": "© State of Queensland, Property Location Service. Approximate point adapted for map display.",
+        "clubIds": [
+          "club-81fb033dd68f9b73"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.data.qld.gov.au/dataset/property-location-service",
+        "name": "Jbs Arena (Iba)",
+        "precision": "property",
+        "source": "© State of Queensland, Property Location Service",
+        "sourceType": "queensland_pls",
+        "sourceUrl": "https://geocode.information.qld.gov.au/",
+        "venueId": "venue-d6eff62f49f2a1f9"
       },
       "type": "Feature"
     },
@@ -518,6 +805,32 @@
         "sourceType": "official_school_campus",
         "sourceUrl": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/4/query?where=centre_code%3D%271885%27&outFields=centre_name%2Ccentre_code%2Csource%2Cdata_currency%2Cdisclaimer&outSR=4326&f=pjson",
         "venueId": "venue-dcb51501f9d9cf7d"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          152.965829,
+          -27.334627
+        ],
+        "type": "Point"
+      },
+      "id": "venue-ddf22605659eee36",
+      "properties": {
+        "address": "620 South Pine Road, Brendale QLD 4500",
+        "attribution": "© Moreton Bay City Council 2024. Approximate point adapted for map display.",
+        "clubIds": [
+          "club-f23e0a9ae08734ce"
+        ],
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://www.moretonbay.qld.gov.au/Council/Governance/Copyright",
+        "name": "South Pine Indoor Sports Centre",
+        "precision": "property",
+        "source": "© Moreton Bay City Council 2024",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://www.moretonbay.qld.gov.au/Services/Sport-Recreation/SPISC",
+        "venueId": "venue-ddf22605659eee36"
       },
       "type": "Feature"
     },
@@ -625,6 +938,33 @@
         "sourceType": "official_school_details",
         "sourceUrl": "https://www.data.qld.gov.au/dataset/state-and-non-state-school-details",
         "venueId": "venue-logan-jpc-campus"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          153.0722,
+          -27.67045
+        ],
+        "type": "Point"
+      },
+      "id": "venue-logan-logan-metro",
+      "properties": {
+        "address": "357 Browns Plains Road, Crestmead QLD 4132",
+        "attribution": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta). Approximate point adapted for map display.",
+        "clubIds": [
+          "club-logan-cavs-basketball",
+          "club-logan-royals-basketball"
+        ],
+        "licence": "ODbL 1.0",
+        "licenceUrl": "https://www.openstreetmap.org/copyright",
+        "name": "Logan Metro Sports and Events Centre",
+        "precision": "property",
+        "source": "© OpenStreetMap contributors (point derived from mapped feature as shown by Mapcarta)",
+        "sourceType": "open_location_data",
+        "sourceUrl": "https://mapcarta.com/W123185038",
+        "venueId": "venue-logan-logan-metro"
       },
       "type": "Feature"
     },

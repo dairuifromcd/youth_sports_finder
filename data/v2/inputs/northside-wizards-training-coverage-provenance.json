@@ -1,0 +1,9 @@
+{
+  "baselineCommit": "9d90ca81badb167ccb2f0cbc5b081de5fbe13e39",
+  "checkedAt": "2026-12-07",
+  "pipelineVersion": "training-coverage-integration-1",
+  "previousPath": "data/v2/inputs/northside-wizards.json",
+  "previousSha256": "e0c11c108eb1baa6f0bd6a773ae78e4db36ec3838e3fdcc712057ffe86f8d767",
+  "snapshotSha256": "7806b92029993d3e15f28543ab2f17b81f15caf028954e4dbbea769d045ef448",
+  "source": "Owner-accepted training coverage delta with directory, review and coordinate checks"
+}

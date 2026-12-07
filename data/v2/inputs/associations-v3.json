@@ -1,0 +1,55 @@
+{
+  "approvalVersion": 3,
+  "inputs": [
+    {
+      "associationId": "association-swm-pirates",
+      "baselineCommit": "750b96153ca1875122c8efc8db721536070ed4d1",
+      "checkedAt": "2026-11-15T12:30:02+00:00",
+      "path": "public/data/v2/pilot.json",
+      "pipelineVersion": "swm-v2-pls-1",
+      "sha256": "9f168c3ed65620e756cc13cb5705c85b6571245c38560750c8f8345e158f6c44"
+    },
+    {
+      "associationId": "association-northside-wizards",
+      "baselineCommit": "750b96153ca1875122c8efc8db721536070ed4d1",
+      "checkedAt": "2026-11-16T05:11:51+00:00",
+      "path": "data/v2/inputs/northside-wizards.json",
+      "pipelineVersion": "northside-portability-1",
+      "provenancePath": "data/v2/inputs/northside-provenance.json",
+      "provenanceSha256": "d4d1a7b2f88464dad358897d5da24d59cc0bb002794a3c55277cd385c96a0601",
+      "sha256": "e0c11c108eb1baa6f0bd6a773ae78e4db36ec3838e3fdcc712057ffe86f8d767"
+    },
+    {
+      "associationId": "association-ipswich-basketball",
+      "baselineCommit": "87c8ca2c830a6e0d6809079de1bf8a10c8c801d5",
+      "checkedAt": "2026-11-16T06:47:58+00:00",
+      "path": "data/v2/inputs/ipswich-basketball.json",
+      "pipelineVersion": "ipswich-scalability-1",
+      "provenancePath": "data/v2/inputs/ipswich-provenance.json",
+      "provenanceSha256": "1700fb3aeca0f94743ebbcf01513d711780522b6b96c47b66fdfebcf69a4d1c0",
+      "sha256": "05e47280f2afe06e9fd4728d7d7f64f8e71845bedae4ee2feb2e815e339fe4c9"
+    },
+    {
+      "associationId": "association-logan-basketball",
+      "baselineCommit": "74d43673148bd237e91e9976cf2ce652c32b2f6a",
+      "checkedAt": "2026-12-06",
+      "path": "data/v2/inputs/logan-basketball.json",
+      "pipelineVersion": "logan-integration-candidate-1",
+      "provenancePath": "data/v2/inputs/logan-provenance.json",
+      "provenanceSha256": "50eaa7ed36fa291a0d372a822a879eb7dd1580a09feb0eb84b65de04e7a5f4fe",
+      "sha256": "e4dbcd7e4b157aaa9be42edd27b3a5ab02e1c4e8fd5e45298372777c6c7e75e7"
+    },
+    {
+      "associationId": "association-brisbane-basketball",
+      "baselineCommit": "504468826eda6405f8d1db92ebfb927d5f9075cc",
+      "checkedAt": "2026-12-07",
+      "path": "data/v2/inputs/brisbane-basketball.json",
+      "pipelineVersion": "brisbane-integration-1",
+      "provenancePath": "data/v2/inputs/brisbane-provenance.json",
+      "provenanceSha256": "c2d4f756eb07ed63fb748306763754a96e19636f2f1133a15d99f0b06175cdc0",
+      "sha256": "64945aacba37d032b3b8faecee7bfcc24f9e940124b5af1cac9a1f0a9ee1d868"
+    }
+  ],
+  "schemaVersion": 1,
+  "venueMatches": []
+}

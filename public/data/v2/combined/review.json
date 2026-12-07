@@ -14,7 +14,7 @@
     "id": "review-069f216845ae4634",
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://www.cannonsbasketball.com/",
-    "status": "unresolved",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -32,7 +32,7 @@
     "id": "review-097b10d0a8658885",
     "reason": "Not investigated in the approved three-club pilot",
     "sourceUrl": "https://northsidewizards.com/players/junior-club/bracken-ridge-panthers/",
-    "status": "not_investigated",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -95,7 +95,7 @@
     "id": "review-1c50f8331effb73a",
     "reason": "Location awaiting verification",
     "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-    "status": "unresolved",
+    "status": "resolved",
     "venueId": "venue-d6eff62f49f2a1f9"
   },
   {
@@ -131,7 +131,7 @@
     "id": "review-26fea54114bb2aa6",
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://www.cannonsbasketball.com/training-information",
-    "status": "candidate",
+    "status": "resolved",
     "venueId": "venue-62406adbf51afb65"
   },
   {
@@ -149,7 +149,7 @@
     "id": "review-2a25225f6d1a7e62",
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-    "status": "unresolved",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -257,7 +257,7 @@
     "id": "review-47e9ce2d989e7593",
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-    "status": "not_investigated",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -392,7 +392,7 @@
     "id": "review-6e961e0e21c65328",
     "reason": "Location awaiting verification",
     "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-    "status": "unresolved",
+    "status": "resolved",
     "venueId": "venue-c67c0fcf90739a6f"
   },
   {
@@ -437,7 +437,7 @@
     "id": "review-79ca9a5e3fcf0dc3",
     "reason": "Not investigated in the approved three-club pilot",
     "sourceUrl": "https://northsidewizards.com/players/junior-club/everton-timberwolves/",
-    "status": "not_investigated",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -500,7 +500,7 @@
     "id": "review-924683f2c15b5b98",
     "reason": "Not investigated in the approved three-club pilot",
     "sourceUrl": "https://northsidewizards.com/players/junior-club/brendale-bobcats/",
-    "status": "not_investigated",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -527,7 +527,7 @@
     "id": "review-93c5d184d89a9e44",
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://ipswichbasketball.com.au/our-clubs",
-    "status": "candidate",
+    "status": "resolved",
     "venueId": "venue-40abaa53d27f3898"
   },
   {
@@ -563,7 +563,7 @@
     "id": "review-9a949268fcbb978c",
     "reason": "Location awaiting verification",
     "sourceUrl": "https://northsidewizards.com/players/junior-club/chermside-redbacks/faq/",
-    "status": "unresolved",
+    "status": "resolved",
     "venueId": "venue-a4290c8808931ea1"
   },
   {
@@ -662,7 +662,7 @@
     "id": "review-b1b4f50ef0cf7f8e",
     "reason": "Not investigated in the approved three-club pilot",
     "sourceUrl": "https://northsidewizards.com/players/junior-club/tigers/",
-    "status": "not_investigated",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -689,7 +689,7 @@
     "id": "review-b6dedb7791434faf",
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://www.cannonsbasketball.com/training-information",
-    "status": "candidate",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -743,7 +743,7 @@
     "id": "review-d99315116e722574",
     "reason": "Not investigated in the approved three-club pilot",
     "sourceUrl": "https://northsidewizards.com/players/junior-club/northlakes-hawks/",
-    "status": "not_investigated",
+    "status": "resolved",
     "venueId": null
   },
   {
@@ -806,7 +806,7 @@
     "id": "review-e7aa20d705aedc67",
     "reason": "Current regular training requires verification",
     "sourceUrl": "https://www.cannonsbasketball.com/",
-    "status": "candidate",
+    "status": "resolved",
     "venueId": "venue-62406adbf51afb65"
   },
   {
@@ -912,7 +912,7 @@
     "id": "review-logan-point-logan-metro",
     "reason": "Physical address supported. Coordinate unresolved.",
     "sourceUrl": "https://www.loganmetro.com.au/",
-    "status": "unresolved",
+    "status": "resolved",
     "venueId": "venue-logan-logan-metro"
   }
 ]
