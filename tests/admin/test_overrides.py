@@ -126,3 +126,96 @@ class OverrideTests(unittest.TestCase):
                 candidate('clubs', 'another', associationId='a', name='Different Club', sourceUrl='https://example.org/another',
                           website='https://club.example.org/', checkedAt='2026-12-01'),
             ])
+
+    def seed_directory(self, clubs):
+        self.baseline = overrides.apply_candidates(self.baseline, [
+            candidate('associations', 'a', name='Fixture Association', sourceUrl='https://example.org',
+                      checkedAt='2026-12-01'),
+            *[candidate('clubs', id_, associationId='a', name=name, sourceUrl='https://example.org/directory',
+                        checkedAt='2026-12-01', website=url) for id_, name, url in clubs],
+        ])
+
+    def test_legacy_official_link_edit_protection_survives_typed_automation(self):
+        legacy = 'https://club.example.org/'
+        replacement = {'type': 'website', 'url': 'https://new-club.example.org/'}
+        unrelated = {'type': 'facebook_page', 'url': 'https://www.facebook.com/FixtureJuniors'}
+        self.seed_directory([('c', 'Fixture Club', legacy)])
+        original = self.baseline
+        self.baseline = overrides.apply_candidates(original, [
+            candidate('clubs', 'changed-id', associationId='a', name='Fixture Club',
+                      officialEntries=[{'type': 'website', 'url': legacy + '?utm_source=directory'}, unrelated]),
+        ])
+        for owner_entries in ([], [replacement]):
+            with self.subTest(owner_entries=owner_entries):
+                automated, self.baseline, self.operations = self.baseline, original, []
+                # Persist the representation used by the original Admin and replay it unchanged.
+                operation = self.edit('clubs', 'c', website=None, officialEntries=owner_entries)
+                operation['fields'].append('website')
+                effective, conflicts = overrides.merge(automated, self.operations)
+                club = overrides.project(effective)['pilot.json']['clubs'][0]
+                self.assertEqual(club['officialEntries'], [unrelated, *owner_entries])
+                self.assertEqual(club['website'], replacement['url'] if owner_entries else None)
+                self.assertTrue(any(row['field'] == 'officialEntries' for row in conflicts))
+                self.baseline = automated
+
+    def test_legacy_website_only_history_is_replayed_as_link_delta(self):
+        legacy = 'https://club.example.org/'
+        unrelated = {'type': 'website', 'url': 'https://unrelated.example.org/'}
+        self.seed_directory([('c', 'Fixture Club', legacy)])
+        operation = self.edit('clubs', 'c', website=None)
+        operation['after'].pop('officialEntries')
+        operation['fields'] = ['website']
+        self.baseline = overrides.apply_candidates(self.baseline, [
+            candidate('clubs', 'c', officialEntries=[{'type': 'website', 'url': legacy}, unrelated]),
+        ])
+        club = overrides.project(overrides.merge(self.baseline, self.operations)[0])['pilot.json']['clubs'][0]
+        self.assertEqual(club['officialEntries'], [unrelated])
+
+    def test_facebook_profile_identity_distinguishes_manual_add_edit_and_delete(self):
+        url = 'https://www.facebook.com/profile.php?id='
+        self.seed_directory([('edited', 'Edited Club', url + '111'), ('deleted', 'Deleted Club', url + '222')])
+        self.edit('clubs', 'edited', name='Owner verified new name')
+        self.edit('clubs', 'deleted', action='delete')
+        self.edit('clubs', 'added', associationId='a', name='Owner added', website=url + '333')
+        alternate = [
+            candidate('clubs', 'alt-' + key, associationId='a', name=name, sourceUrl='https://example.org/directory',
+                      checkedAt='2026-12-01', officialEntries=[{
+                          'type': 'facebook_page', 'url': 'https://m.facebook.com/profile.php?fbclid=fixture&id=' + key,
+                      }])
+            for key, name in [('111', 'Edited Club'), ('222', 'Deleted Club'), ('333', 'Discovered Club'),
+                              ('444', 'Unrelated Club')]
+        ]
+        self.baseline = overrides.apply_candidates(self.baseline, alternate)
+        clubs, conflicts = overrides.merge(self.baseline, self.operations)
+        self.assertEqual({row['id']: row['name'] for row in clubs['clubs']}, {
+            'added': 'Owner added', 'edited': 'Owner verified new name', 'alt-444': 'Unrelated Club',
+        })
+        self.assertTrue(any(row['automated'] and row['automated'].get('id') == 'alt-333' for row in conflicts))
+
+    def test_venue_collision_raises_review_and_keeps_existing_training(self):
+        self.seed_directory([('c', 'Fixture Club', None)])
+        self.edit('clubs', 'c', youthVerified=True)
+        self.edit('venues', 'manual-venue', name='Fixture Courts', address='12 Example Street')
+        self.edit('clubVenues', 'owner-relation', clubId='c', venueId='manual-venue')
+        baseline, _ = overrides.merge(self.baseline, self.operations)
+        candidate_baseline = overrides.apply_candidates(self.baseline, [
+            candidate('venues', 'different-id', name='Fixture Courts', address='12 Example Street'),
+            candidate('clubVenues', 'incoming-relation', clubId='c', venueId='different-id',
+                      activityType='regular_team_training', evidenceStatus='confirmed_regular',
+                      sourceUrl='https://example.org/training', checkedAt='2026-12-01'),
+        ])
+        with self.assertRaisesRegex(ValueError, 'requires identity review.*manual-venue.*different-id'):
+            overrides.merge(candidate_baseline, self.operations)
+        self.assertEqual(overrides.merge(self.baseline, self.operations)[0], baseline)
+        self.assertEqual(baseline['clubVenues'][0]['id'], 'owner-relation')
+
+    def test_legacy_empty_typed_list_uses_website_until_owner_removes_it(self):
+        legacy = 'https://club.example.org/'
+        self.seed_directory([('c', 'Fixture Club', legacy)])
+        self.baseline['clubs'][0]['officialEntries'] = []
+        self.assertEqual(overrides.effective_official_entries(self.baseline['clubs'][0]),
+                         [{'type': 'website', 'url': legacy}])
+        self.edit('clubs', 'c', officialEntries=[])
+        club = overrides.project(overrides.merge(self.baseline, self.operations)[0])['pilot.json']['clubs'][0]
+        self.assertEqual(club['officialEntries'], [])
+        self.assertIsNone(club['website'])

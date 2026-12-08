@@ -132,7 +132,7 @@ function message(value, failed = false) {
 async function refresh() {
   state = await api('state')
   environment.dataset.mode = state.mode
-  environment.textContent = state.mode === 'test' ? 'Test Data' : 'Real Data'
+  environment.textContent = {test: 'Test Data', real: 'Real Data', live: 'Live Validation'}[state.mode]
   reset.hidden = state.mode !== 'test'
   clearTimeout(poll)
   if (state.jobs.some(job => busyStatuses.has(job.status))) {
@@ -330,26 +330,10 @@ function deleteEntity(group, row) {
   }, 'Deleted. You can undo this change in Manual Overrides.', submit), 'danger')
 }
 
-function entriesFor(club) {
-  if (club.officialEntries?.length) return club.officialEntries
-  if (!club.website || club.sourceUrl === club.website) return []
-  try {
-    const url = new URL(club.website)
-    if (/\/(contact(?:-us)?|register|registration|signup|userregistration)(?:\/|$)/i.test(url.pathname)
-        || url.hostname.startsWith('registration.')) return []
-    if (['facebook.com', 'www.facebook.com', 'm.facebook.com'].includes(url.hostname)) {
-      return [{type: url.pathname.startsWith('/groups/') ? 'facebook_group' : 'facebook_page', url: club.website}]
-    }
-    const affiliation = club.sourceUrl ? new URL(club.sourceUrl).hostname : ''
-    return [{type: url.hostname === affiliation ? 'association_profile' : 'website', url: club.website}]
-  } catch {
-    return []
-  }
-}
 
 function links() {
   heading('Manage the official destinations shown for each Club.', button('Add official link', () => editLink(), 'primary'))
-  const rows = state.pilot.clubs.flatMap(club => entriesFor(club).map((entry, index) => ({club, entry, index})))
+  const rows = state.pilot.clubs.flatMap(club => club.officialEntries.map((entry, index) => ({club, entry, index})))
   searchable(rows, ({club, entry}) => [club.name, linkTypes[entry.type], entry.url].join(' '),
     filtered => table(['Club', 'Type', 'Official URL', 'Actions'], filtered.map(row => [
       row.club.name, linkTypes[row.entry.type], publicLink(row.entry.url),
@@ -367,7 +351,7 @@ function editLink(row, remove = false) {
   openForm(remove ? 'Delete official link' : row ? 'Edit official link' : 'Add official link',
     [...fields, ...ownerFields(row?.club)], remove ? 'Confirm deletion' : 'Save Owner Verified', (data, submit) => {
       const club = row?.club ?? state.pilot.clubs.find(item => item.id === data.get('clubId'))
-      const entries = [...entriesFor(club)]
+      const entries = [...club.officialEntries]
       if (remove) entries.splice(row.index, 1)
       else {
         const entry = {type: data.get('type'), url: data.get('url').trim()}
@@ -378,26 +362,28 @@ function editLink(row, remove = false) {
         else entries.push(entry)
       }
       const value = {officialEntries: entries, checkedAt: data.get('checkedAt')}
-      if (club.website && !entries.some(entry => entry.url === club.website)) value.website = null
       mutate('manual', {group: 'clubs', id: club.id, action: 'upsert', value, reason: data.get('reason')},
         remove ? 'Official link deleted.' : 'Saved official link.', submit)
     }, remove ? 'danger' : 'primary')
 }
 
 function automation() {
-  const real = state.mode === 'real'
-  heading(real ? 'Process reviewed local source bundles and approve changes before integration.' :
+  const real = state.mode !== 'test'
+  heading(real ? 'Investigate official public sources or replay a reviewed local source bundle.' :
     'Run a simulated investigation with isolated fixtures.')
-  const operation = select('operation', {new: 'Discover an Association', update: 'Update an Association', batch: 'Update all Associations'}, 'new')
+  const operations = {new: 'Discover an Association', update: 'Update an Association'}
+  if (state.mode !== 'live') operations.batch = 'Update all Associations'
+  const operation = select('operation', operations, 'new')
   const target = input('target', '', {required: true, maxLength: 300, placeholder: 'Association name or official URL'})
   const existing = select('existing', rowOptions('associations'), '', {required: true})
   const scope = select('scope', {full: 'Full investigation', clubs: 'Clubs and official links', venues: 'Training venues'}, 'full')
-  const budget = input('budget', '1.00', {type: 'number', min: '0', max: '100', step: '0.01', required: true})
+  const budget = input('budget', '1.00', {type: 'number', min: '0', max: state.mode === 'live' ? '1' : '100', step: '0.01', required: true})
   const scenario = select('scenario', {success: 'Standard result', alternate: 'Changed source fields', partial: 'Partial success',
     failed: 'Source failure', budget: 'Budget exhausted'}, 'success')
   const estimate = el('output')
   estimate.setAttribute('aria-live', 'polite')
   const authorize = input('authorize', '', {type: 'checkbox'})
+  const collectPublic = input('collectPublic', '', {type: 'checkbox'})
   const submit = button('Start investigation', null, 'primary', {type: 'submit'})
   const targetLabel = labelField('Association name or official URL', target)
   const existingLabel = labelField('Association', existing)
@@ -405,6 +391,8 @@ function automation() {
     el('div', {className: 'grid'}, labelField('Operation', operation), targetLabel, existingLabel, labelField('Investigation scope', scope),
       labelField('Estimated budget per Association (USD)', budget), !real && labelField('Test fixture', scenario)),
     estimate,
+    real && el('label', {className: 'check'}, collectPublic,
+      textNode('span', 'Collect public Association and Club sources. Leave unchecked to replay a reviewed local source bundle.')),
     real && el('label', {className: 'check'}, authorize,
       textNode('span', 'Authorize paid Semantic API calls for independently approved source excerpts. Leave unchecked to process local evidence and cached results only.')),
     el('div', {className: 'actions'}, submit))
@@ -423,7 +411,7 @@ function automation() {
     event.preventDefault()
     mutate('run', {
       operation: operation.value, target: operation.value === 'update' ? existing.value : target.value.trim(),
-      scope: scope.value, budget: Number(budget.value), authorize: authorize.checked, ...(!real && {scenario: scenario.value}),
+      scope: scope.value, budget: Number(budget.value), authorize: authorize.checked, collectPublic: collectPublic.checked, ...(!real && {scenario: scenario.value}),
     }, 'Investigation submitted.', submit)
   })
   page.append(form, el('h2', {textContent: 'Run history'}), el('div', {id: 'jobs', className: 'stack'}))
@@ -463,6 +451,7 @@ function renderJobs() {
     const log = details('Execution log', (job.logs ?? []).map(line => typeof line === 'string' ? line : JSON.stringify(line)).join('\n') || 'No log entries.')
     log.dataset.key = `${job.id}:log`
     card.append(log)
+    if (job.sources?.length) card.append(details('Captured source versions', job.sources))
     if (job.usage || job.estimatedCostUsd !== undefined || job.simulatedRequests !== undefined) {
       card.append(details('Usage and cost estimates', {
         estimatedCostUsd: job.estimatedCostUsd, requestedBudgetUsd: job.requestedBudgetUsd,
@@ -514,14 +503,54 @@ function candidateList(job, selected) {
 }
 
 function review() {
-  heading('Inspect uncertainty and conflicts from data investigation.')
+  heading('Inspect source evidence and resolve candidate facts.')
   const rows = [...(state.pilot.reviewItems ?? []), ...(state.review ?? [])]
-  const keyedRows = new Map(rows.map(row => [row.id ?? JSON.stringify(row), row]))
+  const keyedRows = new Map(rows.map(row => [row.id ? (row.jobId ?? '') + ':' + row.id : JSON.stringify(row), row]))
   searchable([...keyedRows.values()], row => JSON.stringify(row), filtered =>
-    filtered.map(row => el('article', {className: 'card'},
-      el('div', {className: 'bar'}, textNode('h3', row.name ?? row.reason ?? row.message ?? 'Review item'), badge(row.status ?? 'Needs review')),
-      row.sourceUrl && el('p', {}, publicLink(row.sourceUrl)),
-      details('Review details', row))), 'Search the review queue')
+    filtered.map(row => {
+      const facts = row.facts
+      const status = row.resolution?.status ?? row.status
+      const pending = facts && status === 'pending_review'
+      const note = row.resolution?.note ?? row.note
+      return el('article', {className: 'card stack'},
+        el('div', {className: 'bar'}, textNode('h3', row.name ?? row.reason ?? row.message ?? 'Review item'), badge(status ?? 'Needs review')),
+        row.reason && textNode('p', row.reason),
+        row.sourceUrl && el('div', {}, publicLink(row.sourceUrl)),
+        facts ? reviewEvidence(facts) : details('Review details', row),
+        row.semanticResult && details('Semantic results pending independent review', row.semanticResult),
+        note && textNode('p', note),
+        pending && el('div', {className: 'actions'},
+          button(facts.kind === 'semantic_transfer' ? 'Authorize excerpt transfer' : 'Confirm evidence', () => reviewDecision(row, 'confirmed'), 'primary'),
+          button('Reject candidate', () => reviewDecision(row, 'rejected'), 'danger')))
+    }), 'Search the review queue')
+}
+
+function reviewEvidence(facts) {
+  const sources = Array.isArray(facts.evidence) ? facts.evidence : [facts.evidence]
+  return el('div', {className: 'stack'},
+    details('Candidate facts', facts.changes),
+    sources.map(source => el('div', {},
+      textNode('p', (source.kind ?? 'Captured source') + ' · ' + prettyDate(source.checkedAt)),
+      publicLink(source.sourceUrl),
+      details('Evidence excerpt', source.quote),
+      details('Captured source context', source.context),
+      details('Source proof', {sha256: source.sourceSha256, captureSha256: source.captureSha256, byteSpan: source.span}))))
+}
+
+function reviewDecision(row, decision) {
+  const confirm = decision === 'confirmed'
+  const transfer = confirm && row.facts.kind === 'semantic_transfer'
+  openForm(transfer ? 'Authorize excerpt transfer' : confirm ? 'Confirm reviewed evidence' : 'Reject reviewed candidate', [
+    textNode('p', row.reason),
+    reviewEvidence(row.facts),
+    textNode('p', transfer
+      ? 'Send only the shown excerpt. Record the licence, permission or other applicable basis and conditions. Public access alone is insufficient.'
+      : confirm ? 'Confirmation stages eligible candidates for a separate approval.' : 'Rejection records your decision in the queue.'),
+    labelField('Review basis', el('textarea', {name: 'note', required: true, maxLength: 500})),
+  ], transfer ? 'Authorize and analyze' : confirm ? 'Confirm review' : 'Record rejection', (data, submit) => {
+    mutate('review', {id: row.id, jobId: row.jobId, evidenceHash: row.evidenceHash, decision, note: data.get('note')},
+      confirm ? 'Evidence reviewed. Check the investigation to approve eligible candidates.' : 'Rejection recorded.', submit)
+  }, confirm ? 'primary' : 'danger')
 }
 
 function overrides() {

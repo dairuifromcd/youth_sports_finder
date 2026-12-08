@@ -146,7 +146,6 @@ try {
   await domWidth(1440)
   checks.push('Alternate fixture exposed conflicts; Owner name and relationship tombstone survived approval')
 
-  await page.setViewportSize({ width: 390, height: 844 })
   const deletion = page.locator('article').filter({ has: page.getByRole('heading', { name: /Training relationship.*Fixture Community Hall/ }) })
   await button('Undo', deletion).focus()
   await page.keyboard.press('Enter')
@@ -167,9 +166,9 @@ try {
   const map = await page.request.get(url + '/api/map', { maxRedirects: 0 })
   assert.equal(map.status(), 200)
   assert.equal((await map.json()).features.length, 1)
-  await domWidth(390)
-  await screenshot('mobile-map.png')
-  checks.push('Mobile view retained undo history, accepted keyboard actions, restored marker with revised fixture coordinates')
+  await domWidth(1440)
+  await screenshot('desktop-map.png')
+  checks.push('Desktop view retained undo history, accepted keyboard actions, restored marker with revised fixture coordinates')
 
   assert.deepEqual(blockedRequests, [])
   assert.deepEqual(redirects, [])

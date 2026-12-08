@@ -4,6 +4,7 @@ import secrets
 import shutil
 import string
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
 
@@ -93,6 +94,49 @@ class StoreRecoveryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checksum mismatch"):
             self.store.load()
 
+
+    def test_explicit_backup_restores_previous_state_and_keeps_replaced_copy(self):
+        saved = self._commit_state("original", sequence=1)
+        self.assertEqual(self.store.backup(), "original")
+        changed = self._commit_state("later", sequence=2)
+        self.assertEqual(self.store.restore(), "original")
+        self.assertEqual(self.store.load(), saved)
+        self.assertEqual(self.store.read("recovery-backup.json"), changed)
+        with self.assertRaisesRegex(ValueError, "recovery backup already exists"):
+            self.store.restore()
+
+    def test_real_mode_can_restore_a_corrupt_current_file_without_legacy_output(self):
+        root = self.store_path
+        with TemporaryDirectory(dir=root) as synthetic_root, patch("scripts.admin.store.ROOT", Path(synthetic_root)):
+            durable = Store("real")
+            try:
+                original = self._state("durable", self._outputs(sequence=1))
+                original["environment"] = "real"
+                durable.save(original)
+                durable.backup()
+                (durable.path / "state.json").write_bytes(b"invalid")
+            finally:
+                durable.close()
+            restarted = Store("real")
+            try:
+                self.assertEqual(restarted.restore(), "durable")
+                self.assertEqual(restarted.load(), original)
+                self.assertTrue(restarted.path.is_relative_to(Path(synthetic_root) / "data"))
+                self.assertFalse((Path(synthetic_root) / "output").exists())
+            finally:
+                restarted.close()
+
+    def test_backup_detects_tampered_override(self):
+        initial = self._state("original", self._outputs(sequence=1))
+        initial["overrides"] = [{"reason": "Owner fixture"}]
+        self.store.save(initial)
+        self.store.backup()
+        backup = self.store.read("backup.json")
+        backup["state"]["overrides"][0]["reason"] = "Changed"
+        self.store.atomic_write("backup.json", backup)
+        with self.assertRaisesRegex(ValueError, "Backup checksum mismatch"):
+            self.store.restore()
+        self.assertEqual(self.store.load(), initial)
 
 
 if __name__ == "__main__":

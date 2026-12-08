@@ -2,7 +2,7 @@
 from copy import deepcopy
 from datetime import date, datetime, timezone
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 from uuid import uuid4
 
 import combine
@@ -10,6 +10,9 @@ import combine
 MANUAL_GROUPS = ('associations', 'clubs', 'venues', 'clubVenues')
 REFERENCE_GROUPS = dict(associationId='associations', clubId='clubs', venueId='venues',
                         directoryEntryId='directoryEntries', evidenceId='evidence')
+LINK_FIELDS = {'officialEntries', 'website'}
+FACEBOOK_HOSTS = {'facebook.com', 'www.facebook.com', 'm.facebook.com'}
+TRACKING_QUERY = {'fbclid', 'gclid'}
 UNKNOWN_YOUTH = 'Youth eligibility has not yet been verified.'
 CONTACT = re.compile(r'\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b(?:\+61\s?|0)[23478](?:[ ()-]*\d){8}\b', re.I)
 
@@ -22,7 +25,60 @@ def normalized_url(value):
     if not value:
         return None
     parsed = urlsplit(value)
-    return ((parsed.hostname or '').removeprefix('www.').lower(), parsed.path.rstrip('/'))
+    hostname = (parsed.hostname or '').lower()
+    host = 'facebook.com' if hostname in FACEBOOK_HOSTS else hostname.removeprefix('www.')
+    port = parsed.port
+    if (parsed.scheme, port) in {('http', 80), ('https', 443)}:
+        port = None
+    significant = [(key, item) for key, item in parse_qsl(parsed.query, keep_blank_values=True)
+                   if not key.lower().startswith('utm_') and key.lower() not in TRACKING_QUERY]
+    query = tuple(sorted(significant, key=lambda pair: pair[0]))
+    return (host, port, parsed.path.rstrip('/'), query)
+
+
+def legacy_entry(club):
+    value = club.get('website')
+    if not value:
+        return None
+    combine.url(value)
+    if normalized_url(value) == normalized_url(club.get('sourceUrl')):
+        return None
+    url = urlsplit(value)
+    path = url.path.lower()
+    if url.hostname in FACEBOOK_HOSTS:
+        kind = 'facebook_group' if path.startswith('/groups/') else 'facebook_page'
+    elif (re.search(r'/(?:contact(?:-us)?|register|registration|signup|userregistration)(?:/|$)', path)
+          or url.hostname.startswith('registration.')):
+        return None
+    elif url.hostname == urlsplit(club.get('sourceUrl') or '').hostname:
+        kind = 'association_profile'
+    else:
+        kind = 'website'
+    return {'type': kind, 'url': value}
+
+
+def effective_official_entries(club):
+    if club.get('officialEntries'):
+        return club['officialEntries']
+    legacy = legacy_entry(club)
+    return [legacy] if legacy else []
+
+
+def with_website_edit(before, after):
+    old = legacy_entry(before)
+    new = legacy_entry(after)
+    entries = {normalized_url(entry['url']): entry for entry in effective_official_entries(before)}
+    if old:
+        entries.pop(normalized_url(old['url']), None)
+    if new:
+        entries[normalized_url(new['url'])] = new
+    return list(entries.values())
+
+
+def assign_official_entries(club, entries):
+    club['officialEntries'] = deepcopy(entries)
+    # Keep the legacy fallback coherent, including when all entries are removed.
+    club['website'] = next((entry['url'] for entry in entries if entry['type'] == 'website'), None)
 
 
 def identity_keys(group, row):
@@ -33,9 +89,7 @@ def identity_keys(group, row):
     if group == 'clubs':
         affiliation = row.get('associationId')
         keys = {('name', affiliation, name)} if affiliation and name else set()
-        links = [entry['url'] for entry in row.get('officialEntries', []) if entry['type'] != 'association_profile']
-        if row.get('website') and row['website'] != row.get('sourceUrl'):
-            links.append(row['website'])
+        links = [entry['url'] for entry in effective_official_entries(row) if entry['type'] != 'association_profile']
         keys.update(('official', affiliation, normalized_url(link)) for link in links if link)
         return keys
     if group == 'venues':
@@ -50,6 +104,18 @@ def conflicts_with(rows, group, row):
     keys = identity_keys(group, row)
     return [item['id'] for item in rows.values()
             if item['id'] != row['id'] and keys.intersection(identity_keys(group, item))]
+
+
+def possible_venue_matches(rows, venue):
+    name = combine.norm(venue.get('name', ''))
+    address = combine.norm(venue.get('address', ''))
+    for other in rows.values():
+        if other['id'] == venue['id']:
+            continue
+        other_address = combine.norm(other.get('address', ''))
+        if (address and address == other_address
+                or name and name == combine.norm(other.get('name', '')) and not (address and other_address)):
+            yield other['id']
 
 
 def remap(row, aliases):
@@ -91,15 +157,22 @@ def apply_candidates(baseline, candidates):
             if change_['action'] != 'upsert':
                 raise ValueError('Unknown candidate action')
             value = deepcopy(change_['value'])
+            if group == 'clubs' and change_.get('appendOfficialEntries'):
+                if id_ not in rows[group]:
+                    raise ValueError('Approve the Club affiliation with or before its official links')
+                entries = {normalized_url(entry['url']): entry for entry in effective_official_entries(rows[group][id_])}
+                entries.update({normalized_url(entry['url']): entry for entry in value['officialEntries']})
+                assign_official_entries(value, list(entries.values()))
             if value.get('id', id_) != id_ or 'ownerVerified' in value or 'youthVerified' in value:
                 raise ValueError('Invalid automated candidate identity or provenance')
             value['id'] = id_
             remap(value, aliases)
             combine.check_public_row(group, value)
+            if group == 'venues' and id_ not in rows[group]:
+                match = next(possible_venue_matches(rows[group], value), None)
+                if match:
+                    raise ValueError(venue_identity_review(rows[group][match], value))
             matches = conflicts_with(rows[group], group, value) if id_ not in rows[group] else []
-            if matches and group == 'venues':
-                # Exact name and address alone do not establish a shared venue.
-                raise ValueError('Possible duplicate venue requires identity review')
             if len(matches) > 1:
                 raise ValueError('Ambiguous automated identity match')
             if group == 'clubs' and matches and combine.norm(value['name']) != combine.norm(rows[group][matches[0]]['name']):
@@ -120,12 +193,23 @@ def _conflict(operation, reason, *, field=None, automated=None):
                 field=field, reason=reason, automated=deepcopy(automated))
 
 
+def venue_identity_review(current, incoming):
+    return (f"Possible duplicate venue requires identity review: {current['name']} "
+            f"({current['id']}) and {incoming['name']} ({incoming['id']}). "
+            "Existing training relationships are preserved.")
+
+
 def merge_official_links(current, before, after):
-    old = {entry['url']: entry for entry in before}
-    new = {entry['url']: entry for entry in after}
-    changed = {url for url in old.keys() | new.keys() if old.get(url) != new.get(url)}
-    return ([entry for entry in current if entry['url'] not in changed]
-            + [entry for entry in after if entry['url'] in changed])
+    def links(entries):
+        return {normalized_url(entry['url']): entry for entry in entries}
+
+    old, manual, automated = links(before), links(after), links(current)
+    changed = {url for url in old.keys() | manual.keys() if old.get(url) != manual.get(url)}
+    conflicts = [entry for url, entry in automated.items()
+                 if url in changed and entry not in (old.get(url), manual.get(url))]
+    retained = [entry for url, entry in automated.items() if url not in changed]
+    retained.extend(entry for url, entry in manual.items() if url in changed)
+    return retained, conflicts
 
 
 def merge(baseline, overrides):
@@ -146,6 +230,11 @@ def merge(baseline, overrides):
                     continue
                 alternative = deepcopy(alternative)
                 remap(alternative, aliases)
+                if group == 'venues':
+                    match = next(possible_venue_matches(rows[group], alternative), None)
+                    if match:
+                        raise ValueError(venue_identity_review(alternative, rows[group][match]))
+                    continue
                 candidates = conflicts_with(rows[group], group, alternative)
                 if group == 'clubVenues' and operation['action'] == 'delete':
                     pair = (alternative.get('clubId'), alternative.get('venueId'))
@@ -159,11 +248,7 @@ def merge(baseline, overrides):
                     aliases[group][alias] = id_
                     incoming = rows[group].pop(alias)
                     conflicts.append(_conflict(operation, 'Automated record matched a protected identity', automated=incoming))
-                    if group == 'venues':
-                        # An independent identity review is required before reassigning training to a different venue ID.
-                        hidden.add((group, alias))
-                        aliases[group].pop(alias)
-                    elif id_ not in rows[group]:
+                    if id_ not in rows[group]:
                         incoming = {**incoming, 'id': id_}
                         rows[group][id_] = incoming
                         automated[group][id_] = deepcopy(incoming)
@@ -189,22 +274,18 @@ def merge(baseline, overrides):
                 conflicts.append(_conflict(operation, 'Automated deletion conflicts with manual protection'))
             row = deepcopy(after)
             rows[group][id_] = row
-        for field in operation['fields']:
-            if field == 'officialEntries' and before:
-                old, manual = before.get(field, []), after.get(field, [])
-                current = row.get(field, [])
-                retained = merge_official_links(current, old, manual)
-                if original is not None:
-                    unmerged = original.get(field, [])
-                    changed_urls = {entry['url'] for entry in old if entry not in manual}
-                    changed_urls.update(entry['url'] for entry in manual if entry not in old)
-                    for target in changed_urls:
-                        automatic = next((entry for entry in unmerged if entry['url'] == target), None)
-                        if automatic and automatic not in old and automatic not in manual:
-                            conflicts.append(_conflict(operation, 'Automated official link conflicts with manual protection',
-                                                       field=field, automated=automatic))
-                row[field] = deepcopy(retained)
-                continue
+        fields = set(operation['fields'])
+        if group == 'clubs' and fields & LINK_FIELDS:
+            old = effective_official_entries(before)
+            manual = (after.get('officialEntries', []) if 'officialEntries' in fields
+                      else with_website_edit(before, after))
+            retained, link_conflicts = merge_official_links(effective_official_entries(row), old, manual)
+            assign_official_entries(row, retained)
+            for link in link_conflicts:
+                conflicts.append(_conflict(operation, 'Automated official link conflicts with manual protection',
+                                           field='officialEntries', automated=link))
+            fields.difference_update(LINK_FIELDS)
+        for field in sorted(fields):
             if original is not None and original.get(field) != before.get(field) and original.get(field) != after.get(field):
                 conflicts.append(_conflict(operation, 'Automated value conflicts with a protected manual field',
                                            field=field, automated=original.get(field)))
@@ -305,6 +386,11 @@ def change(baseline, overrides, request):
         if group in ('associations', 'clubs', 'clubVenues'):
             after['checkedAt'] = verified['checkedAt']
         if group == 'clubs':
+            if LINK_FIELDS & patch.keys():
+                entries = (after['officialEntries'] if 'officialEntries' in patch
+                           else with_website_edit(before or {}, after))
+                combine.check_official_entries(entries)
+                assign_official_entries(after, entries)
             eligibility = request.get('youthVerified', patch.get('youthVerified'))
             if eligibility is not None:
                 if type(eligibility) is not bool:
@@ -346,6 +432,9 @@ def change(baseline, overrides, request):
             raise ValueError('Matching record already exists. Edit the existing record or review its identity.')
         fields = sorted(field for field in after.keys() | (before or {}).keys()
                         if field not in ('id', 'ownerVerified') and (before or {}).get(field) != after.get(field))
+        if group == 'clubs' and set(fields) & LINK_FIELDS:
+            # Legacy website is a projection of independently protected links.
+            fields = sorted((set(fields) - LINK_FIELDS) | {'officialEntries'})
         if before is not None and not fields:
             raise ValueError('No record fields changed')
     operation = dict(operation_id=uuid4().hex, group=group, id=id_, action=action,
@@ -376,6 +465,8 @@ def revise(overrides, request):
             op['revisions'].append(dict(action=action, fields=None, changedAt=changed_at))
             return result
         released_fields = set(fields if fields is not None else op['fields'])
+        if op['group'] == 'clubs' and released_fields & LINK_FIELDS:
+            released_fields.update(LINK_FIELDS)
         for prior in result:
             if (prior['status'] != 'active' or prior['group'] != op['group'] or prior['id'] != op['id']):
                 continue
@@ -416,6 +507,8 @@ def validate(pilot):
 
 def project(pilot):
     pilot = deepcopy(pilot)
+    for club in pilot['clubs']:
+        assign_official_entries(club, effective_official_entries(club))
     summary = pilot['summary']
     approved_dates = [row['checkedAt'][:10] for group in combine.GROUPS
                       for row in pilot[group] if row.get('checkedAt')]

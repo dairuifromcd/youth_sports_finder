@@ -33,30 +33,79 @@ def open_directory(parent, name):
 
 class Store:
     def __init__(self, mode, test_slot=None):
-        if mode not in ("real", "test"):
-            raise ValueError("Specify real or test environment")
+        if mode not in ("real", "test", "live"):
+            raise ValueError("Specify real, test, or live validation environment")
+        if mode == "live" and not test_slot:
+            raise ValueError("Live validation needs a disposable slot")
         if test_slot is not None and (
-            mode != "test" or not test_slot.isascii() or not test_slot.isalnum()
+            mode == "real" or not test_slot.isascii() or not test_slot.isalnum() or len(test_slot) > 64
         ):
             raise ValueError("Invalid test slot")
-        name = "admin-real" if mode == "real" else "admin-test"
-        if test_slot:
-            name += "-" + test_slot
+        name = "admin-" + mode + ("-" + test_slot if test_slot else "")
+        parts = ("data", "v2", "admin-store", "real") if mode == "real" else ("output", name)
         with contextlib.ExitStack() as handles:
-            root = os.open(ROOT, DIRECTORY)
-            handles.callback(os.close, root)
-            output = open_directory(root, "output")
-            handles.callback(os.close, output)
-            self.fd = open_directory(output, name)
+            parent = os.open(ROOT, DIRECTORY)
+            handles.callback(os.close, parent)
+            for part in parts[:-1]:
+                parent = open_directory(parent, part)
+                handles.callback(os.close, parent)
+            self.fd = open_directory(parent, parts[-1])
         self.mode = mode
-        self.path = ROOT / "output" / name
+        self.path = ROOT.joinpath(*parts)
         self.lock = None
         try:
             self.lock = self.open_file("writer.lock", os.O_RDWR | os.O_CREAT)
             fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if mode == "real":
+                try:
+                    os.stat("state.json", dir_fd=self.fd, follow_symlinks=False)
+                except FileNotFoundError:
+                    self.import_legacy()
         except BaseException:
             self.close()
             raise
+
+    def import_legacy(self):
+        with contextlib.ExitStack() as handles:
+            parent = os.open(ROOT, DIRECTORY)
+            handles.callback(os.close, parent)
+            try:
+                for part in ("output", "admin-real"):
+                    parent = os.open(part, DIRECTORY, dir_fd=parent)
+                    handles.callback(os.close, parent)
+                legacy = os.open("writer.lock", os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+            except FileNotFoundError:
+                return
+            handles.callback(os.close, legacy)
+            info = os.fstat(legacy)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise ValueError("Unsafe legacy writer lock")
+            fcntl.flock(legacy, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            reader = object.__new__(Store)
+            reader.fd, reader.mode = parent, "real"
+            for name in ("approved-previous.json", "state.json"):
+                previous = reader.load(name)
+                if previous is not None:
+                    self.atomic_write(name, previous)
+
+    def backup(self):
+        state = self.load()
+        if state is None:
+            raise ValueError("No Admin snapshot to back up")
+        checksum = hashlib.sha256(encode(state)).hexdigest()
+        self.atomic_write("backup.json", {"checksum": checksum, "state": state})
+        return state["manifest"]["revision"]
+
+    def restore(self):
+        backup = self.read("backup.json")
+        state = backup["state"]
+        if backup["checksum"] != hashlib.sha256(encode(state)).hexdigest():
+            raise ValueError("Backup checksum mismatch")
+        self.validate_state(state)
+        if not self.restore_backup():
+            raise ValueError("A recovery backup already exists; keep it before retrying")
+        self.atomic_write("state.json", state)
+        return state["manifest"]["revision"]
 
     def close(self):
         if self.lock is not None:
@@ -94,11 +143,14 @@ class Store:
             state = self.read(name)
         except FileNotFoundError:
             return None
+        self.validate_state(state)
+        return state
+
+    def validate_state(self, state):
         if state.get("version") != 1 or state.get("environment") != self.mode:
             raise ValueError("Unrecognized Admin state or environment")
         if state.get("manifest", {}).get("files") != self.manifest(state["outputs"]):
             raise ValueError("Approved snapshot checksum mismatch")
-        return state
 
     @staticmethod
     def manifest(outputs):

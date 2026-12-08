@@ -242,10 +242,14 @@ class OfflineAutomationTests(unittest.TestCase):
         self.assertEqual(relation["evidenceId"], evidence["id"])
         self.assertEqual(relation["evidenceStatus"], "confirmed_regular")
         capture("/address", "<p>Fixture Hall relocated</p>")
-        with self.assertRaisesRegex(ValueError, "Verified source content changed"):
-            automation.training_rows(*args)
+        unresolved, _, preserved = automation.training_rows(*args)
+        self.assertIsNone(unresolved["coordinates"])
+        self.assertEqual(unresolved["geocodingStatus"], "pending_location")
+        self.assertEqual(preserved["evidenceStatus"], "confirmed_regular")
+        training["address"] = None
+        self.assertEqual(automation.training_rows(*args)[0]["address"], "")
         case["gateRecords"].clear()
-        with self.assertRaisesRegex(ValueError, "Training or physical address evidence"):
+        with self.assertRaisesRegex(ValueError, "Training evidence"):
             automation.training_rows(*args)
 
     def test_private_and_invalid_urls_are_rejected(self):

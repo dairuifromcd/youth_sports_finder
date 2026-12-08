@@ -17,6 +17,7 @@ from store import ROOT, SEED, Store, encode, timestamp
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts/v2")]
 import automation
 import overrides
+import review
 
 STATIC = Path(__file__).resolve().parent / "static"
 FILES = {
@@ -52,7 +53,7 @@ class Admin:
             self.commit(recovered)
 
     def initial(self):
-        if self.store.mode == "real":
+        if self.store.mode in ("real", "live"):
             base = json.loads(SEED.read_text())
         else:
             base = {group: [] for group in (
@@ -88,7 +89,10 @@ class Admin:
             result.update(mode=self.store.mode, csrf=self.token,
                           pilot=self.state["outputs"]["pilot.json"],
                           running=bool(self.worker and self.worker.is_alive()))
-            return copy.deepcopy(result)
+            result = copy.deepcopy(result)
+            for club in result["pilot"]["clubs"]:
+                overrides.assign_official_entries(club, overrides.effective_official_entries(club))
+            return result
 
     def job(self, state, data):
         for job in state["jobs"]:
@@ -120,6 +124,27 @@ class Admin:
                 self.projection(state, "override")
             elif route == "/api/approve":
                 self.approve(state, data)
+            elif route == "/api/review":
+                item = next((row for row in state["review"] if row.get("id") == data.get("id") and row.get("jobId") == data.get("jobId")), None)
+                if not item or item.get("resolution"):
+                    raise ValueError("Review item is unavailable or already resolved")
+                job = self.job(state, {"id": item["jobId"]})
+                if job["baseRevision"] != state["manifest"]["revision"]:
+                    raise ValueError("Approved data changed after this review was captured")
+                resolution = review.decide(item, data, evidence_dir=self.store.path / "private" / "review-evidence")
+                item["status"] = resolution["status"]
+                item["resolution"] = {k: v for k, v in resolution.items() if k != "candidates"}
+                for change in resolution.get("candidates", []):
+                    if item["facts"]["kind"] == "official_entry":
+                        change = self.merge_reviewed_link(state, job, change)
+                    if change not in job["candidates"]:
+                        job["candidates"].append(change)
+                if job["candidates"]:
+                    job["status"] = "partial"
+                    self.preview(state, job)
+                if item["facts"]["kind"] == "semantic_transfer" and resolution["status"] == "confirmed":
+                    self.commit(state)
+                    self.analyze_review(state, job, item, resolution)
             elif route == "/api/reset":
                 if self.store.mode != "test":
                     raise ValueError("Reset is available only in Test Data")
@@ -136,6 +161,44 @@ class Admin:
             self.commit(state)
             return result
 
+    def analyze_review(self, state, job, item, resolution):
+        from datetime import date
+        from output_paths import local_path
+        from scripts.v2 import semantic_shadow
+
+        facts = item["facts"]
+        budget = job["request"]["budget"]
+        if not job["request"]["authorizeNetwork"] or budget <= 0 or self.store.mode == "test":
+            raise ValueError("This run did not authorize an excerpt transfer budget")
+        ledger_key = "live-validation" if self.store.mode == "live" else job["id"]
+        ledger = local_path(ROOT, self.store.path / "private" / "semantic-api" / "authorized" / ledger_key)
+        settings = automation.AdminSemanticSettings(ledger, budget, lambda: False)
+        approval = {"basis": "approved_excerpt", "review": resolution["note"],
+                    "contextHash": facts["contextHash"]}
+        try:
+            result = semantic_shadow.evaluate(facts["case"], {}, date.fromisoformat(facts["evaluationDate"]),
+                                              {"schemaVersion": 1, "evidence": []}, None, settings,
+                                              live=True, approval=approval)
+            analysis = result["analysis"]
+            attempts = analysis.get("attempts", [])
+            item["semanticResult"] = {"status": analysis["status"], "attemptCount": len(attempts),
+                                      "training": result["training"], "eligibility": result["junior"]}
+            job["semanticRequests"] = job.get("semanticRequests", 0) + len(attempts)
+            job["estimatedCostUsd"] = job.get("estimatedCostUsd", 0) + sum(
+                event.get("usage", {}).get("estimatedUSD") or 0 for event in attempts
+            )
+        except (ValueError, TypeError, KeyError, OSError):
+            item["semanticResult"] = {"status": "analysis_failed"}
+        job["logs"].append("Reviewed excerpt analysis: " + item["semanticResult"]["status"])
+
+    def merge_reviewed_link(self, state, job, change):
+        if not any(row["id"] == change["id"] for row in state["baseline"]["clubs"]) and not any(
+            row["group"] == "clubs" and row["id"] == change["id"] and "associationId" in row["value"]
+            for row in job["candidates"]
+        ):
+            raise ValueError("Confirm the Club affiliation first")
+        return {**change, "appendOfficialEntries": True}
+
     def new_job(self, data):
         operation = data.get("operation")
         target = data.get("target", "")
@@ -147,14 +210,18 @@ class Admin:
             raise ValueError("Enter an Association name or official URL")
         if type(budget) not in (int, float) or not math.isfinite(budget) or not 0 <= budget <= 100:
             raise ValueError("Enter an estimated budget between USD 0 and 100")
-        if self.store.mode == "real" and type(data.get("authorize")) is not bool:
+        if self.store.mode != "test" and type(data.get("authorize")) is not bool:
             raise ValueError("Choose whether to authorize the paid Semantic API")
         scenario = data.get("scenario", "success")
-        if self.store.mode == "real" or scenario not in ("success", "partial", "failed", "budget", "alternate"):
+        if self.store.mode != "test" or scenario not in ("success", "partial", "failed", "budget", "alternate"):
             scenario = "success"
+        if self.store.mode == "live" and (operation == "batch" or budget > 1):
+            raise ValueError("Live validation allows single-Association runs with up to USD 1 estimated budget")
         request = {"target": target.strip(), "scope": scope, "operation": operation,
                    "batch": operation == "batch", "budget": budget, "mode": self.store.mode,
-                   "authorizeNetwork": data.get("authorize") is True, "scenario": scenario}
+                   "authorizeNetwork": data.get("authorize") is True,
+                   "collectPublic": self.store.mode != "test" and data.get("collectPublic") is True,
+                   "scenario": scenario}
         return {"id": uuid.uuid4().hex, "request": request, "status": "queued",
                 "logs": [], "candidates": [], "approved": [], "review": [],
                 "createdAt": timestamp(), "baseRevision": self.state["manifest"]["revision"]}
@@ -191,7 +258,7 @@ class Admin:
         with self.guard:
             state = copy.deepcopy(self.state)
             job = self.job(state, {"id": job_id})
-            for key in ("status", "candidates", "review", "estimatedCostUsd", "requestedBudgetUsd", "semanticRequests", "simulatedRequests", "semanticSettings", "usage"):
+            for key in ("status", "candidates", "review", "estimatedCostUsd", "requestedBudgetUsd", "semanticRequests", "simulatedRequests", "semanticSettings", "usage", "sources"):
                 if key in result:
                     job[key] = result[key]
             if self.cancelled.is_set():
@@ -207,7 +274,8 @@ class Admin:
         if not job["candidates"]:
             return
         try:
-            baseline = overrides.apply_candidates(state["baseline"], job["candidates"])
+            baseline = overrides.apply_candidates(state["baseline"], [change for index, change in enumerate(job["candidates"])
+                                                                  if index not in job["approved"]])
             pilot, conflicts = overrides.merge(baseline, state["overrides"])
             outputs = overrides.project(pilot)
             job["preview"] = {"summary": outputs["summary.json"], "conflicts": conflicts}
@@ -288,7 +356,7 @@ class Handler(BaseHTTPRequestHandler):
         ):
             self.send(403, {"error": "Local origin and Admin token required"})
             return
-        if self.path not in {"/api/manual", "/api/override", "/api/run", "/api/cancel", "/api/approve", "/api/reset"}:
+        if self.path not in {"/api/manual", "/api/override", "/api/run", "/api/cancel", "/api/approve", "/api/reset", "/api/review"}:
             self.send(404, {"error": "Route not found"})
             return
         try:
@@ -309,19 +377,24 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["test", "real"])
+    parser.add_argument("mode", choices=["test", "real", "live"])
     parser.add_argument("--port", type=int)
     parser.add_argument("--test-slot")
-    parser.add_argument("--recover-previous", action="store_true")
+    maintenance = parser.add_mutually_exclusive_group()
+    maintenance.add_argument("--recover-previous", action="store_true")
+    maintenance.add_argument("--backup", action="store_true")
+    maintenance.add_argument("--restore", action="store_true")
     args = parser.parse_args()
-    port = args.port if args.port is not None else (8766 if args.mode == "test" else 8765)
+    port = args.port if args.port is not None else {"real": 8765, "test": 8766, "live": 8767}[args.mode]
     if not 0 <= port <= 65535:
         parser.error("Invalid port")
     store = Store(args.mode, args.test_slot)
     try:
-        if args.recover_previous:
-            print("Restored approved revision", store.recover_previous())
-            return
+        for selected, operation in ((args.recover_previous, store.recover_previous),
+                                    (args.backup, store.backup), (args.restore, store.restore)):
+            if selected:
+                print("Admin snapshot revision", operation())
+                return
         with LocalServer(("127.0.0.1", port), Handler) as server:
             actual_port = server.server_port
             server.hosts = {f"127.0.0.1:{actual_port}", f"localhost:{actual_port}"}

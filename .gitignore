@@ -62,3 +62,6 @@ logs/
 data/v2/private/
 scripts/v2/__pycache__/
 tests/v2/__pycache__/
+
+# Durable Local Admin state and local backups.
+data/v2/admin-store/
