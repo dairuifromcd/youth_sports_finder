@@ -26,7 +26,14 @@ def fixture_collector(factory):
 class PipelineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        (ROOT/'data/v2/private').mkdir(parents=True, exist_ok=True)
+        output = ROOT / 'output'
+        output.mkdir(exist_ok=True)
+        scratch = tempfile.TemporaryDirectory(prefix='v2-pipeline-', dir=output)
+        cls.addClassCleanup(scratch.cleanup)
+        cls.scratch = Path(scratch.name)
+        private_runs = patch.object(p, 'PRIVATE_RUNS', cls.scratch.relative_to(ROOT) / 'private-runs')
+        private_runs.start()
+        cls.addClassCleanup(private_runs.stop)
 
     def test_directory_is_parsed_not_seeded(self):
         html = '<h2>AFFILIATED CLUBS</h2><p>New Junior Club</p><p>President: Adult</p><p>club@example.org</p><p>St. Philomena Seawolves</p><p>Basketball Convenor: Adult</p><p>*school club - St. Philomena students only</p><p>school@example.org</p><h2>FEES</h2><h2>VENUES</h2><p>Competition Arena</p>'
@@ -52,7 +59,7 @@ class PipelineTests(unittest.TestCase):
             venue['suburb']='Upper Mount Gravatt'
             venue['coordinates']=None
             return {'resolvedAddress':venue['address'],'sourceUrl':source['url']}
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             root=Path(temp); output=root/'acquisition'; baseline=root/'public/data/v2/pilot.json'
             baseline.parent.mkdir(parents=True)
             baseline.write_text(json.dumps({'venues':[{'id':original_id,'name':'Hibiscus Stadium','suburb':'Upper Mt Gravatt'}]}))
@@ -71,7 +78,7 @@ class PipelineTests(unittest.TestCase):
     def test_all_acquisition_adapters_refuse_formal_or_linked_paths(self):
         from ipswich import run as run_ipswich
         from northside import run as run_northside
-        with tempfile.TemporaryDirectory(dir=ROOT / 'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             root = Path(temp)
             link = root / 'alias'
             link.symlink_to(ROOT / 'public/data/v2')
@@ -88,7 +95,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_acquisition_never_writes_through_legacy_temp_links(self):
         from output_paths import write_acquisition_files
-        with tempfile.TemporaryDirectory(dir=ROOT / 'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             path = Path(temp)
             sentinel = path / 'protected.json'
             sentinel.write_bytes(b'unchanged')
@@ -110,7 +117,7 @@ class PipelineTests(unittest.TestCase):
     def test_gnaf_exact_and_ambiguous(self):
         header = 'address,suburb,state,postcode,longitude,latitude,gnaf_pid,source_url,release\n'
         row = '77 Symons Road,Sunnybank Hills,QLD,4109,153.055,-27.595,TEST-PID,https://data.gov.au/,synthetic-test-only\n'
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             f = Path(temp)/'gnaf-test.csv'
             f.write_text(header + row)
             g = p.Geocoder(f)
@@ -146,7 +153,7 @@ class PipelineTests(unittest.TestCase):
                 if url != p.DIRECTORY:
                     raise RuntimeError('simulated all club hosts unavailable')
                 return {'url':url,'checkedAt':p.now(),'sha256':'fixture','html':directory}
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             folder = Path(temp)
             old = folder/'pilot.json'
             old.write_text('existing-approved-data')
@@ -171,7 +178,7 @@ class PipelineTests(unittest.TestCase):
             def match(self, address):
                 calls.append(address)
                 return {'longitude':153.0,'latitude':-27.5,'source':'G-NAF','sourceUrl':'https://example.test','precision':'property'}, 'matched'
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             folder = Path(temp)
             args = SimpleNamespace(cache=folder/'cache',output=folder,offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
             with patch.object(p, 'Fetcher', FakeFetcher), patch.object(p, 'Collector', fixture_collector(FakeFetcher)), patch.object(p, 'Geocoder', FakeGeocoder), patch.object(p, 'current_summer_source', return_value=True):
@@ -196,7 +203,7 @@ class PipelineTests(unittest.TestCase):
                 else:
                     raise RuntimeError('Official address unavailable in this synthetic test')
                 return {'url':url,'checkedAt':p.now(),'sha256':'fixture','html':html}
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             folder = Path(temp)
             args = SimpleNamespace(cache=folder/'cache',output=folder,offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
             with patch.object(p, 'Fetcher', FakeFetcher), patch.object(p, 'Collector', fixture_collector(FakeFetcher)), patch.object(p, 'current_summer_source', return_value=True):
@@ -219,7 +226,7 @@ class PipelineTests(unittest.TestCase):
                 return {'url':url,'html':directory,'checkedAt':p.now(),'sha256':'directory'}
         source={'url':'https://www.rocketsbasketball.com.au/mixed.pdf','finalUrl':'https://www.rocketsbasketball.com.au/mixed.pdf','type':'pdf','trusted':True,'checkedAt':p.now(),'sha256':'mixed','text':'Summer 2026/27 Team Training Monday Nissan Arena. Competition Tuesday Example Stadium.'}
         registry=[{'clubId':'fixture','type':'pdf','status':'read','sourceUrl':source['url']}]
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             args=SimpleNamespace(cache=Path(temp)/'cache',output=Path(temp),offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
             with patch.object(p,'Fetcher',DirectoryFetcher),patch.object(p,'crawl',return_value=([source],registry)):
                 result=p.run(args)
@@ -237,7 +244,7 @@ class PipelineTests(unittest.TestCase):
                 return {'url':url,'html':directory,'checkedAt':p.now(),'sha256':'directory'}
         source={'url':'https://www.rocketsbasketball.com.au/new-training','finalUrl':'https://www.rocketsbasketball.com.au/new-training','type':'html','trusted':True,'checkedAt':p.now(),'sha256':'confirmed-fixture','text':'<p>Summer 2026/27</p><p>TRAINING SCHEDULE</p><p>Monday</p><p>Nissan Arena</p><p>590 Mains Road, Nathan QLD 4111</p><p>Team: U16 Girls</p>'}
         registry=[{'clubId':'fixture','type':'html','status':'read','sourceUrl':source['url']}]
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             args=SimpleNamespace(cache=Path(temp)/'cache',output=Path(temp),offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
             with patch.object(p,'Fetcher',DirectoryFetcher),patch.object(p,'crawl',return_value=([source],registry)):
                 p.run(args)
@@ -255,7 +262,7 @@ class PipelineTests(unittest.TestCase):
                 return {'url':url,'html':directory,'checkedAt':p.now(),'sha256':'directory'}
         source={'url':'https://www.rocketsbasketball.com.au/training.jpg','finalUrl':'https://www.rocketsbasketball.com.au/training.jpg','type':'image','status':'visual_review_required','trusted':True,'checkedAt':p.now(),'sha256':'image-fixture','text':'','parentUrl':'https://www.rocketsbasketball.com.au/'}
         registry=[{'clubId':'fixture','type':'image','status':'visual_review_required','sourceUrl':source['url']}]
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             folder=Path(temp); visual=folder/'visual.json'
             record={'attestationVersion':1,'clubId':p.stable('club',p.ASSOCIATION+' Runcorn Rockets'),'parentUrl':source['parentUrl'],'verificationStatus':'verified','reviewMethod':'Synthetic unit test only','sourceUrl':source['url'],'sha256':'image-fixture','visualVerified':True,'period':'2026 Term 4','activities':[{'venueName':'Example State School','activityType':'regular_team_training','evidenceText':'Synthetic verified row'}]}
             visual.write_text(json.dumps({'reviews':[record]}))
@@ -274,7 +281,7 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(p.current_summer_source({'checkedAt':p.now(), 'html':'Summer Season 2020/2021'}))
         self.assertTrue(p.current_summer_source({'checkedAt':'2020-11-14T00:00:00+00:00', 'html':'Summer Season 2026/2027'}))
     def test_offline_cache_and_timestamp(self):
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             url = p.DIRECTORY
             key = p.hashlib.sha256(url.encode()).hexdigest()
             obj = {'url':url,'checkedAt':'2026-01-01T00:00:00+00:00','sha256':'test','html':'test'}
@@ -292,7 +299,7 @@ class PipelineTests(unittest.TestCase):
             def get(self, url):
                 return {'url':url,'checkedAt':p.now(),'sha256':'fixture','html':directory}
         source = {'url':'https://www.facebook.com/profile.php?id=123','finalUrl':'https://www.facebook.com/profile.php?id=123','type':'facebook','status':'read','checkedAt':p.now(),'sha256':'fixture','trusted':False,'text':'Summer 2026/27. All team training will be held at Example State School (1 Example Road, Example QLD 4111)'}
-        with tempfile.TemporaryDirectory(dir=ROOT/'data/v2/private') as temp:
+        with tempfile.TemporaryDirectory(dir=self.scratch) as temp:
             folder=Path(temp)
             args=SimpleNamespace(cache=folder/'cache',output=folder,offline=True,refresh=False,gnaf_csv=None,gnaf_index=None)
             with patch.object(p,'Fetcher',FakeFetcher), patch.object(p,'crawl',return_value=([source],[])):

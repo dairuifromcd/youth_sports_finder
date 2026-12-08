@@ -18,7 +18,10 @@
     "preview": "vite preview",
     "pipeline:swm": ".venv/bin/python scripts/v2/run_pipeline.py --association swm-pirates",
     "test:v2": ".venv/bin/python -m unittest discover -s tests/v2 -v && node --experimental-strip-types --test tests/pilot.test.mjs",
-    "data:combined": "python3 scripts/v2/combine.py"
+    "data:combined": "python3 scripts/v2/combine.py",
+    "admin": "python3 -B scripts/admin/server.py real",
+    "admin:test": "python3 -B scripts/admin/server.py test",
+    "test:admin": "python3 -B -m unittest discover -s tests/admin -v"
   },
   "dependencies": {
     "maplibre-gl": "^6.9.0",

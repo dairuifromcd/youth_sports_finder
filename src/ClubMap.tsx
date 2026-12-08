@@ -21,7 +21,7 @@ function providerPopup(group: TrainingLocation, onSelect: (id: string) => void):
     }
     content.append(element)
   }
-  const addLink = (text: string, url: string) => {
+  const addLink = (text: string, url?: string) => {
     const href = safeSourceUrl(url)
     if (!href) return
     const link = document.createElement('a')

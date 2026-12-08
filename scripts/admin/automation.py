@@ -1,0 +1,571 @@
+"""Local Admin candidate generation. Source acquisition never writes approved data."""
+from __future__ import annotations
+
+from contextlib import ExitStack, contextmanager
+from datetime import date
+from hashlib import sha256
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+import stat
+import uuid
+from urllib.parse import urlsplit
+
+from scripts.v2 import claim_gate, discovery, geocoding, semantic_api, semantic_shadow
+
+# The V2 combiner also serves as a standalone script with sibling imports.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "v2"))
+from scripts.v2 import combine
+
+CHECKED_AT = "2026-12-01"
+TEST_ROOT = "https://basketball-admin.example.test"
+SCOPES = {
+    "full": {"associations", "clubs", "evidence", "venues", "clubVenues"},
+    "clubs": {"associations", "clubs"},
+    "venues": {"evidence", "venues", "clubVenues"},
+}
+FIXTURE_SOURCE = (
+    "<main><p>Fixture Association affiliates Fixture Juniors.</p>"
+    "<p>Fixture Juniors fields junior basketball teams.</p>"
+    "<p>Fixture Juniors teams train at Fixture Community Hall.</p></main>"
+)
+# Independently bound findings for the synthetic fixture only.
+FIXTURE_FINDINGS = (
+    ("affiliation", "confirmed", "Fixture Association affiliates Fixture Juniors."),
+    ("eligibility", "confirmed", "Fixture Juniors fields junior basketball teams."),
+    ("training", "ordinary_training", "Fixture Juniors teams train at Fixture Community Hall."),
+)
+MOCK_MIN_NANO_USD = 1_000_000
+
+
+def label(value):
+    return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
+def destination(value):
+    if not value.startswith(("https://", "http://")):
+        return None
+    result = discovery.clean_url(value)
+    parsed = urlsplit(result)
+    if parsed.query or parsed.username or parsed.password or "." not in parsed.hostname:
+        raise ValueError("Use an official website URL without a query or credentials")
+    return result
+
+
+def identity_key(url):
+    parsed = urlsplit(url)
+    return (parsed.hostname.removeprefix("www."), parsed.path.rstrip("/"))
+
+
+def targets_for(request, baseline):
+    rows = request.get("targetAssociations", baseline["associations"])
+    if request.get("batch"):
+        return [(row["name"], row.get("sourceUrl"), row) for row in rows]
+    target = request.get("target", "")
+    if not isinstance(target, str) or not target.strip() or len(target) > 300:
+        raise ValueError("Enter an Association name or official website")
+    target = target.strip()
+    url = destination(target)
+    if not url and any(c in target for c in "/\\:@"):
+        raise ValueError("Enter an Association name or valid official website")
+    matches = [row for row in rows if (
+        row.get("sourceUrl") and identity_key(row["sourceUrl"]) == identity_key(url) if url
+        else label(row["name"]) == label(target) or row["id"] == target
+    )]
+    if url and not matches and not identity_key(url)[1]:
+        homepage = identity_key(url)[0]
+        matches = [row for row in rows if row.get("sourceUrl") and identity_key(row["sourceUrl"])[0] == homepage]
+    if len(matches) > 1:
+        raise ValueError("Association identity is ambiguous")
+    if matches:
+        row = matches[0]
+        return [(row["name"], row.get("sourceUrl"), row)]
+    name = urlsplit(url).hostname.split(".")[0].replace("-", " ").title() if url else target
+    return [(name, url, None)]
+
+
+@contextmanager
+def fixture_directory(private_dir, private_fd):
+    """Anchor synthetic evidence writes to the environment's directory handle."""
+    directory = Path(private_dir) / "fixture-evidence"
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    with ExitStack() as handles:
+        current = private_fd
+        if current is None:
+            private = Path(private_dir).absolute()
+            relative = private.relative_to(combine.ROOT)
+            if not relative.parts or ".." in relative.parts:
+                raise ValueError("Invalid fixture evidence directory")
+            current = os.open(combine.ROOT, flags)
+            handles.callback(os.close, current)
+            for part in relative.parts:
+                current = os.open(part, flags, dir_fd=current)
+                handles.callback(os.close, current)
+        try:
+            os.mkdir(directory.name, mode=0o700, dir_fd=current)
+        except FileExistsError:
+            pass
+        evidence_fd = os.open(directory.name, flags, dir_fd=current)
+        handles.callback(os.close, evidence_fd)
+        yield directory, evidence_fd
+
+
+def fixture_gate(private_dir, private_fd, association_id, club_id, venue_id, source_url):
+    from output_paths import local_path
+
+    body = FIXTURE_SOURCE.encode()
+    key = sha256(body).hexdigest()
+    source = key + ".html"
+    with fixture_directory(private_dir, private_fd) as (directory, evidence_fd):
+        try:
+            handle = os.open(source, os.O_WRONLY | os.O_NOFOLLOW | os.O_CREAT | os.O_EXCL,
+                             0o600, dir_fd=evidence_fd)
+        except FileExistsError:
+            try:
+                handle = os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                                 dir_fd=evidence_fd)
+            except OSError as error:
+                raise ValueError("Unsafe fixture evidence") from error
+            with os.fdopen(handle, "rb") as stream:
+                info = os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size != len(body):
+                    raise ValueError("Unsafe fixture evidence")
+        else:
+            with os.fdopen(handle, "wb") as stream:
+                stream.write(body)
+        # Claim Gate supports a read-only pathname. Verify it still identifies
+        # the anchored cache before asking the gate to verify exact source bytes.
+        current = local_path(combine.ROOT, directory).stat()
+        anchored = os.fstat(evidence_fd)
+        if (current.st_dev, current.st_ino) != (anchored.st_dev, anchored.st_ino):
+            raise ValueError("Fixture evidence directory changed")
+    evidence = []
+    for kind, finding, fragment in FIXTURE_FINDINGS:
+        raw = fragment.encode()
+        start = body.index(raw)
+        record = {
+            "id": kind, "kind": kind, "associationId": association_id, "clubId": club_id,
+            "sourceUrl": source_url, "sourceAuthority": "official_association",
+            "bodyPath": source, "sourceSha256": key, "checkedAt": CHECKED_AT + "T10:00:00+10:00",
+            "span": [start, start + len(raw)], "contextSpan": [0, len(body)],
+            "contextSha256": key, "extractionMethod": "deterministic_rule",
+            "extractionVersion": "admin-fixture-1", "finding": finding,
+        }
+        if kind == "training":
+            record["venueId"] = venue_id
+            record["activityPeriod"] = {"status": "undated"}
+        evidence.append(record)
+    claim = {
+        "associationId": association_id, "clubId": club_id, "venueId": venue_id,
+        "activityType": "regular_team_training", "affiliationEvidenceId": "affiliation",
+        "eligibilityEvidenceId": "eligibility", "trainingEvidenceId": "training",
+    }
+    result = claim_gate.assess({"schemaVersion": 1, "claims": [claim]}, {
+        "schemaVersion": 1, "evidence": evidence
+    }, directory, date.fromisoformat(CHECKED_AT))
+    return result["decisions"][0]
+
+
+def fixture_point(source, alternate):
+    coords = {"features": [{
+        "attributes": {"name": "Fixture Community Hall"},
+        "geometry": {"x": 153.021 if alternate else 153.02, "y": -27.47},
+    }], "spatialReference": {"wkid": 4326}}
+    x, y, _ = geocoding.official_point({"html": json.dumps(coords)}, {
+        "sourceType": "verified_open_geospatial_fallback",
+        "identityFields": {"name": ["Fixture Community Hall"]},
+    })
+    return {
+        "longitude": x, "latitude": y, "source": "Synthetic test geocoding fixture",
+        "sourceUrl": source + "/coordinates", "sourceType": "verified_open_geospatial_fallback",
+        "precision": "property", "attribution": "Synthetic fixture", "licence": "Test fixture",
+        "licenceUrl": TEST_ROOT + "/licence", "checkedAt": CHECKED_AT,
+        "verificationStatus": "verified", "matchedAddress": "10 Fixture Street, Brisbane QLD 4000",
+    }
+
+
+def fixture_rows(name, url, existing, private_dir, private_fd, alternate):
+    key = sha256((existing["id"] if existing else label(name)).encode()).hexdigest()[:12]
+    aid = existing["id"] if existing else "association-fixture-" + key
+    if existing:
+        # The same input, selected by name, ID or URL, keeps all dependent IDs.
+        key = aid.removeprefix("association-fixture-") if aid.startswith("association-fixture-") else key
+    cid, vid, rid, eid = (f"{prefix}-fixture-{key}" for prefix in ("club", "venue", "training", "evidence"))
+    url = url or TEST_ROOT + "/associations/" + key
+    source = TEST_ROOT + "/" + key + "/directory"
+    gate = fixture_gate(private_dir, private_fd, aid, cid, vid, source)
+    if gate["result"] != "would_accept":
+        raise ValueError("Synthetic Claim Gate failed: " + gate["reason"])
+    point = fixture_point(TEST_ROOT + "/" + key, alternate)
+    return {
+        "associations": [{"id": aid, "name": name, "sourceUrl": url, "checkedAt": CHECKED_AT}],
+        "clubs": [{
+            "id": cid, "name": "Fixture Juniors Revised" if alternate else "Fixture Juniors",
+            "associationId": aid, "website": TEST_ROOT + "/" + key + ("/updated-club" if alternate else "/club"),
+            "sourceUrl": source, "checkedAt": CHECKED_AT, "eligibilityNote": None,
+            "trainingInvestigationStatus": "confirmed_regular", "officialEntries": [{
+                "type": "website", "url": TEST_ROOT + "/" + key + ("/updated-club" if alternate else "/club"),
+            }],
+        }],
+        "venues": [{
+            "id": vid, "name": "Fixture Community Hall", "address": point["matchedAddress"],
+            "suburb": "Brisbane", "addressSourceUrl": TEST_ROOT + "/" + key + "/address",
+            "geocodingStatus": "verified", "coordinates": point,
+        }],
+        "clubVenues": [{
+            "id": rid, "clubId": cid, "venueId": vid, "activityType": "regular_team_training",
+            "sourceUrl": source, "checkedAt": CHECKED_AT, "evidenceStatus": "confirmed_regular",
+            "evidenceId": eid,
+        }],
+        "evidence": [{
+            "id": eid, "kind": "training_relationship", "clubId": cid, "venueId": vid,
+            "sourceUrl": source, "checkedAt": CHECKED_AT, "status": "confirmed_regular",
+        }],
+    }
+
+
+def operations(rows, baseline, scope):
+    result = []
+    for group, values in rows.items():
+        if group not in SCOPES[scope]:
+            continue
+        old = {row["id"]: row for row in baseline.get(group, [])}
+        for row in values:
+            if row != old.get(row["id"]):
+                result.append({"group": group, "id": row["id"], "action": "upsert",
+                               "before": old.get(row["id"]), "value": row})
+    return result
+
+
+def read_local(path, limit):
+    """Open a bounded, single-link regular intake file."""
+    from output_paths import local_path
+
+    path = local_path(combine.ROOT, path)
+    handle = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    with os.fdopen(handle, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > limit:
+            raise ValueError("Unsafe automation input")
+        body = stream.read(limit + 1)
+    if len(body) > limit:
+        raise ValueError("Automation input exceeded its size limit")
+    return body
+
+
+class ReviewedLocationCache:
+    """Read only bounded, checksum-verified captures from the reviewed intake."""
+
+    def __init__(self, directory):
+        self.directory = directory
+
+    def get(self, url):
+        key = sha256(url.encode()).hexdigest()
+        packet = claim_gate.loads_json_no_duplicates(
+            read_local(self.directory / (key + ".json"), 2 * 1024 * 1024)
+        )
+        if packet["url"] != url or sha256(packet["html"].encode()).hexdigest() != packet["sha256"]:
+            raise ValueError("Location capture hash does not match")
+        combine.checked_date(packet["checkedAt"])
+        return packet
+
+
+class NoAddressIndex:
+    @staticmethod
+    def match(_address):
+        return None, "unmatched"
+
+
+def training_rows(case, training, association, records, capture_cache):
+    """Project only gate-admitted training with separately verified location evidence."""
+    if training["result"] != "would_accept":
+        raise ValueError(training["reason"])
+    gate = next((row for row in case.get("gateRecords", [])
+                 if row["decisionKey"] == training.get("decisionKey")
+                 and row["result"] == "would_accept"), None)
+    if gate is None or gate["associationId"] != association["id"] or not training.get("address"):
+        raise ValueError("Training or physical address evidence is incomplete")
+    club_id, venue_id = gate["clubId"], gate["venueId"]
+    row_id = sha256((club_id + "|" + venue_id).encode()).hexdigest()[:24]
+    venue = {"id": venue_id, "name": training["venue"], "address": training["address"]}
+    matches = [item for item in records if item.get("venueId") == venue_id]
+    if len(matches) != 1 or not matches[0].get("coordinateSha256"):
+        raise ValueError("Location record lacks a unique reviewed coordinate hash")
+    geocoding.resolve(venue, [training["address"]], capture_cache, NoAddressIndex(), records)
+    if not venue.get("coordinates"):
+        raise ValueError("Coordinates not independently verified")
+    venue = {key: value for key, value in venue.items() if key in combine.FIELDS["venues"].split()}
+    venue["coordinates"] = {key: value for key, value in venue["coordinates"].items()
+                            if key in combine.FIELDS["coordinates"].split()}
+    source = training["evidence"]
+    basis = {"clubId": club_id, "venueId": venue_id, "sourceUrl": source["sourceUrl"],
+             "checkedAt": source["checkedAt"]}
+    evidence = {**basis, "id": "evidence-admin-" + row_id, "kind": "training_relationship",
+                "status": "confirmed_regular"}
+    relation = {**basis, "id": "training-admin-" + row_id, "activityType": "regular_team_training",
+                "evidenceStatus": "confirmed_regular", "evidenceId": evidence["id"]}
+    for group, row in (("venues", venue), ("evidence", evidence), ("clubVenues", relation)):
+        combine.check_public_row(group, row)
+    return venue, evidence, relation
+
+
+class AdminSemanticSettings(semantic_api.Settings):
+    def __init__(self, ledger, estimate, should_cancel):
+        super().__init__(profile="p3", max_tokens=8192, timeout=90)
+        object.__setattr__(self, "ledger", ledger)
+        object.__setattr__(self, "estimate", estimate)
+        object.__setattr__(self, "should_cancel", should_cancel)
+
+    def budget(self):
+        return self.ledger, 100, self.estimate
+
+    def cache_root(self, ledger):
+        return ledger.parent
+
+    def cancelled(self):
+        return self.should_cancel()
+
+
+def reviewed_intake(private_dir, name, url, existing, scope, amount, live, cancelled, run_state, job_key, baseline):
+    """Process only an independently reviewed, project-private Semantic Shadow bundle.
+
+    No browser-supplied URL is fetched. Reviewed context transfers retain Semantic
+    Shadow's hash-bound approval checks and use the existing ledger reservations.
+    """
+    from output_paths import local_path
+
+    key_source = existing["id"] if existing else url or label(name)
+    key = sha256(key_source.encode()).hexdigest()
+    intake = Path(private_dir) / "automation-intake" / key
+    try:
+        packet = claim_gate.loads_json_no_duplicates(read_local(intake / "packet.json", 8 * 1024 * 1024))
+    except FileNotFoundError:
+        return {}, [{"reason": "No current reviewed source bundle for this Association"}]
+    if packet.get("schemaVersion") != 1:
+        raise ValueError("Unrecognized automation intake")
+    association = packet["association"]
+    combine.check_public_row("associations", association)
+    if (not association.get("id") or not association.get("checkedAt") or not association.get("sourceUrl")
+            or (existing and association["id"] != existing["id"])
+            or (not existing and url and identity_key(url) != identity_key(association["sourceUrl"]))
+            or (not existing and not url and label(name) != label(association["name"]))):
+        raise ValueError("Intake Association binding does not match the request")
+    if existing and association["checkedAt"][:10] < existing["checkedAt"][:10]:
+        return {}, [{"reason": "Reviewed source bundle predates approved Association data"}]
+    evidence_dir = local_path(combine.ROOT, intake / "evidence")
+    ledger = local_path(combine.ROOT, Path(private_dir) / "semantic-api" / key / job_key)
+    settings = AdminSemanticSettings(ledger, amount, cancelled)
+    batch = packet["batch"]
+    evaluation_date = date.today()
+    if not isinstance(batch.get("cases"), list) or len(batch["cases"]) > 100:
+        raise ValueError("Invalid reviewed source case count")
+    # Reject an invalid subject before considering any external context transfer.
+    if any(case.get("club", {}).get("associationId") != association["id"] for case in batch["cases"]):
+        raise ValueError("Intake contains Clubs from another Association")
+    # Evaluate as a batch so Semantic Shadow can detect cross-Club entry conflicts.
+    outcome = semantic_shadow.run(
+        batch, packet["reviews"], evaluation_date, evidence=packet.get("evidence"),
+        evidence_dir=evidence_dir, settings=settings,
+        live=live and amount > 0 and not cancelled(), transfer=packet.get("transfer"),
+    )
+    rows = {key: [] for key in combine.GROUPS if key in SCOPES["full"]}
+    reviews = []
+    locations = packet.get("locations", [])
+    cache = ReviewedLocationCache(intake / "location-cache")
+    old_relations = {(row["clubId"], row["venueId"]): row for row in baseline.get("clubVenues", [])
+                     if combine.active(row)}
+    old_venues = {row["id"]: row for row in baseline.get("venues", [])}
+    already_known = {row["id"] for row in baseline.get("clubs", []) if row["associationId"] == association["id"]}
+    for case in outcome["cases"]:
+        analysis = case.get("analysis", {})
+        attempts = analysis.get("attempts", [])
+        run_state["semanticRequests"] += len(attempts)
+        for attempt in attempts:
+            observed = attempt.get("usage", {}).get("estimatedUSD")
+            if observed is not None:
+                run_state["estimatedCostUsd"] += observed
+            run_state.setdefault("usage", []).append({
+                "status": attempt.get("status"), "estimatedUsd": observed,
+                "reservationUsd": attempt["reserveNanoUSD"] / 1e9,
+            })
+        if (analysis.get("status") not in (None, "structured_only", "cache_hit", "live_ok")
+                or case.get("invalid") or case.get("error")):
+            reviews.append({"reason": "Semantic review required: " + (
+                analysis.get("status") if analysis.get("status") not in (None, "structured_only", "cache_hit", "live_ok")
+                else "invalid or unbound claim"
+            )})
+        directory = case.get("directory", {})
+        directory_evidence = directory.get("evidence") or {}
+        if (
+            directory.get("result") != "would_accept" or directory.get("identityReview")
+            or identity_key(directory_evidence.get("sourceUrl", association["sourceUrl"]))[0]
+            != identity_key(association["sourceUrl"])[0]
+        ):
+            reviews.append({"reason": "Club affiliation or identity requires review"})
+            continue
+        junior = case["junior"].get("juniorEligibility")
+        if junior == "ineligible":
+            reviews.append({"reason": "Club is outside confirmed junior eligibility"})
+            continue
+        official = [{"type": row["entryType"], "url": row["url"]} for row in case["entries"]
+                    if row["result"] == "would_accept"]
+        if any(row["result"] != "would_accept" for row in case["entries"]):
+            reviews.append({"reason": "One or more official entries require independent attribution"})
+        if junior != "eligible":
+            reviews.append({"reason": "Club junior eligibility requires verification"})
+        if scope != "venues":
+            club = directory["club"]
+            source_url = directory_evidence["sourceUrl"]
+            rows["clubs"].append({
+                "id": club["id"], "name": club["name"], "associationId": association["id"],
+                "checkedAt": directory_evidence["checkedAt"], "sourceUrl": source_url,
+                "officialEntries": official,
+                "website": next((row["url"] for row in official if row["type"] == "website"), None),
+                "eligibilityNote": None if junior == "eligible" else "Junior eligibility has not been verified",
+            })
+        if scope != "clubs":
+            for training in case.get("training", []):
+                if scope == "venues" and directory["club"]["id"] not in already_known:
+                    reviews.append({"reason": "Establish the Club identity before updating training venues"})
+                    continue
+                if training["result"] != "would_accept":
+                    reviews.append({"reason": training["reason"]})
+                    continue
+                try:
+                    venue, evidence, relation = training_rows(
+                        case, training, association, locations, cache
+                    )
+                except (ValueError, KeyError, TypeError, OSError, claim_gate.ClaimGateError):
+                    reviews.append({"reason": "Training accepted by Claim Gate; location or coordinates need verification"})
+                    continue
+                old_venue = old_venues.get(venue["id"])
+                if old_venue and (label(old_venue["name"]) != label(venue["name"])
+                                  or label(old_venue["address"]) != label(venue["address"])):
+                    reviews.append({"reason": "Verified physical identity differs from the current venue"})
+                    continue
+                old_point = (old_venue or {}).get("coordinates") or {}
+                if old_point.get("checkedAt", "")[:10] > venue["coordinates"]["checkedAt"][:10]:
+                    reviews.append({"reason": "Coordinate evidence predates approved data"})
+                    continue
+                old = old_relations.get((relation["clubId"], relation["venueId"]))
+                if old:
+                    if relation["checkedAt"][:10] < old["checkedAt"][:10]:
+                        reviews.append({"reason": "Training evidence predates approved data"})
+                        continue
+                    relation["id"] = old["id"]
+                matching = next((item for item in rows["venues"] if item["id"] == venue["id"]), None)
+                if matching is not None and matching != venue:
+                    reviews.append({"reason": "Shared physical venue has conflicting location evidence"})
+                    continue
+                if matching is None:
+                    rows["venues"].append(venue)
+                rows["evidence"].append(evidence)
+                rows["clubVenues"].append(relation)
+    if rows["clubs"]:
+        rows["associations"].append(association)
+    return rows, reviews
+
+def merge_reviewed_clubs(rows, baseline, review):
+    existing = {row["id"]: row for row in baseline.get("clubs", [])}
+    accepted = []
+    for new in rows.get("clubs", []):
+        old = existing.get(new["id"])
+        if old and (new["associationId"] != old["associationId"] or new["checkedAt"][:10] < old["checkedAt"][:10]):
+            review.append({"reason": "Reviewed Club conflicts with its current identity or newer evidence"})
+            continue
+        # Absence in a bounded capture never deletes an existing official entry
+        # or replaces independently verified junior eligibility.
+        if old:
+            links = {row["url"]: row for row in old.get("officialEntries", [])}
+            links.update({row["url"]: row for row in new["officialEntries"]})
+            changes = {**new, "officialEntries": list(links.values())}
+            if new["eligibilityNote"] is not None:
+                changes.pop("eligibilityNote")
+            if new["website"] is None:
+                changes.pop("website")
+            new = {**old, **changes}
+        accepted.append(new)
+    if "clubs" in rows:
+        rows["clubs"] = accepted
+    return rows
+
+
+def run(request, baseline, cancelled, progress, *, private_dir=None, private_fd=None):
+    """Generate candidates against an immutable baseline; return review and run status."""
+    mode = request.get("mode")
+    if mode not in {"test", "real"}:
+        raise ValueError("Invalid automation environment")
+    scope = request.get("scope", "full")
+    if scope not in SCOPES:
+        raise ValueError("Invalid investigation scope")
+    amount = request.get("budget", 1.0)
+    if type(amount) not in (int, float) or not math.isfinite(amount) or amount < 0 or amount > 100:
+        raise ValueError("Budget must be between USD 0 and 100 per Association")
+    targets = targets_for(request, baseline)
+    result = {"status": "completed", "candidates": [], "review": [], "requestedBudgetUsd": round(amount * len(targets), 4),
+              "semanticRequests": 0, "estimatedCostUsd": 0, "simulatedRequests": 0,
+              "semanticSettings": {"model": "deepseek-flash", "thinking": True, "effort": "high",
+                                   "maxTokens": 8192, "timeoutSeconds": 90, "requestsPerAssociation": 100}}
+    scenario = request.get("scenario", "success") if mode == "test" else None
+    if mode == "test" and scenario not in {"success", "failed", "partial", "budget", "alternate"}:
+        raise ValueError("Unknown synthetic automation scenario")
+    if not targets:
+        result["status"] = "review_required"
+        result["review"].append({"reason": "No Associations are available for this batch"})
+    job_key = uuid.uuid4().hex
+    for name, url, existing in targets:
+        if cancelled():
+            result.update(status="cancelled", candidates=[])
+            break
+        progress("Investigating " + name)
+        review = {"target": name, "sourceUrl": url}
+        if mode == "real":
+            if not private_dir:
+                raise ValueError("Production automation requires isolated private storage")
+            try:
+                rows, pending = reviewed_intake(private_dir, name, url, existing, scope, amount,
+                                                request.get("authorizeNetwork") is True,
+                                                cancelled, result, job_key, baseline)
+                rows = merge_reviewed_clubs(rows, baseline, pending)
+                result["candidates"].extend(operations(rows, baseline, scope))
+            except (ValueError, OSError, KeyError, TypeError, AttributeError, claim_gate.ClaimGateError):
+                pending = [{"reason": "Reviewed source bundle could not be verified"}]
+            result["review"].extend({**review, **item} for item in pending)
+            result["status"] = (
+                "partial" if result["candidates"] else "review_required"
+            ) if result["review"] else "completed"
+            continue
+        if scenario == "failed":
+            result["status"] = "failed"
+            result["review"].append({**review, "reason": "Synthetic source unavailable"})
+            continue
+        if scenario == "budget" or amount * 1e9 < MOCK_MIN_NANO_USD:
+            result["status"] = "budget_exhausted"
+            result["review"].append({**review, "reason": "Synthetic request exceeded the Association reservation estimate"})
+            continue
+        if not private_dir:
+            raise ValueError("Fixture runs require isolated environment storage")
+        candidates = fixture_rows(name, url, existing, private_dir, private_fd, scenario == "alternate")
+        result["simulatedRequests"] += 1
+        if scope == "venues" and not any(
+            item["associationId"] == candidates["associations"][0]["id"]
+            for item in baseline.get("clubs", [])
+        ):
+            result["status"] = "review_required"
+            result["review"].append({**review, "reason": "Establish the Association and Clubs before venue updates"})
+            continue
+        result["candidates"].extend(operations(candidates, baseline, scope))
+        if scenario == "partial":
+            result["status"] = "partial"
+            result["review"].append({**review, "reason": "Synthetic secondary training source has unclear junior eligibility"})
+        progress("Validated synthetic evidence for " + name)
+        if cancelled():
+            result.update(status="cancelled", candidates=[])
+            break
+    if result["status"] != "cancelled" and cancelled():
+        result.update(status="cancelled", candidates=[])
+    result["estimatedCostUsd"] = round(result["estimatedCostUsd"], 10)
+    return result

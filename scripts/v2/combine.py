@@ -100,12 +100,24 @@ NULLABLE_ROW_FIELDS = {'website', 'eligibilityNote', 'sourceDate', 'venueId'}
 OFFICIAL_ENTRY_TYPES = {'website', 'facebook_page', 'facebook_group', 'association_profile'}
 
 
-def check_coordinates(point):
+def check_owner_verification(value):
+    if not isinstance(value, dict) or value.keys() != {'type', 'checkedAt'} or value['type'] != 'owner_verified':
+        raise ValueError('Invalid Owner Verified provenance')
+    checked_date(value['checkedAt'])
+
+
+def check_coordinates(point, *, allow_owner_verified=False):
     if point is None:
         return
-    if not isinstance(point, dict) or point.keys() - set(FIELDS['coordinates'].split()):
+    fields = set(FIELDS['coordinates'].split())
+    if allow_owner_verified:
+        fields.add('ownerVerified')
+    if not isinstance(point, dict) or point.keys() - fields:
         raise ValueError('Unexpected coordinate schema')
     for key, value in point.items():
+        if key == 'ownerVerified':
+            check_owner_verification(value)
+            continue
         if key in ('longitude', 'latitude', 'matchConfidence'):
             valid = number(value)
         elif key == 'crsProvenance':
@@ -134,12 +146,22 @@ def check_coordinates(point):
             url(value)
 
 
-def check_public_row(group, row):
-    if not isinstance(row, dict) or row.keys() - set(FIELDS[group].split()):
+def check_public_row(group, row, *, allow_owner_verified=False):
+    fields = set(FIELDS[group].split())
+    if allow_owner_verified and group in ('associations', 'clubs', 'venues', 'clubVenues'):
+        fields.add('ownerVerified')
+    if allow_owner_verified and group == 'clubs':
+        fields.add('youthVerified')
+    if not isinstance(row, dict) or row.keys() - fields:
         raise ValueError('Unexpected public fields in ' + group)
     for key, value in row.items():
-        if key == 'coordinates':
-            check_coordinates(value)
+        if key == 'ownerVerified':
+            check_owner_verification(value)
+        elif key == 'youthVerified':
+            if type(value) is not bool or 'ownerVerified' not in row:
+                raise ValueError('Invalid Owner Verified youth eligibility')
+        elif key == 'coordinates':
+            check_coordinates(value, allow_owner_verified=allow_owner_verified)
         elif key == 'officialEntries':
             check_official_entries(value)
         elif value is None and key in NULLABLE_ROW_FIELDS:
@@ -224,7 +246,7 @@ def check_match(match):
     checked_date(match['checkedAt'])
 
 
-def check_public_projection(pilot):
+def check_public_projection(pilot, *, allow_owner_verified=False):
     """Check the recursive published shape separately from relationship admission."""
     if not isinstance(pilot, dict) or pilot.keys() - (set(GROUPS) | {'summary'}):
         raise ValueError('Unexpected public snapshot fields')
@@ -233,7 +255,7 @@ def check_public_projection(pilot):
         if not isinstance(rows, list):
             raise ValueError('Missing snapshot group: ' + group)
         for row in rows:
-            check_public_row(group, row)
+            check_public_row(group, row, allow_owner_verified=allow_owner_verified)
     check_summary(pilot.get('summary'), {row['id'] for row in pilot['clubs'] if 'id' in row})
 
 
@@ -245,9 +267,9 @@ def active(relation):
     return relation['activityType'] == 'regular_team_training' and relation['evidenceStatus'] == 'confirmed_regular'
 
 
-def validate(pilot):
+def validate(pilot, *, allow_owner_verified=False):
     """Validate current projection, references and coordinate attribution, not counts."""
-    check_public_projection(pilot)
+    check_public_projection(pilot, allow_owner_verified=allow_owner_verified)
     checked_date(pilot['summary'].get('checkedAt'))
     ids = {}
     for group in GROUPS:
@@ -264,7 +286,7 @@ def validate(pilot):
             if group in ('clubs', 'associations', 'venues') and not row.get('name'):
                 raise ValueError('Missing entity name')
             if group in ('clubs', 'associations', 'clubVenues'):
-                if not row.get('sourceUrl') or not row.get('checkedAt'):
+                if (not row.get('sourceUrl') and not row.get('ownerVerified')) or not row.get('checkedAt'):
                     raise ValueError('Missing source/date provenance')
     for group in GROUPS:
         for row in pilot.get(group, []):
@@ -293,7 +315,10 @@ def validate(pilot):
         lng, lat = point.get('longitude'), point.get('latitude')
         if not all(map(number, (lng, lat))) or not (138 <= lng <= 154 and -29.2 <= lat <= -9):
             raise ValueError('Invalid coordinates')
-        for key in ('precision', 'source', 'sourceUrl', 'attribution', 'licence', 'licenceUrl', 'checkedAt'):
+        required = ['precision', 'source', 'attribution', 'licence', 'checkedAt']
+        if not point.get('ownerVerified'):
+            required.extend(('sourceUrl', 'licenceUrl'))
+        for key in required:
             if not point.get(key):
                 raise ValueError('Missing coordinate provenance: ' + key)
         if point['precision'] not in ('school_campus', 'property', 'basketball_hall'):

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Admin · Youth Sports Finder</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">YS</span><div>Youth Sports Finder<small>Local Admin</small></div></div>
+    <div id="environment" class="environment">Connecting…</div>
+  </header>
+  <div class="shell">
+    <nav aria-label="Admin sections">
+      <div class="nav-group">
+        <button type="button" data-page="automation">Automation</button>
+        <button type="button" data-page="review">Review Queue</button>
+        <button type="button" data-page="overrides">Manual Overrides</button>
+      </div>
+      <div class="nav-group">
+        <button type="button" data-page="associations">Associations</button>
+        <button type="button" data-page="clubs">Clubs</button>
+        <button type="button" data-page="links">Official Links</button>
+        <button type="button" data-page="venues">Venues</button>
+        <button type="button" data-page="clubVenues">Training Relationships</button>
+      </div>
+      <div class="nav-group">
+        <button type="button" data-page="map">Map Preview</button>
+      </div>
+      <button type="button" class="secondary" id="reset" hidden>Reset test data</button>
+    </nav>
+    <main id="main">
+      <div id="notice" role="status" aria-live="polite"></div>
+      <section id="page" aria-labelledby="page-title"><h1 id="page-title">Loading Local Admin</h1></section>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title"></dialog>
+</body>
+</html>

@@ -75,6 +75,12 @@ class Settings:
             return ROOT / "output/p3/private/api", 100, 1.00
         return PRIVATE, REQUEST_LIMIT, USD_LIMIT
 
+    def cache_root(self, ledger):
+        return ledger
+
+    def cancelled(self):
+        return False
+
 
 def request_payload(context, source_hashes, settings, binding_hash=None):
     schema = SCHEMA.read_bytes()
@@ -265,12 +271,15 @@ def _attempts(private, usd_limit):
 def analyze(context, source_hashes, settings=Settings(), *, live=False, transfer_ok=False, binding_hash=None):
     payload, key = request_payload(context, source_hashes, settings, binding_hash)
     private, request_limit, usd_limit = settings.budget()
-    cache = private / "cache"
+    cache_root = settings.cache_root(private)
+    cache = cache_root / "cache"
     stamp = fingerprint(key)
     path = cache / (stamp + ".json")
     metadata = {"cacheKey": stamp, "contextHash": key["context"], "model": settings.model,
                 "documentedModelVersion": MODELS[settings.model][0], "thinking": settings.thinking}
-    cached = _read(path) if _safe_dir(cache, private=private) else None
+    if settings.cancelled():
+        return {**metadata, "status": "cancelled"}, None
+    cached = _read(path) if _safe_dir(cache, private=cache_root) else None
     if cached is not None:
         if not isinstance(cached, dict) or cached.get("key") != key or "answer" not in cached:
             return {**metadata, "status": "cache_invalid"}, None
@@ -285,7 +294,7 @@ def analyze(context, source_hashes, settings=Settings(), *, live=False, transfer
     _, input_rate, output_rate = MODELS[settings.model][1]
     reserve = int(((size + 256) * input_rate + settings.max_tokens * output_rate) * 1000) + 1
     with _budget_lock(private):
-        _safe_dir(cache, create=True, private=private)
+        _safe_dir(cache, create=True, private=cache_root)
         cached = _read(path)
         if cached is not None:
             if not isinstance(cached, dict) or cached.get("key") != key or "answer" not in cached:
@@ -298,6 +307,8 @@ def analyze(context, source_hashes, settings=Settings(), *, live=False, transfer
             return {**metadata, "status": "credential_unavailable"}, None
         events = []
         for index in range(settings.retries + 1):
+            if settings.cancelled():
+                return {**metadata, "status": "cancelled", "attempts": events}, None
             if len(attempts) >= request_limit or sum(row["reserveNanoUSD"] for row in attempts) + reserve > usd_limit * 1e9:
                 return {**metadata, "status": "budget_limit", "attempts": events}, None
             event = {"key": key, "status": "started", "reserveNanoUSD": reserve}
