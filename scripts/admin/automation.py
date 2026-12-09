@@ -507,6 +507,108 @@ def merge_reviewed_clubs(rows, baseline, review):
     return rows
 
 
+def bind_capture(capture, fragment, private_dir, private_fd):
+    key = capture["sha256"] + ".txt"
+    data = capture["text"].encode()
+    with fixture_directory(private_dir, private_fd, "review-evidence") as (_, fd):
+        try:
+            handle = os.open(key, os.O_WRONLY | os.O_NOFOLLOW | os.O_CREAT | os.O_EXCL,
+                             0o600, dir_fd=fd)
+        except FileExistsError:
+            pass  # The review and Claim Gate verify the existing bytes.
+        else:
+            with os.fdopen(handle, "wb") as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+    return {key: capture[key] for key in ("url", "sha256", "checkedAt", "authority")} | {
+        "bodyPath": key, "fragment": fragment,
+        "captureSha256": capture.get("captureSha256", capture["sha256"]),
+    }
+
+
+def bound_source(binding, private_dir):
+    body = read_local(Path(private_dir) / "review-evidence" / binding["bodyPath"], 2 * 1024 * 1024)
+    if sha256(body).hexdigest() != binding["sha256"]:
+        raise ValueError("Captured source changed")
+    return {**binding, "capture": {**binding, "text": body.decode()}}
+
+
+YOUTH = re.compile(r"\b(?:junior (?:basketball|teams?|players?|club)|under (?:1[0268]|[68])|u1[0268])\b", re.I)
+
+
+def venue_case(club, venue_name, baseline):
+    matches = [row for row in baseline["venues"] if label(row["name"]) == label(venue_name)]
+    ids = {row["id"] for row in matches}
+    related = [row for row in baseline["clubVenues"] if row["clubId"] == club["id"]
+               and row["venueId"] in ids and combine.active(row)]
+    if matches and len(related) != 1:
+        raise ValueError("Possible existing venue requires physical identity review")
+    existing = related[0] if related else None
+    venue_id = existing["venueId"] if existing else "venue-live-" + sha256(
+        (club["associationId"] + "|" + label(venue_name)).encode()).hexdigest()[:24]
+    facts = {"club": club, "venueId": venue_id, "venueName": venue_name, "knownVenue": bool(existing)}
+    if existing:
+        facts["relationId"] = existing["id"]
+        facts["locationReuse"] = next(venue for venue in matches if venue["id"] == venue_id)
+    return facts
+
+
+def semantic_training_reviews(transfer, outcome, baseline, private_dir):
+    from review import make_training_item
+
+    facts = transfer["facts"]
+    if (not facts.get("bindings") or outcome.get("invalid")
+        or outcome.get("directory", {}).get("identityReview")
+        or {"training", "identity", "eligibility"}.intersection(outcome.get("conflicts", ()))
+        or outcome["analysis"]["status"] not in {"live_ok", "cache_hit"}):
+        return []
+    refs = facts["bindings"]
+    approved = facts["case"]["sources"][0]
+    original = bound_source(refs["training"], private_dir)
+
+    def from_model(proof):
+        if proof["sourceId"] != approved["id"] or proof["sourceSha256"] != approved["sha256"]:
+            raise ValueError("Model quotation is outside the approved input")
+        raw = approved["body"].encode()
+        lower, upper = proof["span"]
+        if not (0 <= lower < upper <= len(raw)):
+            raise ValueError("Invalid excerpt span")
+        return {**original, "fragment": raw[lower:upper].decode()}
+
+    affiliation = bound_source(refs["affiliation"], private_dir)
+    eligibility = bound_source(refs["eligibility"], private_dir) if refs.get("eligibility") else None
+    offers = outcome.get("junior", {}).get("candidates", [])
+    if any(row.get("status") == "ineligible" or not row.get("consistent") for row in offers):
+        return []
+    if eligibility is None:
+        for row in offers:
+            if row.get("status") == "eligible" and row.get("scope") == "club" and row.get("evidence"):
+                eligibility = from_model(row["evidence"])
+                break
+    if eligibility is None:
+        return []
+    pending = []
+    for row in outcome["training"]:
+        if (row.get("reason") not in {"training_attribution_or_conflict", "training_junior_unconfirmed",
+                                     "training_independent_manifest_required"}
+            or row.get("activity") != "regular" or row.get("subject") != "target"
+            or row.get("relationship") != "active" or not row.get("evidence")):
+            continue
+        if any(other.get("reason") == "training_inactive" and label(other["venue"]) == label(row["venue"])
+               for other in outcome["training"]):
+            continue
+        try:
+            case = venue_case(facts["club"], row["venue"], baseline)
+            case.update(endsOn=row.get("endsOn"), modelTrace={"transferId": transfer["id"],
+                        "candidateHash": row["candidateHash"], "contextHash": facts["contextHash"], "analysisStatus": outcome["analysis"]["status"]})
+            pending.append(make_training_item({"affiliation": affiliation, "eligibility": eligibility,
+                                               "training": from_model(row["evidence"])}, case))
+        except (ValueError, KeyError, TypeError):
+            continue
+    return pending
+
+
 def training_reviews(subjects, captures, baseline, private_dir, private_fd, cancelled):
     from review import make_inactive_item, make_training_item
 
@@ -515,26 +617,9 @@ def training_reviews(subjects, captures, baseline, private_dir, private_fd, canc
         r"teams? train(?:s)? at|train(?:s)? (?:weekly |every \w+ )at) ([^.!?;]{4,100})",
         re.I,
     )
-    youth = re.compile(r"\b(?:junior (?:basketball|teams?|players?|club)|under (?:1[0268]|[68])|u1[0268])\b", re.I)
     known_venues = {row["id"]: row for row in baseline["venues"]}
     pending = []
     visited = set()
-
-    def bind(kind_capture, fragment):
-        key = kind_capture["sha256"] + ".txt"
-        data = kind_capture["text"].encode()
-        with fixture_directory(private_dir, private_fd, "review-evidence") as (_, fd):
-            try:
-                handle = os.open(key, os.O_WRONLY | os.O_NOFOLLOW | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=fd)
-            except FileExistsError:
-                pass  # Claim Gate verifies the existing file's exact digest.
-            else:
-                with os.fdopen(handle, "wb") as stream:
-                    stream.write(data)
-                    stream.flush()
-                    os.fsync(stream.fileno())
-        return {"capture": kind_capture, "fragment": fragment, "bodyPath": key,
-                "authority": kind_capture["authority"]}
 
     for club_id, (club, affiliation, directory_fragment) in subjects.items():
         if cancelled():
@@ -544,7 +629,7 @@ def training_reviews(subjects, captures, baseline, private_dir, private_fd, canc
                      club["name"].casefold() in line.casefold() or
                      label(source.get("clubName", "")) == label(club["name"]))
                  and "[redacted]" not in line]
-        eligible = next(((source, line) for source, line in lines if youth.search(line)), None)
+        eligible = next(((source, line) for source, line in lines if YOUTH.search(line)), None)
         for source, line in lines:
             for relation in baseline["clubVenues"]:
                 if relation["clubId"] != club_id or not combine.active(relation):
@@ -563,19 +648,13 @@ def training_reviews(subjects, captures, baseline, private_dir, private_fd, canc
             venue_name = match[1].strip(" ,")
             if not re.search(r"\b(?:court|hall|stadium|centre|center|school|college|arena)s?\b", venue_name, re.I):
                 continue
-            matches = [venue for venue in known_venues.values() if label(venue["name"]) == label(venue_name)]
-            existing = next((row for row in baseline["clubVenues"] if row["clubId"] == club_id
-                             and any(venue["id"] == row["venueId"] for venue in matches)), None)
-            if matches and not existing:
-                continue  # A shared name alone cannot establish the physical site.
-            venue_id = existing["venueId"] if existing else "venue-live-" + sha256(
-                (club["associationId"] + "|" + label(venue_name)).encode()).hexdigest()[:24]
-            facts = {"club": club, "venueId": venue_id, "venueName": venue_name, "knownVenue": bool(existing)}
-            if existing:
-                facts["relationId"] = existing["id"]
             try:
-                item = make_training_item({"affiliation": bind(affiliation, directory_fragment),
-                                           "eligibility": bind(*eligible), "training": bind(source, line)}, facts)
+                facts = venue_case(club, venue_name, baseline)
+                proofs = {"affiliation": (affiliation, directory_fragment), "eligibility": eligible,
+                          "training": (source, line)}
+                item = make_training_item({kind: bound_source(bind_capture(capture, fragment, private_dir, private_fd),
+                                                               private_dir)
+                                           for kind, (capture, fragment) in proofs.items()}, facts)
             except (ValueError, OSError):
                 continue
             if item["id"] not in visited:
@@ -584,11 +663,18 @@ def training_reviews(subjects, captures, baseline, private_dir, private_fd, canc
     return pending
 
 
-def public_investigation(name, url, existing, scope, baseline, cancelled, progress, private_dir, private_fd, paid):
+def public_investigation(name, url, existing, scope, baseline, cancelled, progress, private_dir, private_fd, paid, focus_club="", examination=None):
     from live_collect import collect
     from review import make_item, make_transfer_item
 
-    investigation = collect(url or name, existing, scope=scope, cancelled=cancelled, progress=progress)
+    examination = examination if examination is not None else {}
+    progress_key = existing["id"] if existing else url or label(name)
+    investigation = collect(url or name, existing, scope=scope, cancelled=cancelled, progress=progress,
+                            focus_club=focus_club, examined_clubs=examination.get(progress_key, []))
+    if investigation.get("examinedClubs"):
+        examination[progress_key] = sorted(set(examination.get(progress_key, [])) | set(investigation["examinedClubs"]))
+        if investigation.get("association"):
+            examination[investigation["association"]["id"]] = examination[progress_key]
     association = investigation.get("association")
     pending = list(investigation.get("reviews", []))
     rows = {group: [] for group in ("associations", "clubs")}
@@ -655,19 +741,49 @@ def public_investigation(name, url, existing, scope, baseline, cancelled, progre
     if scope != "clubs":
         pending.extend(training_reviews(subject_sources, list(captures.values()), baseline, private_dir, private_fd,
                                         cancelled))
-    if paid:
-        for subject, _, _ in list(subject_sources.values())[:4]:
-            for capture in captures.values():
-                if label(capture.get("clubName", "")) != label(subject["name"]):
+    if paid and scope != "clubs":
+        for subject, directory, fragment in list(subject_sources.values())[:4]:
+            scoped = [source for source in captures.values() if
+                      label(source.get("clubName", "")) == label(subject["name"]) or
+                      subject["name"].casefold() in source["text"].casefold()]
+            scoped.sort(key=lambda source: label(source.get("clubName", "")) != label(subject["name"]))
+            eligibility = next(((source, line) for source in scoped for line in source["text"].splitlines()
+                                if YOUTH.search(line) and len(line) <= 500 and
+                                subject["name"].casefold() in line.casefold()), None)
+            if not eligibility and re.search(r"\baffiliated junior clubs\b", directory["text"], re.I):
+                eligibility = (directory, fragment)
+            offered = False
+            for capture in scoped:
+                if capture.get("type") in {"pdf", "facebook"}:
                     continue
-                excerpt = next((line for line in capture["text"].splitlines()
-                                if len(line) <= 500 and re.search(r"\b(training|juniors?)\b", line, re.I)
-                                and not re.search(r"\b(roster|team list|players? names?|contact|coach)\b", line, re.I)), None)
-                if excerpt:
+                lines = capture["text"].splitlines()
+                exact_scope = label(capture.get("clubName", "")) == label(subject["name"])
+                for index, line in enumerate(lines):
+                    if (not re.search(r"\b(?:train(?:ing|s)?|practice)\b", line, re.I)
+                        or (not exact_scope and subject["name"].casefold() not in line.casefold())):
+                        continue
+                    excerpt = re.split(r"(?<=[.!?])\s+", line, maxsplit=1)[0]
+                    if not re.search(r"\b(?:at|venue|location)\b", excerpt, re.I) and exact_scope:
+                        venue_line = next((end for end in range(index + 1, min(index + 5, len(lines)))
+                                           if re.search(r"\b(?:court|hall|stadium|centre|center|school|arena)\b",
+                                                        lines[end], re.I)), None)
+                        if venue_line is None:
+                            continue
+                        excerpt = "\n".join(lines[index:venue_line + 1])
+                    if (len(excerpt) > 900 or len(excerpt) < 30 or "[redacted]" in excerpt
+                        or re.search(r"\b(?:roster|team list|players? names?|contact|coach)\b", excerpt, re.I)):
+                        continue
                     try:
-                        pending.append(make_transfer_item(capture, subject, excerpt))
-                    except ValueError:
-                        pass
+                        proofs = {"training": bind_capture(capture, excerpt, private_dir, private_fd),
+                                  "affiliation": bind_capture(directory, fragment, private_dir, private_fd)}
+                        if eligibility:
+                            proofs["eligibility"] = bind_capture(*eligibility, private_dir, private_fd)
+                        pending.append(make_transfer_item(capture, subject, excerpt, bindings=proofs))
+                        offered = True
+                        break
+                    except (ValueError, OSError):
+                        continue
+                if offered:
                     break
     registry = investigation.get("registry")
     source_reports = [{"url": source["url"], "sha256": source["sha256"], "checkedAt": source["checkedAt"]}
@@ -700,6 +816,7 @@ def run(request, baseline, cancelled, progress, *, private_dir=None, private_fd=
     if not targets:
         result["status"] = "review_required"
         result["review"].append({"reason": "No Associations are available for this batch"})
+    result["examination"] = dict(request.get("examination", {}))
     job_key = uuid.uuid4().hex
     for name, url, existing in targets:
         if cancelled():
@@ -713,7 +830,8 @@ def run(request, baseline, cancelled, progress, *, private_dir=None, private_fd=
             try:
                 if request.get("collectPublic") is True:
                     rows, pending, sources = public_investigation(name, url, existing, scope, baseline, cancelled, progress,
-                                                                 private_dir, private_fd, request.get("authorizeNetwork") is True and amount > 0)
+                                                                 private_dir, private_fd, request.get("authorizeNetwork") is True and amount > 0,
+                                                                 request.get("focusClub", ""), result["examination"])
                     result.setdefault("sources", []).extend(sources)
 
                 elif mode == "live":

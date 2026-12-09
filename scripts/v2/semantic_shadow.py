@@ -325,7 +325,8 @@ def evaluate(case, review, date, evidence, evidence_dir, settings=api.Settings()
     )
     return {"id": case["id"], "analysis": meta, "envelope": envelope,
             "directory": directory_result, "junior": junior, "entries": entry_results,
-            "training": training_results, "invalid": invalid, "gateRecords": gate_records}
+            "training": training_results, "invalid": invalid, "gateRecords": gate_records,
+            "conflicts": sorted(conflicts)}
 
 
 def entries(observations, *, links, review, proposals, blocked):

@@ -164,6 +164,10 @@ def make_training_item(captures, case):
     changes = [{"group": group, "id": row["id"], "action": "upsert", "value": row} for group, row in rows]
     facts = {"kind": "training", "club": deepcopy(club), "evidence": visible, "changes": changes,
              "gate": {"claim": claim, "evidence": manifest}}
+    if case.get("modelTrace"):
+        facts["modelTrace"] = case["modelTrace"]
+    if case.get("locationReuse"):
+        facts["locationReuse"] = case["locationReuse"]
     stamp = semantic_api.fingerprint(facts)
     return {
         "id": "review-" + stamp, "evidenceHash": stamp, "status": "pending_review", "name": club["name"],
@@ -199,7 +203,7 @@ def decide(item, request, *, evidence_dir=None):
     }
 
 
-def make_transfer_item(capture, club, fragment):
+def make_transfer_item(capture, club, fragment, *, bindings=None):
     """Queue the exact context bytes for the Owner to authorize before transfer."""
     evidence = evidence_excerpt(capture, fragment)
     source = {"id": "excerpt", "url": capture["url"], "checkedAt": capture["checkedAt"],
@@ -214,6 +218,8 @@ def make_transfer_item(capture, club, fragment):
     require(semantic_shadow.transfer_permitted(context, approval), "Source excerpt cannot be transferred")
     facts = {"kind": "semantic_transfer", "club": deepcopy(club), "evidence": evidence, "changes": [],
              "case": case, "evaluationDate": as_of.isoformat(), "contextHash": approval["contextHash"]}
+    if bindings is not None:
+        facts["bindings"] = deepcopy(bindings)
     stamp = semantic_api.fingerprint(facts)
     return {"id": "review-" + stamp, "evidenceHash": stamp, "status": "pending_review",
             "reason": "Authorize transfer of this exact public excerpt to DeepSeek. Claims require separate review.",

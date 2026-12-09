@@ -384,11 +384,12 @@ function automation() {
   estimate.setAttribute('aria-live', 'polite')
   const authorize = input('authorize', '', {type: 'checkbox'})
   const collectPublic = input('collectPublic', '', {type: 'checkbox'})
+  const focus = input('focusClub', '', {maxLength: 120})
   const submit = button('Start investigation', null, 'primary', {type: 'submit'})
   const targetLabel = labelField('Association name or official URL', target)
   const existingLabel = labelField('Association', existing)
   const form = el('form', {className: 'card stack'}, textNode('h2', 'New investigation'),
-    el('div', {className: 'grid'}, labelField('Operation', operation), targetLabel, existingLabel, labelField('Investigation scope', scope),
+    el('div', {className: 'grid'}, labelField('Operation', operation), targetLabel, existingLabel, labelField('Investigation scope', scope), real && labelField('Focus on Club (optional)', focus),
       labelField('Estimated budget per Association (USD)', budget), !real && labelField('Test fixture', scenario)),
     estimate,
     real && el('label', {className: 'check'}, collectPublic,
@@ -411,7 +412,7 @@ function automation() {
     event.preventDefault()
     mutate('run', {
       operation: operation.value, target: operation.value === 'update' ? existing.value : target.value.trim(),
-      scope: scope.value, budget: Number(budget.value), authorize: authorize.checked, collectPublic: collectPublic.checked, ...(!real && {scenario: scenario.value}),
+      scope: scope.value, budget: Number(budget.value), authorize: authorize.checked, collectPublic: collectPublic.checked, focusClub: focus.value.trim(), ...(!real && {scenario: scenario.value}),
     }, 'Investigation submitted.', submit)
   })
   page.append(form, el('h2', {textContent: 'Run history'}), el('div', {id: 'jobs', className: 'stack'}))
@@ -529,6 +530,8 @@ function reviewEvidence(facts) {
   const sources = Array.isArray(facts.evidence) ? facts.evidence : [facts.evidence]
   return el('div', {className: 'stack'},
     details('Candidate facts', facts.changes),
+    facts.modelTrace && details('Model provenance', facts.modelTrace),
+    facts.locationReuse && details('Existing approved location', facts.locationReuse),
     sources.map(source => el('div', {},
       textNode('p', (source.kind ?? 'Captured source') + ' · ' + prettyDate(source.checkedAt)),
       publicLink(source.sourceUrl),
@@ -540,13 +543,15 @@ function reviewEvidence(facts) {
 function reviewDecision(row, decision) {
   const confirm = decision === 'confirmed'
   const transfer = confirm && row.facts.kind === 'semantic_transfer'
+  const priorBasis = transfer && state.review.find(item => item !== row && item.sourceUrl === row.sourceUrl
+    && item.facts?.kind === 'semantic_transfer' && item.resolution?.decision === 'confirmed')?.resolution.note
   openForm(transfer ? 'Authorize excerpt transfer' : confirm ? 'Confirm reviewed evidence' : 'Reject reviewed candidate', [
     textNode('p', row.reason),
     reviewEvidence(row.facts),
     textNode('p', transfer
       ? 'Send only the shown excerpt. Record the licence, permission or other applicable basis and conditions. Public access alone is insufficient.'
       : confirm ? 'Confirmation stages eligible candidates for a separate approval.' : 'Rejection records your decision in the queue.'),
-    labelField('Review basis', el('textarea', {name: 'note', required: true, maxLength: 500})),
+    labelField('Review basis', el('textarea', {name: 'note', required: true, maxLength: 500, value: priorBasis || ''})),
   ], transfer ? 'Authorize and analyze' : confirm ? 'Confirm review' : 'Record rejection', (data, submit) => {
     mutate('review', {id: row.id, jobId: row.jobId, evidenceHash: row.evidenceHash, decision, note: data.get('note')},
       confirm ? 'Evidence reviewed. Check the investigation to approve eligible candidates.' : 'Rejection recorded.', submit)

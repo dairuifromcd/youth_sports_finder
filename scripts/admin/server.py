@@ -134,7 +134,10 @@ class Admin:
                 resolution = review.decide(item, data, evidence_dir=self.store.path / "private" / "review-evidence")
                 item["status"] = resolution["status"]
                 item["resolution"] = {k: v for k, v in resolution.items() if k != "candidates"}
-                for change in resolution.get("candidates", []):
+                changes = resolution.get("candidates", [])
+                if item["facts"]["kind"] == "training" and changes:
+                    changes = self.locate_training(state, job, item, changes)
+                for change in changes:
                     if item["facts"]["kind"] == "official_entry":
                         change = self.merge_reviewed_link(state, job, change)
                     if change not in job["candidates"]:
@@ -160,6 +163,17 @@ class Admin:
                 return {"id": job["id"]}
             self.commit(state)
             return result
+
+    def locate_training(self, state, job, item, changes):
+        import location
+        from live_collect import LiveCollector
+
+        source = next(row for row in item["facts"]["evidence"] if row["kind"] == "training")
+        collector = LiveCollector() if job["request"].get("collectPublic") and self.store.mode != "test" else None
+        for change in changes:
+            if change["group"] == "venues":
+                change["value"] = location.resolve(change["value"], state["baseline"], evidence=source, collector=collector)
+        return changes
 
     def analyze_review(self, state, job, item, resolution):
         from datetime import date
@@ -189,6 +203,19 @@ class Admin:
             )
         except (ValueError, TypeError, KeyError, OSError):
             item["semanticResult"] = {"status": "analysis_failed"}
+        else:
+            try:
+                pending = automation.semantic_training_reviews(item, result, state["baseline"],
+                                                               self.store.path / "private")
+            except (ValueError, TypeError, KeyError, OSError):
+                pending = []
+                item["semanticResult"]["reviewStatus"] = "source_binding_failed"
+            existing = {row.get("id") for row in state["review"] if row.get("jobId") == job["id"]}
+            for candidate in pending:
+                if candidate["id"] not in existing:
+                    state["review"].append({**candidate, "jobId": job["id"]})
+                    job["review"].append(candidate)
+            item["semanticResult"]["actionableTrainingCount"] = len(pending)
         job["logs"].append("Reviewed excerpt analysis: " + item["semanticResult"]["status"])
 
     def merge_reviewed_link(self, state, job, change):
@@ -203,6 +230,9 @@ class Admin:
         operation = data.get("operation")
         target = data.get("target", "")
         scope = data.get("scope")
+        focus = data.get("focusClub", "")
+        if not isinstance(focus, str) or len(focus) > 120:
+            raise ValueError("Enter an optional Club name of up to 120 characters")
         budget = data.get("budget", 1)
         if operation not in ("new", "update", "batch") or scope not in ("full", "clubs", "venues"):
             raise ValueError("Select an operation and scope")
@@ -221,7 +251,7 @@ class Admin:
                    "batch": operation == "batch", "budget": budget, "mode": self.store.mode,
                    "authorizeNetwork": data.get("authorize") is True,
                    "collectPublic": self.store.mode != "test" and data.get("collectPublic") is True,
-                   "scenario": scenario}
+                   "scenario": scenario, "focusClub": focus.strip()}
         return {"id": uuid.uuid4().hex, "request": request, "status": "queued",
                 "logs": [], "candidates": [], "approved": [], "review": [],
                 "createdAt": timestamp(), "baseRevision": self.state["manifest"]["revision"]}
@@ -241,6 +271,7 @@ class Admin:
                 job = self.job(self.state, {"id": job_id})
                 request = copy.deepcopy(job["request"])
                 baseline = copy.deepcopy(self.state["baseline"])
+                request["examination"] = copy.deepcopy(self.state.get("examination", {}))
                 request["targetAssociations"] = copy.deepcopy(self.state["outputs"]["pilot.json"]["associations"])
             private_fd = self.store.open_private()
             try:
@@ -265,6 +296,8 @@ class Admin:
                 job.update(status="cancelled", candidates=[])
             if job["status"] not in ("completed", "partial"):
                 job["candidates"] = []
+            if "examination" in result and job["status"] != "cancelled":
+                state["examination"] = result["examination"]
             job["finishedAt"] = timestamp()
             state["review"].extend({**item, "jobId": job_id} for item in job["review"])
             self.preview(state, job)

@@ -92,6 +92,39 @@ class LiveCollectorTests(unittest.TestCase):
         self.assertEqual(found["clubLinks"][0]["name"], "Example Comets")
         self.assertNotIn(TRAINING_URL, source.requests)
 
+    def test_continuation_collects_unexamined_club_first_within_source_limit(self):
+        new_club_url = "https://second-club.example.test/"
+        pages = {**PAGES, DIRECTORY_URL + "/": (
+            '<h2>Affiliated Clubs</h2><a href="https://club.example.test/">First Basketball Club</a>'
+            f'<a href="{new_club_url}">Second Basketball Club</a>'
+        ), new_club_url: '<h2>Second Basketball Club</h2>'}
+        prior = ("First Basketball Club",)
+        with patch.object(live, "MAX_SOURCES", 4):
+            source = LocalSources(pages)
+            found = live.collect(ASSOCIATION_URL, scope="clubs", examined_clubs=prior, collector=source)
+        self.assertEqual(len(source.requests), 5)  # The registry plus four bounded sources.
+        self.assertEqual(found["examinedClubs"], ["second basketball club"])
+        self.assertNotIn(CLUB_URL, source.requests)
+        self.assertEqual(found["clubLinks"][0]["url"], new_club_url)
+
+    def test_focused_club_uses_directory_bound_profile_and_only_its_official_site(self):
+        profile = ASSOCIATION_URL + "clubs/north-brisbane-dragons"
+        pages = {**PAGES, DIRECTORY_URL + "/": (
+            f'<a href="{profile}">North Brisbane Dragons</a><a href="{CLUB_URL}">Other Basketball Club</a>'
+        ), profile: '<a href="https://dragons.example.test/">Club website</a>',
+            "https://dragons.example.test/": "<h1>North Brisbane Dragons</h1>"}
+        source = LocalSources(pages)
+        found = live.collect(ASSOCIATION_URL, focus_club="North Brisbane Dragons Basketball Club", collector=source)
+        self.assertEqual([item["name"] for item in found["clubLinks"]], ["North Brisbane Dragons"])
+        self.assertEqual(found["examinedClubs"], ["north brisbane dragons"])
+        self.assertIn("https://dragons.example.test/", source.requests)
+        self.assertNotIn(CLUB_URL, source.requests)
+        source = LocalSources(pages)
+        missing = live.collect(ASSOCIATION_URL, focus_club="Unverified Other Club", collector=source)
+        self.assertEqual(missing["examinedClubs"], [])
+        self.assertEqual(missing["clubLinks"], [])
+        self.assertNotIn(CLUB_URL, source.requests)
+
     def test_mixed_public_and_private_dns_answers_are_rejected(self):
         records = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (address, 443))
                    for address in ("8.8.8.8", "127.0.0.1")]

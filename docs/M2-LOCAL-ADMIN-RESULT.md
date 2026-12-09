@@ -39,3 +39,23 @@ The follow-up passed 44 Admin regressions, desktop Chromium UAT, ESLint and the 
 No DeepSeek Coding Worker calls were made in this follow-up. The existing Worker checkout was still on the production baseline and held an untracked artifact from the previous approved invocation. Codex delegated bounded implementation and independent QA without altering that checkout or its history. The original milestone's separate one-call Worker record above still applies to the checkpoint.
 
 For final Owner acceptance, start a new Live Validation slot, run the selected desktop investigation, inspect the source proof in Review Queue and independently confirm or reject any remaining facts. Approve eligible candidates and check Map Preview. For paid analysis, confirm only an exact excerpt with a documented transfer basis.
+
+## Final functional completion checkpoint
+
+The semantic path now turns a valid, source-bound model training result into a separate review item. The item carries the original capture hash and byte span, the model candidate and transfer binding, and independent affiliation and youth evidence. A reviewer confirms or rejects the item. Confirmation rechecks Claim Gate, then stages candidates for a separate approval. Model conflicts and invalid, historical or unbound claims are held out of this path.
+
+A confirmed relationship can reuse its existing approved venue. New verified addresses can reuse a unique approved point, query the existing Queensland school adapter for reviewed campus identities, or use an exact Queensland QSCF property point with attribution. Unresolved locations remain off the map. The school fallback is limited to the independently reviewed school name, address and centre-code pairs.
+
+Public collection keeps the per-run request and source limits. The Admin records examined Club names by Association and prioritizes unexamined Clubs on later runs. The optional Club focus uses a unique directory-bound name.
+
+| Verification | Observed |
+| --- | --- |
+| Official public collection | The focused North Brisbane Dragons run did not uniquely bind a directory link. Separate Admin runs captured five source versions each for Beenleigh Blitz and Cavs Basketball, with two directory candidates and one pending transfer per run. |
+| Real Semantic and map acceptance | Pending independent transfer authorization and evidence review. Zero new Semantic requests were sent. The Cavs transfer includes the Cornubia Park Sports Centre training evidence. Cornubia is already present in the approved seed with a point. A local preflight against the saved sources exercised binding and Claim Gate without a real model call or an Owner decision. |
+| Live manual protection | An independently disposable slot approved one official Cavs directory refresh. A synthetic manual name edit and relationship tombstone persisted. That slot was cleaned up. |
+| Offline and desktop | 55 Admin regressions and 15 Semantic Shadow regressions, desktop Chromium UAT, lint and Vite build passed. |
+| Data protection | 1,183 protected files matched the pre-M2 SHA-256 inventory and protected directory listings matched. The static build contains no Admin code. |
+
+One DeepSeek Worker invocation produced synthetic regressions. The Runner confirmed scope and exit. Its recorded usage was 601,059 input tokens, including 531,200 cached, and 21,853 output tokens. Actual charges were unavailable. The Lead adapted the tests to the production call shape and added the identity-conflict regression. The prior untracked Worker output was preserved in that worktree's ignored output directory before the approved fast-forward.
+
+The retained Live Validation slot is `M2FinalReview`. Open http://127.0.0.1:8767 and search for Cavs Basketball in Review Queue. If a documented transfer basis applies, authorize the displayed excerpt, independently confirm the returned Cornubia training item, and approve its evidence and relationship together in Automation. Check Map Preview for Cornubia Park Sports Centre, which is shared with other Clubs. If the service has stopped, restart the same slot with `python3 -B scripts/admin/server.py live --test-slot M2FinalReview --port 8767`.

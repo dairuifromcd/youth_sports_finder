@@ -20,6 +20,7 @@ REGISTRY = "https://www.queensland.basketball/about/bq-associations"
 AGENT = "YouthSportsFinder"
 MAX_REQUESTS = 36
 MAX_SOURCES = 14
+MAX_ASSOCIATION_SOURCES = 7
 MAX_CLUBS = 8
 MAX_BYTES = 2_000_000
 PRIVATE_TEXT = re.compile(r"\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b(?:\+61\s?|0)[23478](?:[ ()-]*\d){8}\b", re.I)
@@ -328,11 +329,26 @@ def association_id(name):
     return "association-" + slug[:100]
 
 
+def focus_key(value):
+    return re.sub(r"\s+(?:basketball club|basketball|club)$", "", canonical_name(value))
+
+
+def scheduled_clubs(directory, focus_club, examined_clubs):
+    if focus_club:
+        exact = canonical_name(focus_club)
+        if exact in directory:
+            return [directory[exact]]
+        return [item for key, item in directory.items() if focus_key(key) == focus_key(focus_club)]
+    examined = {canonical_name(name) for name in examined_clubs}
+    return sorted(directory.values(), key=lambda item: canonical_name(item["name"]) in examined)[:MAX_CLUBS]
+
+
 def collect(target, existing=None, *, scope="full", cancelled=lambda: False, progress=lambda _: None,
-            collector=None):
+            collector=None, focus_club="", examined_clubs=()):
     """Collect evidence only from the registry, a verified Association, or a listed club."""
     collector = collector or LiveCollector(cancelled)
-    results = {"association": None, "registry": None, "sources": [], "clubLinks": [], "reviews": []}
+    results = {"association": None, "registry": None, "sources": [], "clubLinks": [],
+               "examinedClubs": [], "reviews": []}
 
     def issue(location, reason):
         results["reviews"].append({"target": target, "sourceUrl": location, "reason": reason})
@@ -375,14 +391,30 @@ def collect(target, existing=None, *, scope="full", cancelled=lambda: False, pro
         association_sites.append(root)
     queue = deque((site, "official_association", 0, None) for site in dict.fromkeys(association_sites))
     seen = set()
-    club_names = set()
+    directory = {}
+    discovering = True
     progress("Collecting bounded official directory and training sources")
-    while queue and len(seen) < MAX_SOURCES and not cancelled():
+    while not cancelled():
+        budget_left = getattr(collector, "remaining", 1) > 0
+        if discovering and (not queue or len(seen) >= min(MAX_ASSOCIATION_SOURCES, MAX_SOURCES)
+                            or not budget_left):
+            discovering = False
+            selected = scheduled_clubs(directory, focus_club, examined_clubs)
+            if focus_club and len(selected) != 1:
+                issue(seed, "Focused Club could not be uniquely bound to an official directory link")
+                break
+            results["clubLinks"].extend(selected)
+            queue = deque((item["url"], "official_club", 0, item["name"]) for item in selected)
+        if not queue or not budget_left or len(seen) >= MAX_SOURCES:
+            break
         location, authority, depth, club_context = queue.popleft()
         if not location or location in seen:
             continue
         seen.add(location)
         raw = read(location)
+        if club_context and depth == 0 and not cancelled():
+            if raw or not results["reviews"] or results["reviews"][-1]["reason"] != "request_limit":
+                results["examinedClubs"].append(canonical_name(club_context))
         if not raw:
             continue
         page = Content(raw["text"]) if raw["type"] in ("html", "facebook") else None
@@ -421,6 +453,10 @@ def collect(target, existing=None, *, scope="full", cancelled=lambda: False, pro
             if depth < 2 and recognized and same_site(link, raw["finalUrl"]):
                 queue.appendleft((link, authority, depth + 1, club_context))
             if authority != "official_association":
+                if (depth == 0 and club_context and same_site(location, seed)
+                        and not same_site(link, raw["finalUrl"])
+                        and label.casefold() in {"website", "club website", "visit website", "visit club website"}):
+                    queue.appendleft((link, authority, depth + 1, club_context))
                 continue
             # Only addressable names inside a club-directory context. Generic buttons
             # and headings cannot establish affiliation or ownership.
@@ -428,19 +464,20 @@ def collect(target, existing=None, *, scope="full", cancelled=lambda: False, pro
                 continue
             if recognized or GENERAL_LINK.fullmatch(label) or not re.search(r"\w+\s+\w+", label):
                 continue
-            if not CLUB_DIRECTORY.search(context) and not re.search(r"\b(?:basketball|club)\b", label, re.I):
+            club_profile = same_site(link, location) and bool(
+                re.match(r"^/(?:clubs|our-clubs)/[^/]+/?$", urlsplit(link).path)
+            )
+            if (not CLUB_DIRECTORY.search(context) and not club_profile
+                    and not re.search(r"\b(?:basketball|club)\b", label, re.I)):
                 continue
-            if canonical_name(label) == canonical_name(name) or len(club_names) >= MAX_CLUBS:
+            key = canonical_name(label)
+            if key == canonical_name(name) or key in directory:
                 continue
-            if label in club_names:
-                continue
-            club_names.add(label)
             fragment = anchor_fragment(label, link)
-            results["clubLinks"].append({"name": label, "url": link, "sourceUrl": raw["finalUrl"],
-                                         "sourceSha256": captured["sha256"], "fragment": fragment})
-            queue.append((link, "official_club", 0, label))
+            directory[key] = {"name": label, "url": link, "sourceUrl": raw["finalUrl"],
+                              "sourceSha256": captured["sha256"], "fragment": fragment}
         if depth == 0 and location == root:
             queue.append((urljoin(root, "/sitemap.xml"), authority, 1, None))
-    if not results["clubLinks"] and scope != "venues":
+    if not results["clubLinks"] and scope != "venues" and not focus_club and not cancelled():
         issue(seed, "No automatically attributable Club links found in bounded directory sources")
     return results
