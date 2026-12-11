@@ -89,7 +89,7 @@ function formDate() {
 }
 
 function rowName(group, id) {
-  return state.pilot[group].find(row => row.id === id)?.name ?? id ?? ''
+  return state.pilot[group]?.find(row => row.id === id)?.name ?? id ?? ''
 }
 
 function rowLabel(group, row) {
@@ -369,8 +369,8 @@ function editLink(row, remove = false) {
 
 function automation() {
   const real = state.mode !== 'test'
-  heading(real ? 'Investigate official public sources or replay a reviewed local source bundle.' :
-    'Run a simulated investigation with isolated fixtures.')
+  heading(real ? 'Run an investigation. Verified changes save automatically, and uncertain findings go to the Review Queue.' :
+    'Run a simulated investigation. Verified fixture changes save automatically in Test Data.')
   const operations = {new: 'Discover an Association', update: 'Update an Association'}
   if (state.mode !== 'live') operations.batch = 'Update all Associations'
   const operation = select('operation', operations, 'new')
@@ -383,7 +383,6 @@ function automation() {
   const estimate = el('output')
   estimate.setAttribute('aria-live', 'polite')
   const authorize = input('authorize', '', {type: 'checkbox'})
-  const collectPublic = input('collectPublic', '', {type: 'checkbox'})
   const focus = input('focusClub', '', {maxLength: 120})
   const submit = button('Start investigation', null, 'primary', {type: 'submit'})
   const targetLabel = labelField('Association name or official URL', target)
@@ -392,10 +391,8 @@ function automation() {
     el('div', {className: 'grid'}, labelField('Operation', operation), targetLabel, existingLabel, labelField('Investigation scope', scope), real && labelField('Focus on Club (optional)', focus),
       labelField('Estimated budget per Association (USD)', budget), !real && labelField('Test fixture', scenario)),
     estimate,
-    real && el('label', {className: 'check'}, collectPublic,
-      textNode('span', 'Collect public Association and Club sources. Leave unchecked to replay a reviewed local source bundle.')),
     real && el('label', {className: 'check'}, authorize,
-      textNode('span', 'Authorize paid Semantic API calls for independently approved source excerpts. Leave unchecked to process local evidence and cached results only.')),
+      textNode('span', 'Authorize public source collection and paid Semantic API analysis of independently cleared excerpts within this run’s budget. Leave unchecked to process local evidence only.')),
     el('div', {className: 'actions'}, submit))
   function updateEstimate() {
     targetLabel.hidden = target.disabled = operation.value !== 'new'
@@ -412,7 +409,7 @@ function automation() {
     event.preventDefault()
     mutate('run', {
       operation: operation.value, target: operation.value === 'update' ? existing.value : target.value.trim(),
-      scope: scope.value, budget: Number(budget.value), authorize: authorize.checked, collectPublic: collectPublic.checked, focusClub: focus.value.trim(), ...(!real && {scenario: scenario.value}),
+      scope: scope.value, budget: Number(budget.value), authorize: authorize.checked, collectPublic: authorize.checked, focusClub: focus.value.trim(), ...(!real && {scenario: scenario.value}),
     }, 'Investigation submitted.', submit)
   })
   page.append(form, el('h2', {textContent: 'Run history'}), el('div', {id: 'jobs', className: 'stack'}))
@@ -430,7 +427,6 @@ function renderJobs() {
   const container = page.querySelector('#jobs')
   if (!container) return
   const open = new Set([...container.querySelectorAll('details[open]')].map(item => item.dataset.key))
-  const selected = new Map([...container.querySelectorAll('input[type="checkbox"]')].map(item => [item.name, item.checked]))
   container.replaceChildren()
   if (!state.jobs.length) {
     container.append(empty('No investigations have been run.'))
@@ -440,7 +436,8 @@ function renderJobs() {
     const request = job.request ?? {}
     const target = rowName('associations', request.target) || (request.operation === 'batch' ? 'All Associations' : 'Investigation')
     const metadata = el('p', {className: 'muted'}, prettyDate(job.createdAt),
-      typeof request.budget === 'number' ? ` · USD ${request.budget.toFixed(2)} estimated per Association` : '')
+      typeof job.estimatedCostUsd === 'number' ? ` · USD ${job.estimatedCostUsd.toFixed(4)} estimated cost` : '',
+      typeof job.requestedBudgetUsd === 'number' ? ` · USD ${job.requestedBudgetUsd.toFixed(2)} run budget` : '')
     const active = busyStatuses.has(job.status)
     const status = badge(job.status)
     const card = el('article', {className: 'card stack'}, el('div', {className: 'bar'}, textNode('h3', target), status), metadata)
@@ -449,95 +446,148 @@ function renderJobs() {
       card.append(cancel)
     }
     if (job.error) card.append(textNode('p', job.error, 'error'))
+    if (job.result) card.append(jobOutcome(job))
+    const advanced = el('details', {}, textNode('summary', 'Advanced Details'))
+    advanced.dataset.key = `${job.id}:advanced`
     const log = details('Execution log', (job.logs ?? []).map(line => typeof line === 'string' ? line : JSON.stringify(line)).join('\n') || 'No log entries.')
     log.dataset.key = `${job.id}:log`
-    card.append(log)
-    if (job.sources?.length) card.append(details('Captured source versions', job.sources))
+    advanced.append(log)
+    if (job.sources?.length) advanced.append(details('Captured source versions', job.sources))
+    if (job.semanticProcessing?.length) advanced.append(details('Source handling and processing decisions', job.semanticProcessing))
     if (job.usage || job.estimatedCostUsd !== undefined || job.simulatedRequests !== undefined) {
-      card.append(details('Usage and cost estimates', {
+      advanced.append(details('Usage and cost estimates', {
         estimatedCostUsd: job.estimatedCostUsd, requestedBudgetUsd: job.requestedBudgetUsd,
         semanticRequests: job.semanticRequests, simulatedRequests: job.simulatedRequests,
         settings: job.semanticSettings, attempts: job.usage,
       }))
     }
     if (job.preview) {
-      if (job.preview.error) card.append(textNode('p', job.preview.error, 'error'))
-      if (job.preview.conflicts?.length) card.append(badge(`${job.preview.conflicts.length} manual conflicts`))
-      const preview = details('Validation and preview', job.preview)
+      const preview = details('Validation trace', job.preview)
       preview.dataset.key = `${job.id}:preview`
-      card.append(preview)
+      advanced.append(preview)
     }
-    if (job.candidates?.length) card.append(candidateList(job, selected))
-    if (job.review?.length) card.append(details(`Review Queue · ${job.review.length}`, job.review))
+    if (job.candidates?.length) advanced.append(details('Candidate records', job.candidates))
+    if (job.review?.length) advanced.append(details('Source findings', job.review))
+    card.append(advanced)
     for (const item of card.querySelectorAll('details')) item.open = open.has(item.dataset.key)
     container.append(card)
   }
 }
 
-function candidateList(job, selected) {
-  const fieldset = el('fieldset', {className: 'stack'}, textNode('legend', `Candidates · ${job.candidates.length}`))
-  const checks = []
-  job.candidates.forEach((candidate, index) => {
-    const approved = (job.approved ?? []).includes(index)
-    const disabled = approved || candidate.valid === false || busyStatuses.has(job.status)
-    const key = `${job.id}:${index}`
-    const check = input(key, '', {type: 'checkbox', checked: !disabled && (selected.get(key) ?? true), disabled})
-    checks.push(check)
-    const previous = Object.hasOwn(candidate, 'before') ? candidate.before : state.pilot[candidate.group]?.find(row => row.id === candidate.id)
-    const type = candidate.action === 'delete' ? 'Delete' : previous ? 'Update' : 'Add'
-    const label = `${type} · ${typeNames[candidate.group] ?? candidate.group} · ${candidate.value?.name ?? previous?.name ?? candidate.id}`
-    const payload = details('Candidate details', {...candidate, before: previous ?? null, after: candidate.value ?? null})
-    payload.dataset.key = key
-    fieldset.append(el('div', {}, el('label', {className: 'check'}, check, textNode('span', label), approved && badge('Approved')), payload))
-  })
-  if (checks.some(check => !check.disabled)) {
-    const approve = button('Approve selected candidates', () => {
-      const candidates = checks.flatMap((check, index) => check.checked ? [index] : [])
-      if (!candidates.length) return message('Select at least one candidate to approve.', true)
-      mutate('approve', {id: job.id, candidates}, 'Selected candidates approved.', approve)
-    }, 'primary')
-    fieldset.append(el('div', {className: 'actions'}, approve,
-      button('Select all', () => checks.forEach(check => { if (!check.disabled) check.checked = true })),
-      button('Clear selection', () => checks.forEach(check => { check.checked = false }))))
+const outcomeNames = {
+  accepted: 'Saved',
+  unchanged: 'Unchanged',
+  needsReview: 'Needs review',
+  failed: 'Failed',
+  conflicts: 'Manual conflicts',
+}
+
+function jobOutcome(job) {
+  const results = Object.fromEntries(Object.keys(outcomeNames).map(key => [
+    key, (job.result[key] ?? []).filter(item => item.group !== 'evidence'),
+  ]))
+  const counts = Object.fromEntries(Object.entries(results).map(([key, items]) => [key, items.length]))
+  const categories = Object.keys(outcomeNames).filter(key => counts[key])
+  const parts = el('div', {className: 'stack'})
+  if (!categories.length) return textNode('p', 'No data changes recorded.', 'muted')
+  const choices = Object.fromEntries(categories.map(key => [key, `${outcomeNames[key]} (${counts[key]})`]))
+  const filter = select('outcome', {'': 'All outcomes', ...choices}, '')
+  const list = el('div', {className: 'stack'})
+  const update = () => {
+    list.replaceChildren(...categories.filter(key => !filter.value || key === filter.value).map(key => {
+      const names = results[key].map(item => {
+        const candidate = job.candidates?.find(row => row.group === item.group && row.id === item.id)
+        const relation = item.group === 'clubVenues' && (candidate?.value ?? candidate?.before)
+        const recordName = relation?.clubId && relation?.venueId ? rowLabel('clubVenues', relation) : item.name
+        const name = recordName ?? item.target ?? item.id ?? item.reason ?? 'Finding'
+        const entity = item.group && typeNames[item.group]
+        const label = [entity, name].filter(Boolean).join(' · ')
+        const verbs = {add: 'Added', update: 'Updated', delete: 'Deleted'}
+        const action = key === 'accepted' && verbs[item.action]
+        return el('li', {}, textNode('span', label),
+          action && textNode('span', ` · ${action}`, 'muted'),
+          item.reason && item.reason !== name && textNode('span', ` — ${item.reason}`, 'muted'))
+      })
+      const group = el('details', {}, textNode('summary', `${counts[key]} ${outcomeNames[key].toLowerCase()}`),
+        el('ul', {}, names))
+      group.dataset.key = `${job.id}:result:${key}`
+      return group
+    }))
   }
-  return fieldset
+  filter.addEventListener('change', update)
+  update()
+  parts.append(labelField('Filter outcomes', filter), list)
+  if (counts.needsReview) parts.append(button('Open Review Queue', () => switchPage('review')))
+  return parts
+}
+
+function actionable(row) {
+  return Boolean(row.facts && row.facts.kind !== 'semantic_transfer'
+    && (row.resolution?.status ?? row.status) === 'pending_review'
+    && state.jobs.some(job => job.id === row.jobId && job.baseRevision === state.manifest.revision))
 }
 
 function review() {
-  heading('Inspect source evidence and resolve candidate facts.')
+  heading('Confirm evidence to save eligible changes, or reject findings that should stay out of the data.')
   const rows = [...(state.pilot.reviewItems ?? []), ...(state.review ?? [])]
   const keyedRows = new Map(rows.map(row => [row.id ? (row.jobId ?? '') + ':' + row.id : JSON.stringify(row), row]))
-  searchable([...keyedRows.values()], row => JSON.stringify(row), filtered =>
-    filtered.map(row => {
-      const facts = row.facts
-      const status = row.resolution?.status ?? row.status
-      const pending = facts && status === 'pending_review'
-      const note = row.resolution?.note ?? row.note
-      return el('article', {className: 'card stack'},
-        el('div', {className: 'bar'}, textNode('h3', row.name ?? row.reason ?? row.message ?? 'Review item'), badge(status ?? 'Needs review')),
-        row.reason && textNode('p', row.reason),
-        row.sourceUrl && el('div', {}, publicLink(row.sourceUrl)),
-        facts ? reviewEvidence(facts) : details('Review details', row),
-        row.semanticResult && details('Semantic results pending independent review', row.semanticResult),
-        note && textNode('p', note),
-        pending && el('div', {className: 'actions'},
-          button(facts.kind === 'semantic_transfer' ? 'Authorize excerpt transfer' : 'Confirm evidence', () => reviewDecision(row, 'confirmed'), 'primary'),
-          button('Reject candidate', () => reviewDecision(row, 'rejected'), 'danger')))
-    }), 'Search the review queue')
+  const pending = [...keyedRows.values()].filter(actionable)
+  const history = [...keyedRows.values()].filter(row => !actionable(row))
+  if (!pending.length) page.append(empty('No findings need your review.'))
+  else searchable(pending, row => JSON.stringify(row), filtered => filtered.map(reviewCard), 'Search findings to review')
+  if (history.length) page.append(el('details', {className: 'card'},
+    textNode('summary', `Advanced Details · ${history.length} historical or informational findings`),
+    el('div', {className: 'stack'}, history.map(reviewCard))))
+}
+
+function reviewCard(row) {
+  const facts = row.facts
+  const status = row.resolution?.status ?? row.status
+  const note = row.resolution?.note ?? row.note
+  return el('article', {className: 'card stack'},
+    el('div', {className: 'bar'}, textNode('h3', row.name ?? row.reason ?? row.message ?? 'Review item'), badge(status ?? 'Information')),
+    row.reason && row.reason !== (row.name ?? row.reason) && textNode('p', row.reason),
+    row.sourceUrl && el('div', {}, publicLink(row.sourceUrl)),
+    facts ? reviewEvidence(facts) : details('Review details', row),
+    row.semanticResult && details('Semantic results pending independent review', row.semanticResult),
+    note && textNode('p', note),
+    row.semanticResult?.status === 'truncated' && row.resolution?.decision === 'confirmed' && !row.retryUsed
+      && button('Retry previously authorized analysis', event => mutate('retry-semantic',
+        {id: row.id, jobId: row.jobId}, 'Analysis retry completed.', event.currentTarget)),
+    actionable(row) && el('div', {className: 'actions'},
+      button(facts.kind === 'semantic_transfer' ? 'Authorize excerpt transfer' : 'Confirm evidence', () => reviewDecision(row, 'confirmed'), 'primary'),
+      button('Reject finding', () => reviewDecision(row, 'rejected'), 'danger')))
 }
 
 function reviewEvidence(facts) {
-  const sources = Array.isArray(facts.evidence) ? facts.evidence : [facts.evidence]
+  const changes = facts.changes ?? []
+  const sources = (Array.isArray(facts.evidence) ? facts.evidence : [facts.evidence]).filter(Boolean)
+  const proposed = changes.filter(change => change.group !== 'evidence').map(({group, id, value = {}}) => {
+    const name = value.name ?? rowName(group, id)
+    if (group === 'clubVenues') {
+      const venue = changes.find(change => change.group === 'venues' && change.id === value.venueId)
+      const venueName = venue?.value.name ?? rowName('venues', value.venueId)
+      const classification = value.evidenceStatus === 'historical' ? 'Mark past training at' : 'Confirm regular training at'
+      return el('li', {}, classification, ' ', venueName)
+    }
+    if (value.officialEntries?.length) {
+      return value.officialEntries.map(entry => el('li', {}, linkTypes[entry.type] ?? 'Official link', ' · ', publicLink(entry.url)))
+    }
+    return textNode('li', `${typeNames[group] ?? group} · ${name}`)
+  }).flat()
   return el('div', {className: 'stack'},
-    details('Candidate facts', facts.changes),
-    facts.modelTrace && details('Model provenance', facts.modelTrace),
-    facts.locationReuse && details('Existing approved location', facts.locationReuse),
-    sources.map(source => el('div', {},
-      textNode('p', (source.kind ?? 'Captured source') + ' · ' + prettyDate(source.checkedAt)),
-      publicLink(source.sourceUrl),
-      details('Evidence excerpt', source.quote),
-      details('Captured source context', source.context),
-      details('Source proof', {sha256: source.sourceSha256, captureSha256: source.captureSha256, byteSpan: source.span}))))
+    proposed.length > 0 && el('ul', {}, proposed),
+    sources.map(source => el('div', {className: 'stack'},
+      el('p', {}, (source.kind ?? 'Captured source').replaceAll('_', ' '), ' · ', publicLink(source.sourceUrl)),
+      source.quote && textNode('blockquote', source.quote))),
+    el('details', {}, textNode('summary', 'Advanced Evidence Details'),
+      details('Bound changes', changes),
+      facts.modelTrace && details('Model provenance', facts.modelTrace),
+      facts.locationReuse && details('Existing approved location', facts.locationReuse),
+      sources.map(source => el('div', {},
+        textNode('p', (source.kind ?? 'Captured source') + ' · ' + prettyDate(source.checkedAt)),
+        details('Captured source context', source.context),
+        details('Source proof', {sha256: source.sourceSha256, captureSha256: source.captureSha256, byteSpan: source.span})))))
 }
 
 function reviewDecision(row, decision) {
@@ -550,11 +600,11 @@ function reviewDecision(row, decision) {
     reviewEvidence(row.facts),
     textNode('p', transfer
       ? 'Send only the shown excerpt. Record the licence, permission or other applicable basis and conditions. Public access alone is insufficient.'
-      : confirm ? 'Confirmation stages eligible candidates for a separate approval.' : 'Rejection records your decision in the queue.'),
+      : confirm ? 'Confirmation saves changes that pass validation.' : 'Rejection records your decision in the review history.'),
     labelField('Review basis', el('textarea', {name: 'note', required: true, maxLength: 500, value: priorBasis || ''})),
-  ], transfer ? 'Authorize and analyze' : confirm ? 'Confirm review' : 'Record rejection', (data, submit) => {
+  ], transfer ? 'Authorize and analyze' : confirm ? 'Confirm and save' : 'Record rejection', (data, submit) => {
     mutate('review', {id: row.id, jobId: row.jobId, evidenceHash: row.evidenceHash, decision, note: data.get('note')},
-      confirm ? 'Evidence reviewed. Check the investigation to approve eligible candidates.' : 'Rejection recorded.', submit)
+      transfer ? 'Excerpt review recorded.' : confirm ? 'Evidence confirmed. Validated changes saved.' : 'Rejection recorded.', submit)
   }, confirm ? 'primary' : 'danger')
 }
 
@@ -691,12 +741,15 @@ function drawMap(canvas, points, selectedIndex = -1) {
   }
 }
 
-document.querySelector('nav').addEventListener('click', event => {
-  const item = event.target.closest('[data-page]')
-  if (!item || !state) return
-  currentPage = item.dataset.page
+function switchPage(nextPage) {
+  currentPage = nextPage
   message('')
   render()
+}
+
+document.querySelector('nav').addEventListener('click', event => {
+  const item = event.target.closest('[data-page]')
+  if (item && state) switchPage(item.dataset.page)
 })
 
 reset.addEventListener('click', () => {

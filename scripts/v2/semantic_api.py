@@ -59,6 +59,7 @@ class Settings:
     retries: int = 1
     provider_revision: str | None = None
     profile: str = "p2b"
+    retry_truncated: bool = False
 
     def __post_init__(self):
         if (
@@ -103,6 +104,8 @@ def request_payload(context, source_hashes, settings, binding_hash=None):
         "expectedProviderRevision": settings.provider_revision,
         "requestHash": fingerprint(payload),
     }
+    if settings.retry_truncated:
+        key["truncationFallback"] = "non_thinking"
     return payload, key
 
 
@@ -247,7 +250,8 @@ def _parse(event, raw, settings):
             event["status"] = "model_revision_mismatch"
             return
         choice, = response["choices"]
-        if choice.get("finish_reason") != "stop":
+        event["finishReason"] = choice.get("finish_reason")
+        if event["finishReason"] != "stop":
             event["status"] = "truncated" if choice.get("finish_reason") == "length" else "incomplete"
             return
         content = choice["message"]["content"]
@@ -259,11 +263,11 @@ def _parse(event, raw, settings):
         event["status"] = "invalid_json"
 
 
-def _attempts(private, usd_limit):
+def _attempts(private):
     names = sorted(private.glob("attempt-*.json"))
     attempts = [_read(path) for path in names]
     if any(not isinstance(item, dict) or type(item.get("reserveNanoUSD")) is not int
-           or not 0 < item["reserveNanoUSD"] <= round(usd_limit * 1e9) for item in attempts):
+           or item["reserveNanoUSD"] <= 0 for item in attempts):
         raise ValueError("budget_state_invalid")
     return attempts
 
@@ -300,7 +304,7 @@ def analyze(context, source_hashes, settings=Settings(), *, live=False, transfer
             if not isinstance(cached, dict) or cached.get("key") != key or "answer" not in cached:
                 return {**metadata, "status": "cache_invalid"}, None
             return {**metadata, "status": "cache_hit", "providerRevision": cached.get("providerRevision")}, cached["answer"]
-        attempts = _attempts(private, usd_limit)
+        attempts = _attempts(private)
         try:
             secret = credential()
         except (ValueError, OSError, subprocess.SubprocessError):
@@ -311,7 +315,8 @@ def analyze(context, source_hashes, settings=Settings(), *, live=False, transfer
                 return {**metadata, "status": "cancelled", "attempts": events}, None
             if len(attempts) >= request_limit or sum(row["reserveNanoUSD"] for row in attempts) + reserve > usd_limit * 1e9:
                 return {**metadata, "status": "budget_limit", "attempts": events}, None
-            event = {"key": key, "status": "started", "reserveNanoUSD": reserve}
+            event = {"key": {**key, "requestHash": fingerprint(payload)}, "status": "started",
+                     "reserveNanoUSD": reserve, "thinking": payload["thinking"]["type"] == "enabled"}
             slot = private / f"attempt-{len(attempts) + 1:03}.json"
             if os.path.lexists(slot):
                 raise ValueError("budget_state_invalid")
@@ -324,8 +329,13 @@ def analyze(context, source_hashes, settings=Settings(), *, live=False, transfer
             attempts.append(event)
             events.append({k: v for k, v in event.items() if k not in {"key", "raw", "answer"}})
             if event["status"] == "ok":
-                _write(path, {k: event[k] for k in ("key", "answer", "providerRevision", "responseModel")})
+                _write(path, {**{k: event[k] for k in ("answer", "providerRevision", "responseModel")}, "key": key})
                 return {**metadata, "status": "live_ok", "attempts": events}, event["answer"]
+            if (event["status"] == "truncated" and settings.retry_truncated and event["thinking"]
+                    and index < settings.retries):
+                payload = {**payload, "thinking": {"type": "disabled"}}
+                payload.pop("reasoning_effort", None)
+                continue
             retry = code in {408, 429, 500, 502, 503, 504} or event["status"] in {"timeout", "empty_json"}
             if not retry or index == settings.retries:
                 return {**metadata, "status": event["status"], "attempts": events}, None

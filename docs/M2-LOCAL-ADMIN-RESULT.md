@@ -59,3 +59,22 @@ Public collection keeps the per-run request and source limits. The Admin records
 One DeepSeek Worker invocation produced synthetic regressions. The Runner confirmed scope and exit. Its recorded usage was 601,059 input tokens, including 531,200 cached, and 21,853 output tokens. Actual charges were unavailable. The Lead adapted the tests to the production call shape and added the identity-conflict regression. The prior untracked Worker output was preserved in that worktree's ignored output directory before the approved fast-forward.
 
 The retained Live Validation slot is `M2FinalReview`. Open http://127.0.0.1:8767 and search for Cavs Basketball in Review Queue. If a documented transfer basis applies, authorize the displayed excerpt, independently confirm the returned Cornubia training item, and approve its evidence and relationship together in Automation. Check Map Preview for Cornubia Park Sports Centre, which is shared with other Clubs. If the service has stopped, restart the same slot with `python3 -B scripts/admin/server.py live --test-slot M2FinalReview --port 8767`.
+
+
+## Automation-first update
+
+Verified independent records now save directly to the local approved snapshot, including eligible findings confirmed in Review Queue. Historical checkpoint descriptions above document the prior workflow. Automatic validation uses narrow directory and Club-profile structure, youth and venue bindings, Claim Gate, and existing identity and override rules. Ambiguous findings remain local. Source access failures preserve approved data. Structured facts are the default Semantic input for live work, and model results do not authorize product data.
+
+| Cavs Live Validation | Observed |
+| --- | --- |
+| Auto Accepted | 3 business records saved, plus 1 supporting evidence record. The Association and Club saves refreshed verification dates. The Cornubia training relation received independently verified evidence and retained its approved point. |
+| Needs Review / Unchanged | 0 / 0 in the completed run. |
+| Failed / Blocked | 2 source issues, a rejected cross-domain destination and a sitemap HTTP 404. The valid records saved in the same run. |
+| Semantic | The prior HTTP 200 returned `finish_reason=length` with 8,192 of 8,192 output tokens spent on reasoning. The new run sent one facts-only non-thinking request. It completed with `finish_reason=stop`, 2 model proposals and an estimated USD 0.00035805. The two proposals covered identity and training. Both attempts remain in the USD 1, 100-request Live Validation ledger. |
+| Failure recovery | Offline tests verified one fallback to non-thinking for a truncated authorized request, incomplete answer exclusion, and request-budget enforcement. The real retest used the minimized facts path. The previously authorized original excerpt was not replayed. |
+
+Automatic decisions in the isolated slot can be inspected in Automation and Map Preview. Evidence and model processing details are under Advanced Details. Venue identity or unsupported training layouts still need review. The preview uses the existing Cornubia coordinates. This run did not perform a new live geocode.
+
+The 62 Admin regressions and desktop Chromium workflow passed. Build and lint passed, the public build contains no Admin, and all 1,183 protected files and the protected directory inventory matched. One DeepSeek Coding Worker call produced three offline truncation regressions. Runner reported 172,920 input tokens, including 156,160 cached, and 9,944 output tokens. The Lead adjusted the mock to the actual transport tuple. Actual Worker charges were unavailable.
+
+The Cavs acceptance result remains in the private `M2FinalReview` slot. Start that slot again for desktop inspection. The public website remains on the approved baseline.

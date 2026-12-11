@@ -29,7 +29,7 @@ Use Python 3.11+ and the existing npm scripts. The Admin server listens on IPv4 
 | `npm run admin` | http://127.0.0.1:8765 | Local approval workspace seeded from the committed Combined snapshot |
 | `npm run test:admin` | — | Offline checks including a temporary loopback HTTP server |
 
-In Test Data, start a full investigation with an Association name, inspect the candidate differences, and select **Approve selected candidates**. Open **Map Preview** to check the resulting training markers. In either environment, use the record pages to save Owner Verified changes, including official links. **Manual Overrides** shows the private verification basis, protected fields, conflicts, and recoverable deletions. **Review Queue** shows unresolved evidence and validation issues.
+In Test Data, start a full investigation with an Association name, inspect the saved changes and any outstanding findings. Open **Map Preview** to check the resulting training markers. In either environment, use the record pages to save Owner Verified changes, including official links. **Manual Overrides** shows the private verification basis, protected fields, conflicts, and recoverable deletions. **Review Queue** shows unresolved evidence and validation issues.
 
 Local Admin is a desktop tool. Test Data has its own reset and optional isolated slot, for example `npm run admin:test -- --test-slot Uat1`. For Real Data automation intake, snapshot recovery and the export boundary, see [Data Operations](data/v2/README.md#local-admin). For M2 verification and known gaps, see [M2 result](docs/M2-LOCAL-ADMIN-RESULT.md).
 

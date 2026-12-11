@@ -23,7 +23,7 @@ Optionally pass `--reviews` and `--evidence`. Use one case per Club and group re
 
 The [CLI](../scripts/v2/semantic_shadow.py) uses the default `p2b` profile and exposes no `--profile` flag. Its token cap is 8,192 and its timeout cap is 60 seconds. A 90-second CLI timeout fails validation. The [Python Settings interface](../scripts/v2/semantic_api.py) accepts `profile="p3"` to permit up to 90 seconds and select the separate P3 budget and ledger. Set `max_tokens=8192` and `timeout=90` explicitly to match the validated settings. The profile alone leaves parameter defaults in place.
 
-Live use requires separate execution authorization and independently approved minimized context. Record approval per case with its exact `contextHash`, handling basis and review. Only then use `--live --transfer PATH` and existing credential handling. Keep full captures, personal data and credentials out of model input. The local attempt/reservation ledger includes retries. It does not establish provider charges.
+Live excerpt use requires execution authorization and an independently approved minimized context. Local Admin runs can send allowlisted independently worded organizational facts under the run authorization and documented processing basis. They record the exact input, source versions and Context Hash. Record approval per case with its exact `contextHash`, handling basis and review. Only then use `--live --transfer PATH` and existing credential handling. Keep full captures, personal data and credentials out of model input. The local attempt/reservation ledger includes retries. It does not establish provider charges.
 
 ## Review and replay
 

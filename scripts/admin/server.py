@@ -137,17 +137,35 @@ class Admin:
                 changes = resolution.get("candidates", [])
                 if item["facts"]["kind"] == "training" and changes:
                     changes = self.locate_training(state, job, item, changes)
-                for change in changes:
+                if changes:
                     if item["facts"]["kind"] == "official_entry":
-                        change = self.merge_reviewed_link(state, job, change)
-                    if change not in job["candidates"]:
-                        job["candidates"].append(change)
-                if job["candidates"]:
-                    job["status"] = "partial"
-                    self.preview(state, job)
+                        changes = [self.merge_reviewed_link(state, job, change) for change in changes]
+                    self.save_candidates(state, job, changes, strict=True)
+                if job.get("result"):
+                    job["result"]["needsReview"] = [row for row in job["result"]["needsReview"]
+                                                       if row.get("id") != item["id"]]
                 if item["facts"]["kind"] == "semantic_transfer" and resolution["status"] == "confirmed":
                     self.commit(state)
                     self.analyze_review(state, job, item, resolution)
+            elif route == "/api/retry-semantic":
+                from scripts.v2 import semantic_api
+
+                item = next((row for row in state["review"] if row.get("id") == data.get("id")
+                             and row.get("jobId") == data.get("jobId")), None)
+                if (not item or item.get("facts", {}).get("kind") != "semantic_transfer"
+                    or item.get("semanticResult", {}).get("status") != "truncated"
+                    or item.get("retryUsed")):
+                    raise ValueError("This analysis has no available truncation retry")
+                resolution = item.get("resolution", {})
+                if (resolution.get("decision") != "confirmed"
+                    or resolution.get("evidenceHash") != semantic_api.fingerprint(item["facts"])
+                    or item.get("evidenceHash") != resolution.get("evidenceHash")):
+                    raise ValueError("The previously authorized input no longer matches")
+                job = self.job(state, {"id": item["jobId"]})
+                item["retryUsed"] = True
+                self.commit(state)
+                self.analyze_review(state, job, item, resolution, thinking=False)
+                job["baseRevision"] = state["manifest"]["revision"]
             elif route == "/api/reset":
                 if self.store.mode != "test":
                     raise ValueError("Reset is available only in Test Data")
@@ -164,6 +182,115 @@ class Admin:
             self.commit(state)
             return result
 
+    @staticmethod
+    def review_record(row):
+        return {key: row[key] for key in ("id", "name", "reason", "sourceUrl") if key in row}
+
+    @staticmethod
+    def outcomes(job):
+        return job.setdefault("result", {key: [] for key in
+                              ("accepted", "unchanged", "needsReview", "failed", "conflicts")})
+
+    def save_candidates(self, state, job, changes, *, strict=False):
+        """Validate independent components and publish one atomic local state."""
+        outcomes = self.outcomes(job)
+        batches = {}
+        for change in changes:
+            group = change["group"]
+            value = change.get("value") or {}
+            key = (group, change["id"])
+            if group in {"venues", "evidence", "clubVenues"}:
+                venue = value.get("venueId") or (change["id"] if group == "venues" else None)
+                if venue:
+                    key = ("training", venue)
+            batches.setdefault(key, []).append(change)
+        priority = {"associations": 0, "clubs": 1}
+        changed = False
+        saved = set(job.get("approved", []))
+        for key in sorted(batches, key=lambda key: priority.get(key[0], 2)):
+            batch = batches[key]
+            try:
+                baseline = overrides.apply_candidates(state["baseline"], batch)
+                pilot, conflicts = overrides.merge(baseline, state["overrides"])
+                outputs = overrides.project(pilot)
+            except (ValueError, KeyError, TypeError) as error:
+                if strict:
+                    raise
+                item = {"jobId": job["id"], "reason": str(error), "status": "blocked",
+                        "name": key[1]}
+                state["review"].append(item)
+                outcomes["needsReview"].append(self.review_record(item))
+                continue
+            before = state["baseline"]
+            for index, candidate in enumerate(job["candidates"]):
+                if candidate in batch:
+                    saved.add(index)
+            for change in batch:
+                group, id_ = change["group"], change["id"]
+                old = next((row for row in before.get(group, []) if row["id"] == id_), None)
+                new = next((row for row in baseline.get(group, []) if row["id"] == id_), None)
+                value = new or old or {}
+                name = value.get("name")
+                if not name and value.get("clubId"):
+                    name = next((club["name"] for club in baseline["clubs"]
+                                 if club["id"] == value["clubId"]), None)
+                record = {"group": group, "id": id_, "name": name or id_,
+                          "action": "delete" if new is None else "update" if old else "add"}
+                outcomes["unchanged" if old == new else "accepted"].append(record)
+            if baseline != before:
+                changed = True
+                state["baseline"], state["outputs"], state["conflicts"] = baseline, outputs, conflicts
+                outcomes["conflicts"] = conflicts
+        if changed:
+            state["manifest"] = self.manifest(state["outputs"], "automation:" + job["id"])
+        job["baseRevision"] = state["manifest"]["revision"]
+        job["approved"] = sorted(saved)
+        job["preview"] = {"summary": state["outputs"]["summary.json"], "conflicts": state["conflicts"]}
+
+    def analyze_facts(self, result, request, job_id):
+        from output_paths import local_path
+        from scripts.v2 import semantic_api, semantic_shadow
+
+        packets = result.get("semanticFacts", [])
+        if not packets or not request.get("authorizeNetwork") or not request["budget"] or self.store.mode == "test":
+            return
+        ledger_key = "live-validation" if self.store.mode == "live" else job_id
+        ledger = local_path(ROOT, self.store.path / "private" / "semantic-api" / "authorized" / ledger_key)
+        settings = automation.AdminSemanticSettings(ledger, request["budget"], self.cancelled.is_set, thinking=False)
+        for packet in packets:
+            context = {"target": packet["club"]["name"], "evaluationDate": packet["source"]["checkedAt"][:10],
+                       "sources": [{"id": "facts", "url": packet["source"]["url"], "text": semantic_api.encode([
+                           {key: value for key, value in fact.items() if key != "localProofHash"}
+                           for fact in packet["facts"]
+                       ]).decode()}], "links": []}
+            audit = {"basis": "public organizational facts only", "source": packet["source"],
+                     "directory": packet["directory"], "contextHash": semantic_api.fingerprint(context),
+                     "input": context, "caseId": packet["caseId"]}
+            with self.guard:
+                checkpoint = copy.deepcopy(self.state)
+                self.job(checkpoint, {"id": job_id}).setdefault("semanticProcessing", []).append(audit)
+                self.commit(checkpoint)
+            analysis, answer = semantic_api.analyze(
+                context, {"facts": packet["source"]["sha256"], "directory": packet["directory"]["sha256"]},
+                settings, live=True, transfer_ok=True, binding_hash=packet["caseId"],
+            )
+            attempts = analysis.get("attempts", [])
+            record = {**audit, "status": analysis["status"], "attempts": attempts}
+            if answer is not None:
+                status, claims, invalid = semantic_shadow.valid_claims(answer)
+                record.update(responseStatus=status, proposedClaims=len(claims), invalidClaims=len(invalid))
+                if status == "invalid_envelope" or invalid:
+                    result.setdefault("semanticFailures", []).append({"name": packet["club"]["name"],
+                                                                      "reason": "Unusable model response"})
+            result.setdefault("semanticProcessing", []).append(record)
+            result["semanticRequests"] += len(attempts)
+            result["estimatedCostUsd"] += sum(row.get("usage", {}).get("estimatedUSD") or 0 for row in attempts)
+            if analysis["status"] not in {"live_ok", "cache_hit"}:
+                result.setdefault("semanticFailures", []).append({"name": packet["club"]["name"],
+                                                                  "reason": analysis["status"]})
+            if analysis["status"] in {"budget_limit", "credential_unavailable", "cancelled"}:
+                break
+
     def locate_training(self, state, job, item, changes):
         import location
         from live_collect import LiveCollector
@@ -175,7 +302,7 @@ class Admin:
                 change["value"] = location.resolve(change["value"], state["baseline"], evidence=source, collector=collector)
         return changes
 
-    def analyze_review(self, state, job, item, resolution):
+    def analyze_review(self, state, job, item, resolution, *, thinking=True):
         from datetime import date
         from output_paths import local_path
         from scripts.v2 import semantic_shadow
@@ -186,7 +313,7 @@ class Admin:
             raise ValueError("This run did not authorize an excerpt transfer budget")
         ledger_key = "live-validation" if self.store.mode == "live" else job["id"]
         ledger = local_path(ROOT, self.store.path / "private" / "semantic-api" / "authorized" / ledger_key)
-        settings = automation.AdminSemanticSettings(ledger, budget, lambda: False)
+        settings = automation.AdminSemanticSettings(ledger, budget, lambda: False, thinking=thinking)
         approval = {"basis": "approved_excerpt", "review": resolution["note"],
                     "contextHash": facts["contextHash"]}
         try:
@@ -281,6 +408,10 @@ class Admin:
                 )
             finally:
                 os.close(private_fd)
+            try:
+                self.analyze_facts(result, request, job_id)
+            except (ValueError, KeyError, TypeError, OSError):
+                result.setdefault("semanticFailures", []).append({"reason": "Semantic analysis could not complete"})
         except Exception as error:
             print("Automation failed:", type(error).__name__, file=sys.stderr)
             result = {"status": "failed", "candidates": [], "review": [
@@ -289,7 +420,7 @@ class Admin:
         with self.guard:
             state = copy.deepcopy(self.state)
             job = self.job(state, {"id": job_id})
-            for key in ("status", "candidates", "review", "estimatedCostUsd", "requestedBudgetUsd", "semanticRequests", "simulatedRequests", "semanticSettings", "usage", "sources"):
+            for key in ("status", "candidates", "review", "estimatedCostUsd", "requestedBudgetUsd", "semanticRequests", "simulatedRequests", "semanticSettings", "usage", "sources", "semanticProcessing"):
                 if key in result:
                     job[key] = result[key]
             if self.cancelled.is_set():
@@ -299,8 +430,23 @@ class Admin:
             if "examination" in result and job["status"] != "cancelled":
                 state["examination"] = result["examination"]
             job["finishedAt"] = timestamp()
-            state["review"].extend({**item, "jobId": job_id} for item in job["review"])
-            self.preview(state, job)
+            outcomes = self.outcomes(job)
+            outcomes["unchanged"].extend(result.get("unchanged", []))
+            for item in job["review"]:
+                if item.get("facts") and item.get("status") == "pending_review":
+                    state["review"].append({**item, "jobId": job_id})
+                    outcomes["needsReview"].append(self.review_record(item))
+                elif item.get("reason", "").startswith(("http_", "network_", "domain_", "robots_", "dns_", "blocked")) or job["status"] == "failed":
+                    outcomes["failed"].append(self.review_record(item))
+                else:
+                    outcomes["needsReview"].append(self.review_record(item))
+            outcomes["failed"].extend(result.get("semanticFailures", []))
+            if job["status"] in {"failed", "budget_exhausted", "cancelled"} and not outcomes["failed"]:
+                outcomes["failed"].append({"reason": job["status"]})
+            if job["candidates"]:
+                self.save_candidates(state, job, job["candidates"])
+            if outcomes["failed"] and job["status"] == "completed":
+                job["status"] = "partial" if outcomes["accepted"] or outcomes["unchanged"] else "failed"
             self.commit(state)
 
     def preview(self, state, job):
@@ -318,7 +464,7 @@ class Admin:
 
     def approve(self, state, data):
         job = self.job(state, data)
-        if job["status"] not in ("completed", "partial"):
+        if "result" in job or job["status"] not in ("completed", "partial"):
             raise ValueError("This run has no approvable candidates")
         if job["baseRevision"] != state["manifest"]["revision"]:
             raise ValueError("Approved data changed after this preview. Run the investigation again.")
@@ -389,7 +535,7 @@ class Handler(BaseHTTPRequestHandler):
         ):
             self.send(403, {"error": "Local origin and Admin token required"})
             return
-        if self.path not in {"/api/manual", "/api/override", "/api/run", "/api/cancel", "/api/approve", "/api/reset", "/api/review"}:
+        if self.path not in {"/api/manual", "/api/override", "/api/run", "/api/cancel", "/api/approve", "/api/reset", "/api/review", "/api/retry-semantic"}:
             self.send(404, {"error": "Route not found"})
             return
         try:

@@ -227,7 +227,7 @@ def fixture_rows(name, url, existing, private_dir, private_fd, alternate):
     }
 
 
-def operations(rows, baseline, scope):
+def operations(rows, baseline, scope, unchanged=None):
     result = []
     for group, values in rows.items():
         if group not in SCOPES[scope]:
@@ -237,6 +237,8 @@ def operations(rows, baseline, scope):
             if row != old.get(row["id"]):
                 result.append({"group": group, "id": row["id"], "action": "upsert",
                                "before": old.get(row["id"]), "value": row})
+            elif unchanged is not None:
+                unchanged.append({"group": group, "id": row["id"], "name": row.get("name", row["id"])})
     return result
 
 
@@ -321,8 +323,8 @@ def training_rows(case, training, association, records, capture_cache):
 
 
 class AdminSemanticSettings(semantic_api.Settings):
-    def __init__(self, ledger, estimate, should_cancel):
-        super().__init__(profile="p3", max_tokens=8192, timeout=90)
+    def __init__(self, ledger, estimate, should_cancel, *, thinking=True):
+        super().__init__(profile="p3", max_tokens=8192, timeout=90, thinking=thinking, retry_truncated=True)
         object.__setattr__(self, "ledger", ledger)
         object.__setattr__(self, "estimate", estimate)
         object.__setattr__(self, "should_cancel", should_cancel)
@@ -483,6 +485,8 @@ def reviewed_intake(private_dir, name, url, existing, scope, amount, live, cance
     return rows, reviews
 
 def merge_reviewed_clubs(rows, baseline, review):
+    from scripts.admin.overrides import effective_official_entries, normalized_url
+
     existing = {row["id"]: row for row in baseline.get("clubs", [])}
     accepted = []
     for new in rows.get("clubs", []):
@@ -493,9 +497,12 @@ def merge_reviewed_clubs(rows, baseline, review):
         # Absence in a bounded capture never deletes an existing official entry
         # or replaces independently verified junior eligibility.
         if old:
-            links = {row["url"]: row for row in old.get("officialEntries", [])}
-            links.update({row["url"]: row for row in new["officialEntries"]})
-            changes = {**new, "officialEntries": list(links.values())}
+            changes = dict(new)
+            new_entries = changes.pop("officialEntries")
+            if new_entries:
+                links = {normalized_url(row["url"]): row for row in effective_official_entries(old)}
+                links.update({normalized_url(row["url"]): row for row in new_entries})
+                changes["officialEntries"] = list(links.values())
             if new["eligibilityNote"] is not None:
                 changes.pop("eligibilityNote")
             if new["website"] is None:
@@ -555,7 +562,7 @@ def venue_case(club, venue_name, baseline):
 
 
 def semantic_training_reviews(transfer, outcome, baseline, private_dir):
-    from review import make_training_item
+    from scripts.admin.review import make_training_item
 
     facts = transfer["facts"]
     if (not facts.get("bindings") or outcome.get("invalid")
@@ -610,7 +617,7 @@ def semantic_training_reviews(transfer, outcome, baseline, private_dir):
 
 
 def training_reviews(subjects, captures, baseline, private_dir, private_fd, cancelled):
-    from review import make_inactive_item, make_training_item
+    from scripts.admin.review import make_inactive_item, make_training_item
 
     activities = re.compile(
         r"\b(?:regular(?: team)? (?:training|practice) (?:is |takes place )?at|"
@@ -663,9 +670,152 @@ def training_reviews(subjects, captures, baseline, private_dir, private_fd, canc
     return pending
 
 
-def public_investigation(name, url, existing, scope, baseline, cancelled, progress, private_dir, private_fd, paid, focus_club="", examination=None):
-    from live_collect import collect
-    from review import make_item, make_transfer_item
+PROFILE_PATH = re.compile(r"^/(?:club|clubs|our-clubs)/[^/]+/?$", re.I)
+JUNIOR_DIRECTORY = re.compile(r"^affiliated junior clubs(?:\s*-\s*[^<]+)?$", re.I)
+JUNIOR_TRAINING_VENUE = re.compile(
+    r"^U(?:8|9|10|11|12|13|14|15|16|17)s?(?:\s*[-–]\s*U(?:8|9|10|11|12|13|14|15|16|17)s?)?\s*:\s*(.+)$",
+    re.I,
+)
+
+
+def verified_profile(link, club, directory, captures, association):
+    """Check a named same-host directory href against the exact profile capture."""
+    endpoint = link.get("url")
+    if not endpoint:
+        return None
+    if (directory.get("authority") != "official_association"
+            or identity_key(directory["url"])[0] != identity_key(association["sourceUrl"])[0]
+            or identity_key(endpoint)[0] != identity_key(directory["url"])[0]
+            or not PROFILE_PATH.fullmatch(urlsplit(endpoint).path)
+            or not any(JUNIOR_DIRECTORY.fullmatch(line.strip()) for line in directory["text"].splitlines())):
+        return None
+    return next((source for source in captures if source.get("authority") == "official_club"
+                 and source.get("type") == "html" and identity_key(source["url"]) == identity_key(endpoint)
+                 and label(source.get("clubName", "")) == label(club["name"])
+                 and source["text"].splitlines()
+                 and label(re.split(r"\s+[-–|]\s+", source["text"].splitlines()[0], maxsplit=1)[0])
+                 == label(club["name"])), None)
+
+
+def verified_weekly_training(subjects, baseline, private_dir, private_fd, exclusions):
+    """Narrow rule for a named junior group in a profile's weekly training block."""
+    from scripts.admin.review import make_training_item, verified_training_candidates
+
+    candidates = []
+    facts = []
+    pending = []
+    seen_relations = set()
+    for club, directory, fragment, profile in subjects:
+        lines = profile["text"].splitlines()
+        named = re.escape(club["name"])
+        heading = re.compile(r"^" + named + r"\s+hosts? weekly training sessions? (?:at|in)\b", re.I)
+        for index, line in enumerate(lines[:-2]):
+            if line.casefold() != "weekly training days" or not heading.match(lines[index + 1]):
+                continue
+            # The named organisation and junior age/venue row must be in one
+            # adjacent source block. Other footer, navigation and game venues do
+            # not supply training evidence.
+            match = JUNIOR_TRAINING_VENUE.fullmatch(lines[index + 2])
+            if not match:
+                continue
+            venue_name = match[1].strip()
+            try:
+                case = venue_case(club, venue_name, baseline)
+                if case.get("knownVenue"):
+                    relation_id = case["relationId"]
+                    if relation_id in exclusions or relation_id in seen_relations:
+                        continue
+                    approved = next(row for row in baseline["clubVenues"] if row["id"] == relation_id)
+                    if approved["checkedAt"][:10] > profile["checkedAt"][:10]:
+                        continue
+                    case["verifiedRule"] = "admin-named-weekly-junior-profile-1"
+                quote = "\n".join(lines[index:index + 3])
+                # The directory supplies affiliation. The separate profile
+                # supplies the junior age group and training activity.
+                bindings = {"affiliation": (directory, fragment), "eligibility": (profile, lines[index + 2]),
+                            "training": (profile, quote)}
+                item = make_training_item({kind: bound_source(bind_capture(source, evidence, private_dir, private_fd),
+                                                               private_dir)
+                                           for kind, (source, evidence) in bindings.items()}, case)
+                if not case.get("knownVenue"):
+                    pending.append(item)
+                    continue
+                changes = verified_training_candidates(item, Path(private_dir) / "review-evidence")
+            except (ValueError, OSError):
+                pending.append({"reason": "Weekly junior training needs venue identity or evidence review",
+                                "sourceUrl": profile["url"], "name": club["name"]})
+                continue
+            seen_relations.add(relation_id)
+            candidates.extend(changes)
+            facts.append((club, profile, venue_name, item["evidenceHash"]))
+    return candidates, facts, pending
+
+
+def verified_inactive_training(pending, profiles, baseline):
+    """Only a scoped, explicit stop notice can automatically end known training."""
+    changes = []
+    accepted = set()
+    for subject, _, _, profile in profiles:
+        lines = profile["text"].splitlines()
+        for item in pending:
+            facts = item.get("facts", {})
+            if (facts.get("kind") != "inactive_training" or facts["club"] != subject
+                or facts["evidence"]["sourceSha256"] != profile["sha256"]):
+                continue
+            relation = facts["changes"][-1]["value"]
+            venue = next((v for v in baseline["venues"] if v["id"] == relation["venueId"]), None)
+            if venue is None:
+                continue
+            notice = f'{subject["name"]} no longer trains at {venue["name"]}.'.casefold()
+            normalized = [line.casefold().strip() for line in lines]
+            if (facts["evidence"]["quote"].casefold().strip() != notice
+                or sum(venue["name"].casefold() in line for line in normalized) != 1
+                or not any(heading in {"training update", "training notice"} and line == notice
+                           for heading, line in zip(normalized, normalized[1:]))):
+                continue
+            accepted.add(item["id"])
+            changes.extend({**change, "proof": {"verification": "deterministic_stop_notice",
+                                               "evidenceHash": item["evidenceHash"],
+                                               "sourceSha256": profile["sha256"]}}
+                           for change in facts["changes"])
+    return changes, accepted
+
+
+FACT_NAME = re.compile(r"^[\w][\w .&’'()/-]{1,98}[\w.)]$", re.UNICODE)
+
+
+def organizational_fact_packets(association, subjects, training):
+    """Allowlist public organization facts. Original page text stays local."""
+    training_by_club = {(club["id"], profile["sha256"]): (venue, proof)
+                        for club, profile, venue, proof in training}
+    for club, directory, _, profile in subjects:
+        if not all(FACT_NAME.fullmatch(name) for name in (association["name"], club["name"])):
+            continue
+        parsed_sources = [urlsplit(source["url"]) for source in (directory, profile)]
+        if any(url.scheme != "https" or url.query or url.fragment or url.username or url.password
+               for url in parsed_sources):
+            continue
+        facts = [{"kind": "affiliation", "status": "listed_affiliated_junior_club"},
+                 {"kind": "official_entry", "type": "association_profile"}]
+        found = training_by_club.get((club["id"], profile["sha256"]))
+        if found and FACT_NAME.fullmatch(found[0]):
+            facts.append({"kind": "training", "venue": found[0], "activity": "ordinary_team_training",
+                          "frequency": "weekly", "participantGroup": "junior",
+                          "localProofHash": found[1]})
+        packet = {
+            "associationId": association["id"], "associationName": association["name"],
+            "club": {"id": club["id"], "name": club["name"]},
+            "source": {key: profile[key] for key in ("url", "sha256", "checkedAt")},
+            "directory": {key: directory[key] for key in ("url", "sha256", "checkedAt")},
+            "facts": facts,
+        }
+        if not semantic_shadow.CONFIDENTIAL.search(semantic_api.encode(packet).decode()):
+            yield {"caseId": semantic_api.fingerprint(packet), **packet}
+
+
+def public_investigation(name, url, existing, scope, baseline, cancelled, progress, private_dir, private_fd, paid, focus_club="", examination=None, semantic_facts=None, verified_changes=None):
+    from scripts.admin.live_collect import collect
+    from scripts.admin.review import make_item
 
     examination = examination if examination is not None else {}
     progress_key = existing["id"] if existing else url or label(name)
@@ -691,6 +841,8 @@ def public_investigation(name, url, existing, scope, baseline, cancelled, progre
         for source in investigation.get("sources", []) if source.get("url") and source.get("sha256")
     }
     subject_sources = {}
+    profiles = []
+    automatic = []
     for link in investigation.get("clubLinks", []):
         if cancelled():
             break
@@ -717,9 +869,13 @@ def public_investigation(name, url, existing, scope, baseline, cancelled, progre
             pending.append({"reason": "Directory entry requires source binding", "sourceUrl": source_url})
             continue
         subject_sources[club_id] = (subject, capture, link["fragment"])
+        profile = verified_profile(link, subject, capture, list(captures.values()), association)
+        if profile is not None:
+            profiles.append((subject, capture, link["fragment"], profile))
+            club["officialEntries"] = [{"type": "association_profile", "url": profile["url"]}]
         if scope == "venues":
             continue
-        if prior or link.get("affiliationVerified") is True:
+        if prior or profile is not None or link.get("affiliationVerified") is True:
             if not any(row["id"] == club_id for row in rows["clubs"]):
                 rows["clubs"].append(club)
         elif not prior:
@@ -730,7 +886,7 @@ def public_investigation(name, url, existing, scope, baseline, cancelled, progre
             if destination_type is None and urlsplit(endpoint).hostname not in discovery.FB:
                 destination_type = ("association_profile" if identity_key(endpoint)[0] == identity_key(source_url)[0]
                                     else "website")
-            if destination_type:
+            if destination_type and profile is None:
                 offer = {"group": "clubs", "id": club_id, "action": "upsert",
                          "value": {"id": club_id, "officialEntries": [{"type": destination_type, "url": endpoint}]}}
                 try:
@@ -741,50 +897,19 @@ def public_investigation(name, url, existing, scope, baseline, cancelled, progre
     if scope != "clubs":
         pending.extend(training_reviews(subject_sources, list(captures.values()), baseline, private_dir, private_fd,
                                         cancelled))
-    if paid and scope != "clubs":
-        for subject, directory, fragment in list(subject_sources.values())[:4]:
-            scoped = [source for source in captures.values() if
-                      label(source.get("clubName", "")) == label(subject["name"]) or
-                      subject["name"].casefold() in source["text"].casefold()]
-            scoped.sort(key=lambda source: label(source.get("clubName", "")) != label(subject["name"]))
-            eligibility = next(((source, line) for source in scoped for line in source["text"].splitlines()
-                                if YOUTH.search(line) and len(line) <= 500 and
-                                subject["name"].casefold() in line.casefold()), None)
-            if not eligibility and re.search(r"\baffiliated junior clubs\b", directory["text"], re.I):
-                eligibility = (directory, fragment)
-            offered = False
-            for capture in scoped:
-                if capture.get("type") in {"pdf", "facebook"}:
-                    continue
-                lines = capture["text"].splitlines()
-                exact_scope = label(capture.get("clubName", "")) == label(subject["name"])
-                for index, line in enumerate(lines):
-                    if (not re.search(r"\b(?:train(?:ing|s)?|practice)\b", line, re.I)
-                        or (not exact_scope and subject["name"].casefold() not in line.casefold())):
-                        continue
-                    excerpt = re.split(r"(?<=[.!?])\s+", line, maxsplit=1)[0]
-                    if not re.search(r"\b(?:at|venue|location)\b", excerpt, re.I) and exact_scope:
-                        venue_line = next((end for end in range(index + 1, min(index + 5, len(lines)))
-                                           if re.search(r"\b(?:court|hall|stadium|centre|center|school|arena)\b",
-                                                        lines[end], re.I)), None)
-                        if venue_line is None:
-                            continue
-                        excerpt = "\n".join(lines[index:venue_line + 1])
-                    if (len(excerpt) > 900 or len(excerpt) < 30 or "[redacted]" in excerpt
-                        or re.search(r"\b(?:roster|team list|players? names?|contact|coach)\b", excerpt, re.I)):
-                        continue
-                    try:
-                        proofs = {"training": bind_capture(capture, excerpt, private_dir, private_fd),
-                                  "affiliation": bind_capture(directory, fragment, private_dir, private_fd)}
-                        if eligibility:
-                            proofs["eligibility"] = bind_capture(*eligibility, private_dir, private_fd)
-                        pending.append(make_transfer_item(capture, subject, excerpt, bindings=proofs))
-                        offered = True
-                        break
-                    except (ValueError, OSError):
-                        continue
-                if offered:
-                    break
+    if scope != "clubs" and profiles:
+        blocked = {change["id"] for item in pending if item.get("facts", {}).get("kind") == "inactive_training"
+                   for change in item["facts"]["changes"] if change["group"] == "clubVenues"}
+        automatic, training, training_pending = verified_weekly_training(profiles, baseline, private_dir, private_fd, blocked)
+        pending.extend(training_pending)
+        if verified_changes is not None:
+            inactive, removed = verified_inactive_training(pending, profiles, baseline)
+            verified_changes.extend(automatic + inactive)
+            pending = [item for item in pending if item.get("id") not in removed]
+    else:
+        training = []
+    if paid and semantic_facts is not None:
+        semantic_facts.extend(organizational_fact_packets(association, profiles, training))
     registry = investigation.get("registry")
     source_reports = [{"url": source["url"], "sha256": source["sha256"], "checkedAt": source["checkedAt"]}
                       for source in captures.values()]
@@ -817,6 +942,8 @@ def run(request, baseline, cancelled, progress, *, private_dir=None, private_fd=
         result["status"] = "review_required"
         result["review"].append({"reason": "No Associations are available for this batch"})
     result["examination"] = dict(request.get("examination", {}))
+    result["semanticFacts"] = []
+    result["unchanged"] = []
     job_key = uuid.uuid4().hex
     for name, url, existing in targets:
         if cancelled():
@@ -829,9 +956,11 @@ def run(request, baseline, cancelled, progress, *, private_dir=None, private_fd=
                 raise ValueError("Production automation requires isolated private storage")
             try:
                 if request.get("collectPublic") is True:
+                    verified_changes = []
                     rows, pending, sources = public_investigation(name, url, existing, scope, baseline, cancelled, progress,
                                                                  private_dir, private_fd, request.get("authorizeNetwork") is True and amount > 0,
-                                                                 request.get("focusClub", ""), result["examination"])
+                                                                 request.get("focusClub", ""), result["examination"],
+                                                                 result["semanticFacts"], verified_changes)
                     result.setdefault("sources", []).extend(sources)
 
                 elif mode == "live":
@@ -841,13 +970,10 @@ def run(request, baseline, cancelled, progress, *, private_dir=None, private_fd=
                                                     request.get("authorizeNetwork") is True,
                                                     cancelled, result, job_key, baseline)
                 rows = merge_reviewed_clubs(rows, baseline, pending)
-                changes = operations(rows, baseline, scope)
-                if request.get("collectPublic"):
-                    for change in changes:
-                        if change["group"] == "clubs" and change["before"]:
-                            change["value"].pop("officialEntries", None)
-                            change["value"].pop("website", None)
+                changes = operations(rows, baseline, scope, result["unchanged"])
                 result["candidates"].extend(changes)
+                if request.get("collectPublic"):
+                    result["candidates"].extend(verified_changes)
             except (ValueError, OSError, KeyError, TypeError, AttributeError, claim_gate.ClaimGateError):
                 pending = [{"reason": "Public sources or local source bundle could not be verified"}]
             result["review"].extend({**review, **item} for item in pending)
@@ -874,7 +1000,7 @@ def run(request, baseline, cancelled, progress, *, private_dir=None, private_fd=
             result["status"] = "review_required"
             result["review"].append({**review, "reason": "Establish the Association and Clubs before venue updates"})
             continue
-        result["candidates"].extend(operations(candidates, baseline, scope))
+        result["candidates"].extend(operations(candidates, baseline, scope, result["unchanged"]))
         if scenario == "partial":
             result["status"] = "partial"
             result["review"].append({**review, "reason": "Synthetic secondary training source has unclear junior eligibility"})

@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from scripts.v2 import claim_gate, semantic_api, semantic_shadow
-from store import timestamp
+from scripts.admin.store import timestamp
 
 MAX_FRAGMENT = 8_000
 MAX_CONTEXT = 12_000
@@ -129,7 +129,8 @@ def make_training_item(captures, case):
             "bodyPath": source["bodyPath"], "sourceSha256": captured["sourceSha256"],
             "checkedAt": captured["checkedAt"], "span": [lower, upper],
             "contextSpan": [start, end], "contextSha256": semantic_api.digest(context),
-            "extractionMethod": "manual_review", "extractionVersion": "admin-review-1", "finding": finding,
+            "extractionMethod": "deterministic_rule" if case.get("verifiedRule") else "manual_review",
+            "extractionVersion": case.get("verifiedRule", "admin-review-1"), "finding": finding,
         }
         if kind == "affiliation":
             require(club["name"].casefold() in claim_gate._visible_text(source["fragment"].encode()).casefold(),
@@ -176,6 +177,27 @@ def make_training_item(captures, case):
     }
 
 
+def assess_training(item, evidence_dir):
+    require(evidence_dir is not None, "The training capture store is unavailable")
+    gate = item["facts"]["gate"]
+    outcome = claim_gate.assess({"schemaVersion": 1, "claims": [gate["claim"]]},
+                                {"schemaVersion": 1, "evidence": gate["evidence"]},
+                                Path(evidence_dir), date.today())["decisions"][0]
+    require(outcome["result"] == "would_accept", "Claim Gate: " + outcome["reason"])
+    return outcome
+
+
+def verified_training_candidates(item, evidence_dir):
+    """Stage independently rule-verified training without recording a human action."""
+    require(all(row["extractionMethod"] == "deterministic_rule" for row in item["facts"]["gate"]["evidence"]),
+            "Training has not been verified by a deterministic rule")
+    outcome = assess_training(item, evidence_dir)
+    return [{**change, "proof": {"claimGateDecisionKey": outcome["decisionKey"],
+                                "evidenceHash": item["evidenceHash"],
+                                "verification": "deterministic_rule"}}
+            for change in deepcopy(item["facts"]["changes"])]
+
+
 def decide(item, request, *, evidence_dir=None):
     """Record a local review gesture for this immutable candidate and source snapshot."""
     facts = item["facts"]
@@ -189,12 +211,7 @@ def decide(item, request, *, evidence_dir=None):
     require(isinstance(note, str) and 0 < len(note.strip()) <= 500, "Enter a short review basis")
     gate_result = {}
     if decision == "confirmed" and facts["kind"] == "training":
-        require(evidence_dir is not None, "The training capture store is unavailable")
-        gate = facts["gate"]
-        outcome = claim_gate.assess({"schemaVersion": 1, "claims": [gate["claim"]]},
-                                    {"schemaVersion": 1, "evidence": gate["evidence"]},
-                                    Path(evidence_dir), date.today())["decisions"][0]
-        require(outcome["result"] == "would_accept", "Claim Gate: " + outcome["reason"])
+        outcome = assess_training(item, evidence_dir)
         gate_result["claimGateDecisionKey"] = outcome["decisionKey"]
     return {
         **gate_result, "id": item["id"], "status": decision, "decision": decision, "note": note.strip(),
