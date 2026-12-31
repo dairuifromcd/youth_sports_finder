@@ -544,6 +544,22 @@ def bound_source(binding, private_dir):
 YOUTH = re.compile(r"\b(?:junior (?:basketball|teams?|players?|club)|under (?:1[0268]|[68])|u1[0268])\b", re.I)
 
 
+def training_venue_name(value, source):
+    """Separate an explicitly labelled physical address from a venue name.
+
+    Keep ambiguous text unchanged for review; never infer the address itself.
+    """
+    from scripts.admin.location import bound_address
+
+    value = value.strip(" ,")
+    name, separator, suffix = value.partition(":")
+    if separator and name.strip():
+        address = bound_address(name.strip(), {"sourceUrl": source, "quote": value})
+        if address and address["address"].casefold() == suffix.strip().casefold():
+            return name.strip()
+    return value
+
+
 def venue_case(club, venue_name, baseline):
     matches = [row for row in baseline["venues"] if label(row["name"]) == label(venue_name)]
     ids = {row["id"] for row in matches}
@@ -652,7 +668,7 @@ def training_reviews(subjects, captures, baseline, private_dir, private_fd, canc
             match = activities.search(line)
             if not match or not eligible:
                 continue
-            venue_name = match[1].strip(" ,")
+            venue_name = training_venue_name(match[1], source["url"])
             if not re.search(r"\b(?:court|hall|stadium|centre|center|school|college|arena)s?\b", venue_name, re.I):
                 continue
             try:
@@ -718,7 +734,7 @@ def verified_weekly_training(subjects, baseline, private_dir, private_fd, exclus
             match = JUNIOR_TRAINING_VENUE.fullmatch(lines[index + 2])
             if not match:
                 continue
-            venue_name = match[1].strip()
+            venue_name = training_venue_name(match[1], profile["url"])
             try:
                 case = venue_case(club, venue_name, baseline)
                 if case.get("knownVenue"):

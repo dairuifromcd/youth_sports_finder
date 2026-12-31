@@ -1,6 +1,6 @@
 # M2 Local Admin Implementation Result
 
-**Overall status: Partial Pass.**
+**Overall status: Partial Pass — Owner accepted milestone closure on 2026-12-31.** See the final disposition below. Individual historical verification results remain unchanged.
 
 Approved baseline `7efc82d25b884ba623588fb321817da7d72efaa1`. See [Local Admin startup](../README.md#local-admin) and [Data Operations](../data/v2/README.md#local-admin).
 
@@ -78,3 +78,62 @@ Automatic decisions in the isolated slot can be inspected in Automation and Map 
 The 62 Admin regressions and desktop Chromium workflow passed. Build and lint passed, the public build contains no Admin, and all 1,183 protected files and the protected directory inventory matched. One DeepSeek Coding Worker call produced three offline truncation regressions. Runner reported 172,920 input tokens, including 156,160 cached, and 9,944 output tokens. The Lead adjusted the mock to the actual transport tuple. Actual Worker charges were unavailable.
 
 The Cavs acceptance result remains in the private `M2FinalReview` slot. Start that slot again for desktop inspection. The public website remains on the approved baseline.
+
+## 2026-12-31 closeout — new venue path
+
+**Overall M2: Partial Pass.** Tested the working tree based on `df8a835`. No new live acquisition, deployment, paid Semantic or Coding Worker calls.
+
+The new production-path offline regression uses a disposable Live Validation store with simulated public profile acquisition and official QSCF response. It found two defects before the fixes: a labelled address was included in a new venue's name, preventing location resolution, and the default unknown junior eligibility label persisted after a gate-admitted junior training pair. The fixes split only a complete explicitly labelled address and clear only the generated unknown label after a matching confirmed training/evidence pair. Existing other notes and manual overrides are preserved through the usual merge.
+
+| Check | Result | Observed |
+| --- | --- | --- |
+| New venue review and exact location | Pass (offline) | New Club/profile and venue candidate generated; no new marker before confirmation. Claim Gate and the actual review/save path resolve the bound address. A simulated exact QSCF response adds a property-precision marker with source and licence. A simulated unsuccessful response saves the relationship and address without a marker. Reload reads the saved state. |
+| Regression | Pass | 64 Admin, 196 V2 Python and 9 frontend checks; lint and build passed. Build reported a non-blocking chunk-size warning. |
+| Formal data | Pass | No tracked public/data changes. Formal counts remain 5 Associations, 51 Clubs, 51 confirmed relationships, 43 markers. All four built Combined files matched their source bytes. No Admin-named assets in dist. |
+| Real live new venue and actual Map Preview | Not Verified | This environment's network allowlist excludes the official Association and QLD GIS hosts. No new live geocode, no fresh browser UAT. Prior Cavs live acceptance reused an existing point. |
+
+Remaining M2 acceptance: in a network-capable authorized environment, run one scoped real investigation of a venue absent from the seed, confirm any unsettled evidence, independently verify its physical address and new coordinates, inspect Map Preview and confirm persisted local save. No paid analysis is needed for a clear official source. Avoid extending Admin features unless a required acceptance check exposes a defect. The formal publication boundary remains separate.
+
+### Separate real network attempt
+
+Owner-authorized, single-Association Live Validation for Red City Roar Basketball, slot `M2LiveNewVenuec8660b3f`, budget USD 0 and paid analysis disabled. The actual Admin run finished as `review_required`; the Basketball Queensland registry returned `dns_unavailable`, so Association identity could not be established. A separate QLD GIS robots.txt connectivity check returned `dns_unavailable`. A direct DNS diagnostic returned macOS gaierror 8 for both official hosts **and** chatgpt.com. The precise cause of DNS failure remains unverified; the managed environment's network allowlist excludes the official domains. No source captured, no record saved, zero Semantic requests, 43 markers unchanged before/after, store closed and result reloaded from disk. Formal tracked data unchanged. Real new venue acceptance remains **Not Verified**. Current approval settings do not permit interactive shell sandbox escalation.
+
+### Network diagnostics follow-up
+
+The session reports direct sandbox networking disabled, managed proxy active and local binding allowed. Direct `socket.getaddrinfo` returned macOS gaierror 8 even for chatgpt.com. In contrast, the inherited HTTPS proxy returned HTTP 200 for chatgpt.com, both official robots.txt GET requests (text/plain; target access permitted), and HEAD requests to the exact Basketball Queensland registry and QSCF service metadata URLs (HTML/JSON respectively, unchanged URLs). This corrects the earlier assumption that the official hosts themselves were blocked: the observed failure is the direct DNS/socket transport required by the Collector, while the managed HTTP proxy successfully reaches these endpoints. `approved_addresses` verifies public IPs and `pinned_request` uses the validated numeric address with original TLS hostname; keep that protection intact. No project code, global configuration or system settings changed during diagnostics. These connectivity checks are not the actual Collector's end-to-end acceptance; the remaining live check still requires permitted direct networking or an explicitly approved and independently reviewed compatible transport that preserves the security guarantees.
+
+
+## 2026-12-31 direct-network retest
+
+**Overall M2: Partial Pass.** Direct DNS and the unchanged DNS-pinned HTTPS transport are functional in this session. Retested the working tree based on `df8a835`, with no product code changes, paid requests or publication.
+
+| Check | Result | Observed |
+| --- | --- | --- |
+| Red City Roar real investigation | Pass for collection and Association save | Fresh slot `M2LiveNewVenued37d848b`, job `604c082aa9214482943712e4d076791b`. Five official source versions, one new Association auto-saved. No attributable Club links in bounded directory sources. 43 markers retained. |
+| Logan real investigation | Pass for collection and existing relationship | Fresh slot `M2LiveNewVenue036a960e`, job `047eb73692f14f5cbe347085905ffa65`. Twelve official source versions, ten business records and one supporting evidence record saved. Cavs–Cornubia remained on its existing point; two source failures (`domain_rejected`, `http_404`) were isolated. 43 markers retained. |
+| Official QSCF production adapter control | Pass for exact success and conservative rejection | Fresh direct requests for four existing verified seed addresses. PCYC Lang Park and Sporting Wheelies Para Clubhouse returned validated property points with CC BY 4.0. Cornubia and Mount Warren returned the adapter's missing/ambiguous/truncated/CRS/geometry rejection. These were standalone controls, with no mutation of venue data. Evidence: `output/m2-live-qscf-control.json`. |
+| Durable local save and protection | Pass | Both isolated stores closed and their saved state files were read back; zero Semantic calls and no formal data changes. |
+| Real new venue, fresh geocode save and actual new-marker Map Preview | Not Verified | Neither bounded live investigation produced a new eligible venue. No fresh marker existed to inspect. The existing Cavs point and QSCF controls are separate partial evidence. |
+
+The prior direct-network blocker is resolved in this session. Remaining acceptance requires a real official Club training source identifying a venue missing from the seed with a verifiable physical address, then the existing review, geocode, durable save and desktop Map Preview flow. Both live slots and the QSCF control evidence are retained locally. No paid analysis or additional feature implementation was performed.
+
+
+## 2026-12-31 Bayside Basketball focused acceptance
+
+**Overall M2: Partial Pass.** Real direct-network run against Red City Roar, with focus `Bayside Basketball`, slot `M2Bayside180d7e88`, job `08b58c3c95bf461983e71401d3e70e6a`, budget USD 0 and paid analysis disabled. Tested the existing working tree based on `df8a835`.
+
+| Check | Result | Observed |
+| --- | --- | --- |
+| Official Collector | Partial Pass | Five real source versions captured and Association auto-saved. Focused Club could not be uniquely bound to an official directory link. |
+| Independent source review | Pass | The Association junior directory names Bayside Basketball, Bayview State School and regular training. The separate Club locations page explicitly groups Bay View State School under Training Locations and supplies 77 Ziegenfusz Rd, Thornlands QLD 4164. Both fetched through the existing pinned public Collector transport. |
+| New physical address and official point | Pass (standalone control) | Production `bound_address` and `property_point` resolved the exact address from the Club source to longitude 153.26214728698324, latitude -27.56254724882526, QSCF feature 2739170, parcel 148SP275009, property precision, CC BY 4.0. Evidence: `output/m2-bayside-location-control.json`. The control did not alter saved data. |
+| Actual Claim Gate review, new venue save and Map Preview | Not Verified | No source-bound Club candidate was generated. The closed store was read back with neither Bayside nor Bay View State School present and 43 markers remaining. No new marker exists to inspect. |
+| Formal data and cost | Pass | Zero Semantic calls and no tracked formal data changes. |
+
+The exact gap is the directory structure. Under “Our Junior Clubs”, the named Bayside training paragraph is separate from the generic “Contact club” anchor linking to the Club website. The anchor's parsed heading context is “Click on the club logo to go to their Facebook page!”. The existing Collector requires an addressable Club name inside a recognised directory context and does not bind this layout. Independent source confirmation and the fresh QSCF point cannot substitute for that missing automatic binding. The slot and location control are retained locally. No feature expansion, manual-only substitute, paid analysis or publication was performed.
+
+## Final disposition — 2026-12-31
+
+Owner explicitly accepted ending M2 at **Partial Pass** and proceeding to M3 discussion. The Bayside directory binding failure and real new-venue end-to-end save and Map Preview **Not Verified** result remain open limitations; the closure decision does not convert these to Pass. Defer layout-specific discovery improvements to Greater Brisbane data expansion where warranted. Freeze further Admin expansion for M2. Maintain the approved product Scope, evidence gates, manual protections and separate publication boundary.
+
+The direct-network CLI acceptance rounds used Sol Low and the shared project documents for context and results. Routine development will continue in the App with Sol Medium; actual direct-network investigations can use the authorized CLI environment. The tested working tree is based on `df8a835`. After milestone closure, Owner authorized committing and pushing the M2 closeout changes and tests to `feature/m2-local-admin` before M3; verify actual HEAD and remote status. No merge, deployment, public publication or paid request authorized. [Project Status](../PROJECT-STATUS.md) is the handoff for M3.

@@ -209,6 +209,27 @@ class Admin:
         saved = set(job.get("approved", []))
         for key in sorted(batches, key=lambda key: priority.get(key[0], 2)):
             batch = batches[key]
+            # A gate-admitted ordinary junior training pair also resolves the
+            # default unknown-eligibility label created by live discovery.
+            # Keep all other notes (including school restrictions), and apply
+            # Owner overrides as usual when producing the projection.
+            if key[0] == "training":
+                evidence = {row["id"]: row["value"] for row in batch
+                            if row["group"] == "evidence" and row["action"] == "upsert"}
+                verified_clubs = set()
+                for change in batch:
+                    relation = change["value"] if change["group"] == "clubVenues" and change["action"] == "upsert" else {}
+                    proof = evidence.get(relation.get("evidenceId"), {})
+                    if (relation.get("evidenceStatus") == "confirmed_regular"
+                            and relation.get("activityType") == "regular_team_training"
+                            and proof.get("status") == "confirmed_regular"
+                            and proof.get("clubId") == relation.get("clubId")
+                            and proof.get("venueId") == relation.get("venueId")):
+                        verified_clubs.add(relation["clubId"])
+                for club in state["baseline"]["clubs"]:
+                    if club["id"] in verified_clubs and club.get("eligibilityNote") == "Junior eligibility has not been verified":
+                        batch.append({"group": "clubs", "id": club["id"], "action": "upsert",
+                                      "value": {**club, "eligibilityNote": None}})
             try:
                 baseline = overrides.apply_candidates(state["baseline"], batch)
                 pilot, conflicts = overrides.merge(baseline, state["overrides"])

@@ -6,7 +6,7 @@ from urllib.parse import urlencode, urlsplit
 
 import combine
 import run_pipeline
-from live_collect import stamp, url
+from scripts.admin.live_collect import stamp, url
 from scripts.v2 import claim_gate, discovery, geocoding, pls
 
 ROAD_TYPES = (
